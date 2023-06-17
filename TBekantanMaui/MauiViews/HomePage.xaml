@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TBekantanMaui.MauiViews.HomePage"
+             Title="Menu">
+
+    <ContentPage.Content>
+        <Grid Margin="4" Grid.Row="3" Grid.Column="3"
+              RowDefinitions="Auto,Auto,Auto" 
+              ColumnDefinitions="*,*,*" 
+              RowSpacing="10" 
+              ColumnSpacing="10">
+
+            <VerticalStackLayout Grid.Row="0" Grid.Column="0">
+                <Button 
+                    BackgroundColor="WhiteSmoke"
+                    ImageSource="icon_peta_area.png"                    
+                    Clicked="OnPetaAreaClicked" HeightRequest="80" WidthRequest="100"/>
+                <Label Text="Peta Area" Style="{StaticResource labelHomeButton}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Row="0" Grid.Column="1">
+                <Button 
+                    BackgroundColor="WhiteSmoke"
+                    ImageSource="icon_lapor_kegiatan.png"                    
+                    Clicked="OnLaporKegiatanClicked" HeightRequest="80" WidthRequest="100"/>
+                <Label Text="Lapor Kegiatan" Style="{StaticResource labelHomeButton}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Row="0" Grid.Column="2">
+                <Button 
+                    BackgroundColor="WhiteSmoke"
+                    ImageSource="icon_pesan_untuk_petugas.png"                    
+                    Clicked="OnPesanUntukPetugasClicked" HeightRequest="80" WidthRequest="100"/>
+                <Label Text="Pesan Untuk Petugas" Style="{StaticResource labelHomeButton}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Row="1" Grid.Column="0">
+                <Button 
+                    BackgroundColor="WhiteSmoke"
+                    ImageSource="icon_telpon_penting.png"                    
+                    Clicked="OnTelponPentingClicked" HeightRequest="80" WidthRequest="100"/>
+                <Label Text="Telpon Penting" Style="{StaticResource labelHomeButton}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Row="1" Grid.Column="1">
+                <Button 
+                    BackgroundColor="WhiteSmoke"
+                    ImageSource="icon_halo_polisi.png"                    
+                    Clicked="OnHaloPolisiClicked" HeightRequest="80" WidthRequest="100"/>
+                <Label Text="Halo Polisi" Style="{StaticResource labelHomeButton}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Row="1" Grid.Column="2">
+                <Button 
+                    BackgroundColor="WhiteSmoke"
+                    ImageSource="icon_penandaan_bpk.png"                    
+                    Clicked="OnPenandaanBpkClicked" HeightRequest="80" WidthRequest="100"/>
+                <Label Text="Penandaan BPK" Style="{StaticResource labelHomeButton}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Row="2" Grid.Column="0">
+                <Button 
+                    BackgroundColor="WhiteSmoke"
+                    ImageSource="icon_penandaan_rukan_bhabin.png"                    
+                    Clicked="OnPenandaanRukanBhabinClicked" HeightRequest="80" WidthRequest="100"/>
+                <Label Text="Penandaan Rukan Bhabin" Style="{StaticResource labelHomeButton}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Row="2" Grid.Column="1">
+                <Button 
+                    BackgroundColor="WhiteSmoke"
+                    ImageSource="icon_timestamp.png"                    
+                    Clicked="OnAplikasiTimestampClicked" HeightRequest="80" WidthRequest="100"/>
+                <Label Text="Aplikasi Timestamp" Style="{StaticResource labelHomeButton}" />
+            </VerticalStackLayout>
+
+        </Grid>
+
+    </ContentPage.Content>
+
+
+</ContentPage>

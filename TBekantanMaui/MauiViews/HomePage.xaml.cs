@@ -1,0 +1,60 @@
+namespace TBekantanMaui.MauiViews;
+
+public partial class HomePage : ContentPage
+{
+	public HomePage()
+	{
+		InitializeComponent();
+	}
+
+
+    private async void OnPetaAreaClicked(object sender, EventArgs e)
+    {
+        await DisplayAlert("Alert", "Belum Selesai", "OK");
+
+    }
+
+    // OnLaporKegiatanClicked
+    private async void OnLaporKegiatanClicked(object sender, EventArgs e)
+    {
+        await DisplayAlert("Alert", "Belum Selesai", "OK");
+    }
+
+    // OnPesanUntukPetugasClicked
+    private async void OnPesanUntukPetugasClicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(ChildPesanUntukPetugasPage));
+    }
+
+    // OnTelponPentingClicked
+    private async void OnTelponPentingClicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(ChildTelponPentingPage));
+    }
+
+    // OnHaloPolisiClicked
+    private async void OnHaloPolisiClicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(ChildHaloPolisiPage));
+    }
+
+    // OnPenandaanBpkClicked
+    private async void OnPenandaanBpkClicked(object sender, EventArgs e)
+    {
+        await DisplayAlert("Alert", "Belum Selesai", "OK");
+    }
+
+    // OnPenandaanRukanBhabinClicked
+    private async void OnPenandaanRukanBhabinClicked(object sender, EventArgs e)
+    {
+        await DisplayAlert("Alert", "Belum Selesai", "OK");
+    }
+
+    // OnAplikasiTimestampClicked
+    private async void OnAplikasiTimestampClicked(object sender, EventArgs e)
+    {
+        await DisplayAlert("Alert", "Belum Selesai", "OK");
+    }
+
+
+}

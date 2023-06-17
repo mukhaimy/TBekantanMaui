@@ -1,0 +1,30 @@
+﻿using TBekantanMaui.MauiViews;
+
+namespace TBekantanMaui;
+
+public partial class AppShell : Shell
+{
+	public AppShell()
+	{
+		InitializeComponent();
+
+        Routing.RegisterRoute("prelogin", typeof(PreLoginPage));
+        Routing.RegisterRoute("main", typeof(MainPage));
+        Routing.RegisterRoute("home", typeof(HomePage));
+        // Routing.RegisterRoute("settings", typeof(SectionProfilePage));
+
+        Routing.RegisterRoute(nameof(LoginMasyarakatPage), typeof(LoginMasyarakatPage));
+        Routing.RegisterRoute(nameof(LoginPetugasPage), typeof(LoginPetugasPage));
+        // Routing.RegisterRoute(nameof(PreLoginPage), typeof(PreLoginPage));
+
+        // Routing.RegisterRoute(nameof(HomePage), typeof(HomePage));
+
+        Routing.RegisterRoute(nameof(SectionProfilePage), typeof(SectionProfilePage));        
+        Routing.RegisterRoute(nameof(SectionLaporanMasyarakatPage), typeof(SectionLaporanMasyarakatPage));
+        Routing.RegisterRoute(nameof(SectionLaporanPetugasPage), typeof(SectionLaporanPetugasPage));
+
+        Routing.RegisterRoute(nameof(ChildTelponPentingPage), typeof(ChildTelponPentingPage));
+        Routing.RegisterRoute(nameof(ChildHaloPolisiPage), typeof(ChildHaloPolisiPage));
+        Routing.RegisterRoute(nameof(ChildPesanUntukPetugasPage), typeof(ChildPesanUntukPetugasPage));
+    }
+}

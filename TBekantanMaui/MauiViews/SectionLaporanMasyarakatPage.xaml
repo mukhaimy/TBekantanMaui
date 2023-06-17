@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TBekantanMaui.MauiViews.SectionLaporanMasyarakatPage"
+             xmlns:helpers="clr-namespace:TBekantanMaui.Helpers"
+             xmlns:listview="clr-namespace:Syncfusion.Maui.ListView;assembly=Syncfusion.Maui.ListView"
+             xmlns:busyIndicator="clr-namespace:Syncfusion.Maui.Core;assembly=Syncfusion.Maui.Core"
+             Title="Masyarakat">
+
+    <ContentPage.Content>
+
+        <Grid>
+            <listview:SfListView x:Name="listView" 
+                             ItemSpacing="8" AutoFitMode="Height" IsVisible="False">
+                <listview:SfListView.ItemTemplate>
+                    <DataTemplate>
+                        <VerticalStackLayout Spacing="2" Padding="10,0">
+                            <Image Source="{Binding foto}" VerticalOptions="Fill"/>
+                            <Label Text="{Binding keterangan}"  />
+                            <BoxView HeightRequest="1" Margin="0,2,0,10" Color="LightGray" />
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </listview:SfListView.ItemTemplate>
+            </listview:SfListView>
+
+            <busyIndicator:SfBusyIndicator x:Name="busyIndicator" 
+                                       AnimationType="SingleCircle"                                        
+                                       TextColor="Magenta"
+                                       VerticalOptions="Center"
+                                       HorizontalOptions="Center"
+                                       SizeFactor="0.5"/>
+        </Grid>
+
+    </ContentPage.Content>
+
+</ContentPage>

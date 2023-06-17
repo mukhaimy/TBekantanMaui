@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TBekantanMaui.MauiViews.LoginPetugasPage"
+             Title="Login Petugas">
+
+
+    <ContentPage.Content>
+        <Grid HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand" RowSpacing="20" Padding="20,0,20,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"></RowDefinition>
+                <RowDefinition Height="Auto"></RowDefinition>
+                <RowDefinition Height="Auto"></RowDefinition>
+                <RowDefinition Height="Auto"></RowDefinition>
+                <RowDefinition Height="Auto"></RowDefinition>
+                <RowDefinition Height="Auto"></RowDefinition>
+                <RowDefinition Height="Auto"></RowDefinition>
+            </Grid.RowDefinitions>
+            <Image Grid.Row="0"  Source="bekantan_nue.png" HeightRequest="130" HorizontalOptions="Center" Margin="10"/>
+            <Label Grid.Row="1"  Text="Selamat Datang Petugas!" Margin="0,20,0,0" FontSize="24" FontAttributes="Bold" TextColor="#1C375C" HorizontalOptions="CenterAndExpand"></Label>
+            <Entry Grid.Row="2" Placeholder="NRP" HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand"></Entry>
+            <Entry Grid.Row="3" Placeholder="Password" IsPassword="True" HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand"></Entry>
+            <Button Grid.Row="4" Text="Login" BackgroundColor="#1C375C" x:Name="btnLogin" Clicked="LoginButton_Clicked"></Button>
+            <Button Grid.Row="5" Text="Lupa Password" BackgroundColor="#1C375C" x:Name="btnLupaPassword" Clicked="btnLupaPassword_Clicked"></Button>
+            <Label Grid.Row="6" Margin="0,-10,0,0" Text="Don't have an account? Sign up here" HorizontalOptions="CenterAndExpand"></Label>
+        </Grid>
+    </ContentPage.Content>
+
+
+</ContentPage>
