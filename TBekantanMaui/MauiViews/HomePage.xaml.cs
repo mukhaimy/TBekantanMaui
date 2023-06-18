@@ -16,8 +16,8 @@ public partial class HomePage : ContentPage
 
     // OnLaporKegiatanClicked
     private async void OnLaporKegiatanClicked(object sender, EventArgs e)
-    {
-        await DisplayAlert("Alert", "Belum Selesai", "OK");
+    {        
+        await Shell.Current.GoToAsync(nameof(ChildLaporKegiatanBekantanPage));
     }
 
     // OnPesanUntukPetugasClicked
