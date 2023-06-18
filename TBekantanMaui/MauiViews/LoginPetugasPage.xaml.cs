@@ -17,6 +17,15 @@ public partial class LoginPetugasPage : ContentPage
         // await SecureStorage.SetAsync("hasAuth", "true");
         // Preferences.Set("hasAuth", true);
         ObjLoginPetugas loginPetugas1 = await DoLogin(entryUsername.Text, entryPassword.Text);
+        if (loginPetugas1 == null)
+        {
+            await DisplayAlert("Login Error", "Username atau Password SALAH", "OK");
+
+            btnLogin.IsEnabled = true;
+            btnLupaPassword.IsEnabled = true;
+            return;
+        }
+
         if(loginPetugas1.is_login)
         {
             Preferences.Set("hasAuth", true);
@@ -24,11 +33,12 @@ public partial class LoginPetugasPage : ContentPage
 
             if(loginPetugas1.data != null)
             {
-                Preferences.Set("nama", loginPetugas1.data.nama);
+                Preferences.Set("nama_person", loginPetugas1.data.nama);
+                Preferences.Set("id_user", loginPetugas1.data.id);
             }
             else
             {
-                Preferences.Set("nama", "?");
+                Preferences.Set("nama_person", "?");
             }
 
             btnLogin.IsEnabled = true;

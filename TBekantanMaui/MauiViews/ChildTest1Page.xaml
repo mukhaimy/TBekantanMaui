@@ -6,5 +6,6 @@
     <VerticalStackLayout Margin="20" Spacing="10">
         <Button x:Name="btnRun" Text="RUN" Clicked="btnRun_Clicked" />
         <Label x:Name="lblResult" Text="?" />
+        <Entry x:Name="entryResult" />
     </VerticalStackLayout>
 </ContentPage>

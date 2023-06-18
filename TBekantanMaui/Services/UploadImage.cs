@@ -68,7 +68,7 @@ namespace TBekantanMaui.Services
         /// </summary>
         /// <param name="bytes">byte[]</param>
         /// <returns>string</returns>
-        public string ByteBase64ToString(byte[] bytes)
+        public string ByteToBase64String(byte[] bytes)
         {
             return Convert.ToBase64String(bytes);
         }
@@ -78,7 +78,7 @@ namespace TBekantanMaui.Services
         /// </summary>
         /// <param name="text">string</param>
         /// <returns>byte[]</returns>
-        public byte[] StringToByteBase64(string text)
+        public byte[] Base64StringToByte(string text)
         {
             return Convert.FromBase64String(text);
         }
@@ -103,7 +103,7 @@ namespace TBekantanMaui.Services
 
                 return new ImageFile
                 {
-                    byteBase64 = ByteBase64ToString(bytes),
+                    byteBase64 = ByteToBase64String(bytes),
                     ContentType = fileResult.ContentType,
                     FileName = fileResult.FileName
                 };

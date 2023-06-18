@@ -5,6 +5,9 @@ public partial class SectionProfilePage : ContentPage
 	public SectionProfilePage()
 	{
 		InitializeComponent();
+
+        string nama = Preferences.Get("nama_person", "?");
+        lblNama.Text = nama;
 	}
 
     private async void Button_Clicked(object sender, EventArgs e)
@@ -12,6 +15,10 @@ public partial class SectionProfilePage : ContentPage
         if (await DisplayAlert("Are you sure?", "You will be logged out.", "Yes", "No"))
         {
             Preferences.Set("hasAuth", false);
+            Preferences.Set("username", string.Empty);
+            Preferences.Set("nama_person", string.Empty);
+            Preferences.Set("id_user", -1);
+
             await Shell.Current.GoToAsync("///prelogin");
         }
     }

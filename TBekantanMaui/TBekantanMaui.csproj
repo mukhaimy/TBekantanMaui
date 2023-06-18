@@ -100,6 +100,7 @@
 	  <None Remove="Resources\Fonts\la-brands-400.ttf" />
 	  <None Remove="Resources\Fonts\la-regular-400.ttf" />
 	  <None Remove="Resources\Fonts\la-solid-900.ttf" />
+	  <None Remove="Resources\Images\base_photo.png" />
 	  <None Remove="Resources\Images\bekantan_head.png" />
 	  <None Remove="Resources\Images\bekantan_nue.png" />
 	  <None Remove="Resources\Images\bekantan_with_text.png" />

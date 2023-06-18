@@ -10,6 +10,8 @@ public partial class ChildLaporKegiatanBekantanPage : ContentPage
     private UploadImage _uploadImage { get; set; }
     private Models.ImageFile _uploadImageFile;
 
+    private bool isBasePhoto = true;
+
     public ChildLaporKegiatanBekantanPage()
 	{
 		InitializeComponent();
@@ -39,7 +41,20 @@ public partial class ChildLaporKegiatanBekantanPage : ContentPage
         cmbJenisKegiatan.SelectedValuePath = "id";
     }
 
-    private async void btnUploadFoto_Clicked(object sender, EventArgs e)
+    #region Button
+
+    private async void btnSubmit_Clicked(object sender, EventArgs e)
+    {
+        if (isBasePhoto)
+        {
+            await DisplayAlert("Pilih Foto", "Silakan pilih foto kegiatan", "OK");
+            return;
+        }
+
+
+    }
+
+    private async void btnBrowsePhoto_Clicked(object sender, EventArgs e)
     {
         var img = await _uploadImage.OpenMediaPickerAsync();
 
@@ -48,14 +63,16 @@ public partial class ChildLaporKegiatanBekantanPage : ContentPage
         // _uploadImageFile.byteBase64
 
         imgFoto.Source = ImageSource.FromStream(() =>
-            _uploadImage.ByteArrayToStream(_uploadImage.StringToByteBase64(imagefile.byteBase64))
+            _uploadImage.ByteArrayToStream(_uploadImage.Base64StringToByte(imagefile.byteBase64))
         );
     }
 
-    private void btnSubmit_Clicked(object sender, EventArgs e)
+    private async void btnTakePicture_Clicked(object sender, EventArgs e)
     {
-
+        await DisplayAlert("Alert", "Belum Selesai", "OK");
     }
 
-   
+    #endregion
+
+
 }

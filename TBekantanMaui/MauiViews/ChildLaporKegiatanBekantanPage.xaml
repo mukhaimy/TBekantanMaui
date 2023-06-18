@@ -15,8 +15,12 @@
         <Label Grid.Row="4" Text="Keterangan" Margin="0,10"/>
         <Editor Grid.Row="5" x:Name="txtKeterangan" HeightRequest="100" />
 
-        <Button Grid.Row="6" x:Name="btnUploadFoto" Text="UNGGAH FOTO" Clicked="btnUploadFoto_Clicked" />
-        <Image Grid.Row="7" x:Name="imgFoto" HeightRequest="200" WidthRequest="200" HorizontalOptions="Center" />
+        <HorizontalStackLayout Grid.Row="6" Spacing="10">
+            <Button  x:Name="btnBrowsePhoto" Text="Browse Photo" Clicked="btnBrowsePhoto_Clicked" />
+            <Button  x:Name="btnTakePicture" Text="Take Photo (Camera)" Clicked="btnTakePicture_Clicked" />
+        </HorizontalStackLayout>
+        
+        <Image Source="base_photo.png" Grid.Row="7" x:Name="imgFoto" HeightRequest="200" WidthRequest="200" HorizontalOptions="Center" />
 
         <Button Grid.Row="8" x:Name="btnSubmit" Text="KIRIM" Clicked="btnSubmit_Clicked" />
     </Grid>
