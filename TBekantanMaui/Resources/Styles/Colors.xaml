@@ -3,8 +3,36 @@
 <ResourceDictionary 
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    <!--
+        SAND DOLLAR : #E4D4C8
+        TAN : #D0B49F
+        BROWN : #A47551
+        CARAFE : #523A28
+    
+        <palette>
+            <color name="Dark moss green" hex="606c38" r="96" g="108" b="56" />
+            <color name="Pakistan green" hex="283618" r="40" g="54" b="24" />
+            <color name="Cornsilk" hex="fefae0" r="254" g="250" b="224" />
+            <color name="Earth yellow" hex="dda15e" r="221" g="161" b="94" />
+            <color name="Tiger’s Eye" hex="bc6c25" r="188" g="108" b="37" />
+        </palette>
+    -->
+    <!--
+    <Color x:Key="Primary">#bc6c25</Color>
+    <Color x:Key="Secondary">#fefae0</Color>
+    <Color x:Key="Tertiary">#dda15e</Color>
+    <Color x:Key="White">White</Color>
+    <Color x:Key="Black">Black</Color>
+    <Color x:Key="Black">Black</Color>
+    <Color x:Key="Black">Black</Color>
+    -->
+    <Color x:Key="DarkMossGreen">#606c38</Color>
+    <Color x:Key="PakistanGreen">#283618</Color>
+    <Color x:Key="Cornsilk">#fefae0</Color>
+    <Color x:Key="EarthYellow">#dda15e</Color>
+    <Color x:Key="TigerEye">#bc6c25</Color>
 
-    <Color x:Key="Primary">#512BD4</Color>
+    <Color x:Key="Primary">#523A28</Color>
     <Color x:Key="Secondary">#DFD8F7</Color>
     <Color x:Key="Tertiary">#2B0B98</Color>
     <Color x:Key="White">White</Color>
