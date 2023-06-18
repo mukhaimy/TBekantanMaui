@@ -11,6 +11,7 @@ namespace TBekantanMaui.Services
     public class BasicBekantanApiQuery
     {
         private static string _baseAddress = "http://bekantan.kalsel.polri.go.id/bekantan-api/";
+
         
         private static async Task<string> BasicPostStringAsync(string path, HttpContent obj_parameter)
         {
@@ -29,20 +30,23 @@ namespace TBekantanMaui.Services
             }
             return string.Empty;
         }
-        
+
+        #region Telpon Penting
         public static async Task<ObjHeloPolisi> PostHeloPolisi()
         {
             string jsonResult = await BasicPostStringAsync("api/v1/getHaloPolisi", null);
             ObjHeloPolisi hsl = JsonConvert.DeserializeObject<ObjHeloPolisi>(jsonResult);
             return hsl;
         }
-        
+
         public static async Task<ObjTelponPenting> PostTelponPenting()
         {
             string jsonResult = await BasicPostStringAsync("api/v1/getTelpPenting", null);
             ObjTelponPenting hsl = JsonConvert.DeserializeObject<ObjTelponPenting>(jsonResult);
             return hsl;
         }
+
+        #endregion
 
         public static async Task<ObjPesanUntukPetugas> PostPesanUntukPetugas()
         {
@@ -70,6 +74,7 @@ namespace TBekantanMaui.Services
             return hsl;
         }
 
+        #region Kegiatan
         // api/v1/lapor/kategoriKegiatan
         public static async Task<MdlKategoriKegiatan[]> PostKategoriKegiatan()
         {
@@ -81,13 +86,43 @@ namespace TBekantanMaui.Services
         // http://bekantan.kalsel.polri.go.id/bekantan-api/api/v1/lapor/jenisKegiatan?id_kegiatan=6
         public static async Task<MdlJenisKegiatan[]> PostJenisKegiatan(string id_kegiatan)
         {
-            string baseContent = "\"id_kegiatan\": \"" + id_kegiatan + "\"";            
+            string baseContent = "\"id_kegiatan\": \"" + id_kegiatan + "\"";
             var httpContent = new StringContent("{ " + baseContent + " }", Encoding.UTF8, "application/json");
 
             string jsonResult = await BasicPostStringAsync("api/v1/lapor/jenisKegiatan", httpContent);
             MdlJenisKegiatan[] hsl = JsonConvert.DeserializeObject<MdlJenisKegiatan[]>(jsonResult);
             return hsl;
         }
+
+        #endregion
+
+        #region Login
+        // TimelineApiMasyarakat
+        public static async Task<string> PostDeviceId(string username)
+        {
+            string baseContent = "\"uname\": \"" + username + "\"";            
+            var httpContent = new StringContent("{ " + baseContent + " }", Encoding.UTF8, "application/json");
+            string jsonResult = await BasicPostStringAsync("api/v1/deviceid", httpContent);
+            // ObjTimelineApiMasyarakat hsl = JsonConvert.DeserializeObject<ObjTimelineApiMasyarakat>(jsonResult);
+            return jsonResult;
+        }
+
+        public static async Task<ObjLoginPetugas> PostLoginPetugas(string username, string password)
+        {
+            string device_id = await PostDeviceId(username);
+
+            string baseContent = "\"no_telpon\": \"" + username + "\"";
+            baseContent += ", \"password\": \"" + password + "\"";
+            baseContent += ", \"device_id\": \"" + device_id + "\"";
+            var httpContent = new StringContent("{ " + baseContent + " }", Encoding.UTF8, "application/json");
+
+            string jsonResult = await BasicPostStringAsync("api/v1/checkLoginPetugas", httpContent);
+            ObjLoginPetugas hsl = JsonConvert.DeserializeObject<ObjLoginPetugas>(jsonResult);
+            return hsl;
+        }
+
+
+        #endregion
 
     }
 }

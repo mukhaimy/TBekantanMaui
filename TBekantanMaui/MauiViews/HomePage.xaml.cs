@@ -54,6 +54,7 @@ public partial class HomePage : ContentPage
     private async void OnAplikasiTimestampClicked(object sender, EventArgs e)
     {
         await DisplayAlert("Alert", "Belum Selesai", "OK");
+        // await Shell.Current.GoToAsync(nameof(ChildTest1Page));
     }
 
 

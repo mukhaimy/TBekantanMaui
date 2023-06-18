@@ -1,3 +1,6 @@
+using System;
+using TBekantanMaui.WApiModels;
+
 namespace TBekantanMaui.MauiViews;
 
 public partial class LoginPetugasPage : ContentPage
@@ -9,9 +12,39 @@ public partial class LoginPetugasPage : ContentPage
 
     private async void LoginButton_Clicked(object sender, EventArgs e)
     {
+        btnLogin.IsEnabled = false;
+        btnLupaPassword.IsEnabled = false;
         // await SecureStorage.SetAsync("hasAuth", "true");
-        Preferences.Set("hasAuth", true);
-        await Shell.Current.GoToAsync($"///home");
+        // Preferences.Set("hasAuth", true);
+        ObjLoginPetugas loginPetugas1 = await DoLogin(entryUsername.Text, entryPassword.Text);
+        if(loginPetugas1.is_login)
+        {
+            Preferences.Set("hasAuth", true);
+            Preferences.Set("username", entryUsername.Text);
+
+            if(loginPetugas1.data != null)
+            {
+                Preferences.Set("nama", loginPetugas1.data.nama);
+            }
+            else
+            {
+                Preferences.Set("nama", "?");
+            }
+
+            btnLogin.IsEnabled = true;
+            btnLupaPassword.IsEnabled = true;
+
+            await Shell.Current.GoToAsync($"///home");
+
+        }
+        else
+        {
+            await DisplayAlert("Login Error", "Username atau Password SALAH", "OK");
+
+            btnLogin.IsEnabled = true;
+            btnLupaPassword.IsEnabled = true;
+        }
+
     }
 
     private void btnLupaPassword_Clicked(object sender, EventArgs e)
@@ -19,8 +52,9 @@ public partial class LoginPetugasPage : ContentPage
 
     }
 
-    private void btnLupaPassword_Clicked_1(object sender, EventArgs e)
+    private async Task<ObjLoginPetugas> DoLogin(string username, string password)
     {
-
+        var mainData = await Services.BasicBekantanApiQuery.PostLoginPetugas(username, password);
+        return mainData;
     }
 }
