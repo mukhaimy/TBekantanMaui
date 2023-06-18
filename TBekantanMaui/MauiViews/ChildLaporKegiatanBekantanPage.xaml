@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TBekantanMaui.MauiViews.ChildLaporKegiatanBekantanPage"
+             xmlns:editors="clr-namespace:Syncfusion.Maui.Inputs;assembly=Syncfusion.Maui.Inputs"
+             Title="ChildLaporKegiatanBekantanPage">
+    <Grid Grid.Row="8" Grid.Column="1" Padding="20" RowSpacing="6" 
+          RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,*,Auto" >
+        <Label Grid.Row="0" Text="Kategori Kegiatan" Margin="0,20,0,0"/>
+        <editors:SfComboBox Grid.Row="1"  x:Name="cmbKategoriKegiatan" />
+        
+        <Label Grid.Row="2" Text="Jenis Kegiatan" Margin="0,10"/>
+        <editors:SfComboBox Grid.Row="3"  x:Name="cmbJenisKegiatan" />
+
+        <Label Grid.Row="4" Text="Keterangan" Margin="0,10"/>
+        <Editor Grid.Row="5" x:Name="txtKeterangan" HeightRequest="100" />
+
+        <Button Grid.Row="6" x:Name="btnUploadFoto" Text="UNGGAH FOTO" Clicked="btnUploadFoto_Clicked" />
+        <Image Grid.Row="7" x:Name="imgFoto" HeightRequest="200" WidthRequest="200" HorizontalOptions="Center" />
+
+        <Button Grid.Row="8" x:Name="btnSubmit" Text="KIRIM" Clicked="btnSubmit_Clicked" />
+    </Grid>
+</ContentPage>
