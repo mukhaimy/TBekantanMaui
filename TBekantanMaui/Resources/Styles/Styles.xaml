@@ -7,8 +7,7 @@
     <!--OUR Style-->
     <Style x:Key="labelHomeButton" TargetType="Label">
         <Setter Property="HorizontalOptions" Value="Center" />
-        <Setter Property="FontSize" Value="18" />
-        <Setter Property="TextColor" Value="Green" />
+        <Setter Property="FontSize" Value="14" />
     </Style>
 
     <!--EOF - OUR Style-->

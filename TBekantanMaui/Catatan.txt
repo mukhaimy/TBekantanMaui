@@ -1,0 +1,4 @@
+﻿https://learn.microsoft.com/id-id/dotnet/maui/platform-integration/device-media/picker?tabs=macios
+Perhatikan petunjuk penggunaan camera
+
+-----------------------------
