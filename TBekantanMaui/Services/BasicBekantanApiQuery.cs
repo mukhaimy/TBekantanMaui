@@ -69,5 +69,25 @@ namespace TBekantanMaui.Services
             ObjTimelineApiMasyarakat hsl = JsonConvert.DeserializeObject<ObjTimelineApiMasyarakat>(jsonResult);
             return hsl;
         }
+
+        // api/v1/lapor/kategoriKegiatan
+        public static async Task<MdlKategoriKegiatan[]> PostKategoriKegiatan()
+        {
+            string jsonResult = await BasicPostStringAsync("api/v1/lapor/kategoriKegiatan", null);
+            MdlKategoriKegiatan[] hsl = JsonConvert.DeserializeObject<MdlKategoriKegiatan[]>(jsonResult);
+            return hsl;
+        }
+
+        // http://bekantan.kalsel.polri.go.id/bekantan-api/api/v1/lapor/jenisKegiatan?id_kegiatan=6
+        public static async Task<MdlJenisKegiatan[]> PostJenisKegiatan(string id_kegiatan)
+        {
+            string baseContent = "\"id_kegiatan\": \"" + id_kegiatan + "\"";            
+            var httpContent = new StringContent("{ " + baseContent + " }", Encoding.UTF8, "application/json");
+
+            string jsonResult = await BasicPostStringAsync("api/v1/lapor/jenisKegiatan", httpContent);
+            MdlJenisKegiatan[] hsl = JsonConvert.DeserializeObject<MdlJenisKegiatan[]>(jsonResult);
+            return hsl;
+        }
+
     }
 }
