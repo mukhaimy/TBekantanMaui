@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="TBekantanMaui.MauiViews.SectionProfilePage"
              Title="Profile">
-    <VerticalStackLayout>
+    <VerticalStackLayout Margin="10" Spacing="6">
         <Button Text="Logout" Clicked="Button_Clicked" />
     </VerticalStackLayout>
 </ContentPage>
