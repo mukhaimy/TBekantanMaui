@@ -12,6 +12,36 @@ namespace TBekantanMaui.Services
     public class UploadImage
     {
         /// <summary>
+        /// Take picture from camera
+        /// </summary>
+        /// <returns></returns>
+        public async Task<FileResult> CapturePhotoAsync()
+        {
+            try
+            {
+                //var result = await MediaPicker.PickPhotoAsync(new MediaPickerOptions
+                //{
+                //    Title = "Please a pick photo"
+                //});
+                var result = await MediaPicker.Default.CapturePhotoAsync();
+
+                if (result.ContentType == "image/png" ||
+                    result.ContentType == "image/jpeg" ||
+                    result.ContentType == "image/jpg")
+                    return result;
+                else
+                    await App.Current.MainPage.DisplayAlert("Error Type Image", "Please choose a new image", "Ok");
+
+                return null;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+                return null;
+            }
+        }
+
+        /// <summary>
         /// Open Media Picker
         /// </summary>
         /// <returns></returns>

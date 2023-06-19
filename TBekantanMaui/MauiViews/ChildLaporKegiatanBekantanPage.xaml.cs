@@ -260,7 +260,16 @@ public partial class ChildLaporKegiatanBekantanPage : ContentPage
 
     private async void btnTakePicture_Clicked(object sender, EventArgs e)
     {
-        await DisplayAlert("Alert", "Belum Selesai", "OK");
+        var img = await _uploadImage.CapturePhotoAsync();
+
+        var imagefile = await _uploadImage.Upload(img);
+        _uploadImageFile = imagefile;
+        // _uploadImageFile.byteBase64
+
+        imgFoto.Source = ImageSource.FromStream(() =>
+            _uploadImage.ByteArrayToStream(_uploadImage.Base64StringToByte(imagefile.byteBase64))
+        );
+        isBasePhoto = false;
     }
 
     #endregion

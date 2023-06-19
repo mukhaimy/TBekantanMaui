@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="TBekantanMaui.MauiViews.ChildLaporKegiatanBekantanPage"
              xmlns:editors="clr-namespace:Syncfusion.Maui.Inputs;assembly=Syncfusion.Maui.Inputs"
-             Title="ChildLaporKegiatanBekantanPage">
+             Title="Lapor Kegiatan Bekantan">
     <ScrollView >
         <Grid Grid.Row="8" Grid.Column="1" Padding="20" RowSpacing="6" 
           RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,*,Auto" >
