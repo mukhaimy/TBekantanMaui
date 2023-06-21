@@ -15,7 +15,7 @@
                 <Button 
                     BackgroundColor="WhiteSmoke"
                     ImageSource="icon_peta_area.png"                    
-                    Clicked="OnPetaAreaClicked" HeightRequest="80" WidthRequest="100"/>
+                    Clicked="OnPetaAreaClicked" HeightRequest="80" WidthRequest="80"/>
                 <Label Text="Peta Area" Style="{StaticResource labelHomeButton}" />
             </VerticalStackLayout>
 
@@ -23,7 +23,7 @@
                 <Button 
                     BackgroundColor="WhiteSmoke"
                     ImageSource="icon_lapor_kegiatan.png"                    
-                    Clicked="OnLaporKegiatanClicked" HeightRequest="80" WidthRequest="100"/>
+                    Clicked="OnLaporKegiatanClicked" HeightRequest="80" WidthRequest="80"/>
                 <Label Text="Lapor Kegiatan" Style="{StaticResource labelHomeButton}" />
             </VerticalStackLayout>
 
@@ -31,7 +31,7 @@
                 <Button 
                     BackgroundColor="WhiteSmoke"
                     ImageSource="icon_pesan_untuk_petugas.png"                    
-                    Clicked="OnPesanUntukPetugasClicked" HeightRequest="80" WidthRequest="100"/>
+                    Clicked="OnPesanUntukPetugasClicked" HeightRequest="80" WidthRequest="80"/>
                 <Label Text="Pesan Untuk Petugas" Style="{StaticResource labelHomeButton}" />
             </VerticalStackLayout>
 
@@ -39,7 +39,7 @@
                 <Button 
                     BackgroundColor="WhiteSmoke"
                     ImageSource="icon_telpon_penting.png"                    
-                    Clicked="OnTelponPentingClicked" HeightRequest="80" WidthRequest="100"/>
+                    Clicked="OnTelponPentingClicked" HeightRequest="80" WidthRequest="80"/>
                 <Label Text="Telpon Penting" Style="{StaticResource labelHomeButton}" />
             </VerticalStackLayout>
 
@@ -47,7 +47,7 @@
                 <Button 
                     BackgroundColor="WhiteSmoke"
                     ImageSource="icon_halo_polisi.png"                    
-                    Clicked="OnHaloPolisiClicked" HeightRequest="80" WidthRequest="100"/>
+                    Clicked="OnHaloPolisiClicked" HeightRequest="80" WidthRequest="80"/>
                 <Label Text="Halo Polisi" Style="{StaticResource labelHomeButton}" />
             </VerticalStackLayout>
 
@@ -55,7 +55,7 @@
                 <Button 
                     BackgroundColor="WhiteSmoke"
                     ImageSource="icon_penandaan_bpk.png"                    
-                    Clicked="OnPenandaanBpkClicked" HeightRequest="80" WidthRequest="100"/>
+                    Clicked="OnPenandaanBpkClicked" HeightRequest="80" WidthRequest="80"/>
                 <Label Text="Penandaan BPK" Style="{StaticResource labelHomeButton}" />
             </VerticalStackLayout>
 
@@ -63,7 +63,7 @@
                 <Button 
                     BackgroundColor="WhiteSmoke"
                     ImageSource="icon_penandaan_rukan_bhabin.png"                    
-                    Clicked="OnPenandaanRukanBhabinClicked" HeightRequest="80" WidthRequest="100"/>
+                    Clicked="OnPenandaanRukanBhabinClicked" HeightRequest="80" WidthRequest="80"/>
                 <Label Text="Penandaan Rukan Bhabin" Style="{StaticResource labelHomeButton}" />
             </VerticalStackLayout>
 
@@ -71,7 +71,7 @@
                 <Button 
                     BackgroundColor="WhiteSmoke"
                     ImageSource="icon_timestamp.png"                    
-                    Clicked="OnAplikasiTimestampClicked" HeightRequest="80" WidthRequest="100"/>
+                    Clicked="OnAplikasiTimestampClicked" HeightRequest="80" WidthRequest="80"/>
                 <Label Text="Aplikasi Timestamp" Style="{StaticResource labelHomeButton}" />
             </VerticalStackLayout>
 

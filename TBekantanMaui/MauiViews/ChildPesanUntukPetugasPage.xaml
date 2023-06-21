@@ -8,7 +8,7 @@
              Title="Pesan untuk Petugas">
     <ContentPage.Content>
         
-        <Grid>
+        <Grid Margin="10,2">
         <listview:SfListView x:Name="listView" 
                              ItemSpacing="8" AutoFitMode="Height" IsVisible="False">
             <listview:SfListView.ItemTemplate>
