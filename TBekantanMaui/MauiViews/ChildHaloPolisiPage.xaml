@@ -2,18 +2,29 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="TBekantanMaui.MauiViews.ChildHaloPolisiPage"
+             xmlns:listview="clr-namespace:Syncfusion.Maui.ListView;assembly=Syncfusion.Maui.ListView"
+             xmlns:busyIndicator="clr-namespace:Syncfusion.Maui.Core;assembly=Syncfusion.Maui.Core"
              Title="Halo Polisi">
 
-    <ContentPage.Content>
-        <ListView x:Name="listviewMain" VerticalOptions="FillAndExpand">
-            <ListView.ItemTemplate>
+    <Grid Margin="10,2">
+        <listview:SfListView x:Name="listView" 
+                             ItemSpacing="8" >
+            <listview:SfListView.ItemTemplate>
                 <DataTemplate>
-                    <TextCell Text="{Binding nama}"
-                      Detail="{Binding telp}" />
+                    <VerticalStackLayout Spacing="10">
+                        <Label FontAttributes="Bold" Text="{Binding nama}" />
+                        <Label Text="{Binding telp}" />
+                        <BoxView HeightRequest="1" Color="LightGrey" HorizontalOptions="FillAndExpand" 
+                                 Margin="0,0,0,10" />
+                    </VerticalStackLayout>
                 </DataTemplate>
-            </ListView.ItemTemplate>
-        </ListView>
+            </listview:SfListView.ItemTemplate>
+        </listview:SfListView>
 
-    </ContentPage.Content>
+        <busyIndicator:SfBusyIndicator x:Name="busyIndicator" 
+                                       AnimationType="SingleCircle"                                        
+                                       TextColor="Magenta"
+                                       SizeFactor="0.5"/>
+    </Grid>
 
 </ContentPage>
