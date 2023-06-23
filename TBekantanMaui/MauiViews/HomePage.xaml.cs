@@ -10,9 +10,9 @@ public partial class HomePage : ContentPage
 
     private async void OnPetaAreaClicked(object sender, EventArgs e)
     {
-        await DisplayAlert("Alert", "Belum Selesai", "OK");
+      await Shell.Current.GoToAsync(nameof(ChildPetaAreaPage));
 
-    }
+   }
 
     // OnLaporKegiatanClicked
     private async void OnLaporKegiatanClicked(object sender, EventArgs e)
@@ -41,14 +41,14 @@ public partial class HomePage : ContentPage
     // OnPenandaanBpkClicked
     private async void OnPenandaanBpkClicked(object sender, EventArgs e)
     {
-        await DisplayAlert("Alert", "Belum Selesai", "OK");
-    }
+      await Shell.Current.GoToAsync(nameof(ChildPenandaanBpkPage));
+   }
 
     // OnPenandaanRukanBhabinClicked
     private async void OnPenandaanRukanBhabinClicked(object sender, EventArgs e)
     {
-        await DisplayAlert("Alert", "Belum Selesai", "OK");
-    }
+      await Shell.Current.GoToAsync(nameof(ChildPenandaanRukanPage));
+   }
 
     // OnAplikasiTimestampClicked
     private async void OnAplikasiTimestampClicked(object sender, EventArgs e)
