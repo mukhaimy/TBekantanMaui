@@ -83,7 +83,7 @@
 		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#512BD4" />
 
 		<!-- Splash Screen #D48420 #dda15e-->
-		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#D48420" TintColor="#66B3FF" BaseSize="512,512" />
+		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#523A28" TintColor="#66B3FF" BaseSize="256,256" />
 
 		<!-- Images -->
 		<MauiImage Include="Resources\Images\*" />
@@ -94,6 +94,10 @@
 
 		<!-- Raw Assets (also remove the "Resources\Raw" prefix) -->
 		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <MauiImage Remove="Resources\Images\pin_user_location.png" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -112,6 +116,7 @@
 	  <None Remove="Resources\Images\icon_peta_area.png" />
 	  <None Remove="Resources\Images\icon_telpon_penting.png" />
 	  <None Remove="Resources\Images\icon_timestamp.png" />
+	  <None Remove="Resources\Images\pin_user_location.png" />
 	  <None Remove="Resources\Images\tab_menu.png" />
 	  <None Remove="Resources\Images\tab_news.png" />
 	  <None Remove="Resources\Images\tab_news_2.png" />
@@ -119,15 +124,23 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.0" />
-		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="7.0.0" />
-		<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
-		<PackageReference Include="Syncfusion.Maui.Core" Version="21.2.10" />
-		<PackageReference Include="Syncfusion.Maui.Inputs" Version="21.2.10" />
-		<PackageReference Include="Syncfusion.Maui.ListView" Version="21.2.10" />
+	  <EmbeddedResource Include="Resources\Images\pin_user_location.png" />
 	</ItemGroup>
 
 	<ItemGroup>
+		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.0" />
+		<PackageReference Include="Mapsui.Maui" Version="4.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="7.0.0" />
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+		<PackageReference Include="Syncfusion.Maui.Core" Version="22.1.34" />
+		<PackageReference Include="Syncfusion.Maui.Inputs" Version="22.1.34" />
+		<PackageReference Include="Syncfusion.Maui.ListView" Version="22.1.34" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Compile Update="MauiViews\ChildPenandaanRukanPage.xaml.cs">
+	    <DependentUpon>ChildPenandaanRukanPage.xaml</DependentUpon>
+	  </Compile>
 	  <Compile Update="MauiViews\SectionProfilePage.xaml.cs">
 	    <DependentUpon>SectionProfilePage.xaml</DependentUpon>
 	  </Compile>
@@ -140,7 +153,16 @@
 	  <MauiXaml Update="MauiViews\ChildLaporKegiatanBekantanPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="MauiViews\ChildPenandaanRukanPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="MauiViews\ChildPenandaanBpkPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="MauiViews\ChildPesanUntukPetugasPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="MauiViews\ChildPetaAreaPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="MauiViews\ChildTelponPentingPage.xaml">

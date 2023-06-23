@@ -7,9 +7,11 @@
              Title="LoadingPage">
 
     <ContentPage.Content>
-        <synccore:SfBusyIndicator x:Name="busyIndicator" Grid.Row="1"
-                                IsRunning="True"
-                                AnimationType="LinearMaterial"/>
+        <synccore:SfBusyIndicator x:Name="busyIndicator" Grid.Row="1"                                
+                                  IsRunning="True"
+                                  AnimationType="Cupertino"
+                                  IndicatorColor="{StaticResource Cornsilk}"
+                                  BackgroundColor="{StaticResource Primary}"/>
 
     </ContentPage.Content>
 

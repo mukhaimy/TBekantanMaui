@@ -22,8 +22,8 @@ public partial class LoadingPage : ContentPage
 
     async Task<bool> isAuthenticated()
     {
-        //Random rnd = new Random();
-        //await Task.Delay(rnd.Next(400,2500));
+        Random rnd = new Random();
+        await Task.Delay(rnd.Next(600,1400));
         if (Preferences.ContainsKey("hasAuth"))
         {
             bool hasAuth = Preferences.Get("hasAuth", false);
