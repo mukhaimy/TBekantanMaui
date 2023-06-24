@@ -88,5 +88,4 @@ namespace TBekantanMaui.WApiModels
         public string created_at { get; set; }
         public string updated_at { get; set; }
     }
-
 }

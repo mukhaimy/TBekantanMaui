@@ -6,16 +6,21 @@ public partial class HomePage : ContentPage
 	{
 		InitializeComponent();
 	}
-
-
-    private async void OnPetaAreaClicked(object sender, EventArgs e)
-    {
+   
+   // onPetaAreaClicked
+   private async void OnPetaAreaClicked(object sender, EventArgs e)
+   {
       await Shell.Current.GoToAsync(nameof(ChildPetaAreaPage));
-
    }
 
-    // OnLaporKegiatanClicked
-    private async void OnLaporKegiatanClicked(object sender, EventArgs e)
+   //onLaporKarthutlaClicked
+   private async void OnLaporKarthulaClicked(object sender, EventArgs e)
+   {
+      await Shell.Current.GoToAsync(nameof(ChildLaporKarthulaPage));
+   }
+
+   // OnLaporKegiatanClicked
+   private async void OnLaporKegiatanClicked(object sender, EventArgs e)
     {        
         await Shell.Current.GoToAsync(nameof(ChildLaporKegiatanBekantanPage));
     }

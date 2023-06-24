@@ -1,3 +1,5 @@
+using TBekantanMaui.WApiModels;
+
 namespace TBekantanMaui.MauiViews;
 
 public partial class LoginMasyarakatPage : ContentPage
@@ -6,4 +8,62 @@ public partial class LoginMasyarakatPage : ContentPage
 	{
 		InitializeComponent();
 	}
+
+   private async void LoginButton_Clicked(object sender, EventArgs e)
+   {
+      btnLogin.IsEnabled = false;
+      btnLupaPassword.IsEnabled = false;
+      // await SecureStorage.SetAsync("hasAuth", "true");
+      // Preferences.Set("hasAuth", true);
+      ObjLoginMasyarakat loginMasyarakat1 = await DoLogin(entryUsername.Text, entryPassword.Text);
+      if (loginMasyarakat1 == null)
+      {
+         await DisplayAlert("Login Error", "Username atau Password SALAH", "OK");
+
+         btnLogin.IsEnabled = true;
+         btnLupaPassword.IsEnabled = true;
+         return;
+      }
+
+      if (loginMasyarakat1.is_login)
+      {
+         Preferences.Set("hasAuth", true);
+         Preferences.Set("username", entryUsername.Text);
+
+         if (loginMasyarakat1.data != null)
+         {
+            Preferences.Set("nama_person", loginMasyarakat1.data.nama);
+            Preferences.Set("id_user", loginMasyarakat1.data.id);
+         }
+         else
+         {
+            Preferences.Set("nama_person", "?");
+         }
+
+         btnLogin.IsEnabled = true;
+         btnLupaPassword.IsEnabled = true;
+
+         await Shell.Current.GoToAsync($"///home");
+
+      }
+      else
+      {
+         await DisplayAlert("Login Error", "Username atau Password SALAH", "OK");
+
+         btnLogin.IsEnabled = true;
+         btnLupaPassword.IsEnabled = true;
+      }
+
+   }
+
+   private void btnLupaPassword_Clicked(object sender, EventArgs e)
+   {
+
+   }
+
+   private async Task<ObjLoginMasyarakat> DoLogin(string username, string password)
+   {
+      var mainData = await Services.BasicBekantanApiQuery.PostLoginMasyarakat(username, password);
+      return mainData;
+   }
 }
