@@ -121,8 +121,22 @@ namespace TBekantanMaui.Services
             return hsl;
         }
 
+      public static async Task<ObjLoginMasyarakat> PostLoginMasyarakat(string username, string password)
+      {
+         string device_id = await PostDeviceId(username);
 
-        #endregion
+         string baseContent = "\"no_telpon\": \"" + username + "\"";
+         baseContent += ", \"password\": \"" + password + "\"";
+         baseContent += ", \"device_id\": \"" + device_id + "\"";
+         var httpContent = new StringContent("{ " + baseContent + " }", Encoding.UTF8, "application/json");
 
-    }
+         string jsonResult = await BasicPostStringAsync("api/v1/checkLogin", httpContent);        
+         ObjLoginMasyarakat hsl = JsonConvert.DeserializeObject<ObjLoginMasyarakat>(jsonResult);
+         return hsl;
+      }
+
+
+      #endregion
+
+   }
 }
