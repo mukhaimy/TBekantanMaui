@@ -14,15 +14,14 @@ public partial class SectionLaporanMasyarakatPage : ContentPage
         LoadData();
     }
 
-    private void LoadData()
+    private async void LoadData()
     {
         busyIndicator.IsVisible = true;
         busyIndicator.IsRunning = true;
         listView.IsVisible = false;
 
-        var mainData = Services.BasicBekantanApiQuery
-            .PostTimelineApiMasyarakat(80254, null, null)
-            .GetAwaiter().GetResult();
+        var mainData = await Services.BasicBekantanApiQuery
+            .PostTimelineApiMasyarakat(80254, null, null);
 
         string imgServerPath = "http://bekantan.kalsel.polri.go.id/bekantan-admin/public/";
         foreach (var item in mainData.data)

@@ -10,15 +10,19 @@
     <ContentPage.Content>
 
         <Grid>
-            <listview:SfListView x:Name="listView" 
-                             ItemSpacing="8" AutoFitMode="Height" IsVisible="False">
+            <listview:SfListView x:Name="listView" ItemSpacing="8"
+                              AutoFitMode="Height" IsVisible="False">
                 <listview:SfListView.ItemTemplate>
                     <DataTemplate>
-                        <VerticalStackLayout Spacing="2" Padding="10,0">
-                            <Image Source="{Binding foto}" HeightRequest="200" Aspect="AspectFill"/>
-                            <Label Text="{Binding keterangan}"  />
-                            <BoxView HeightRequest="1" Margin="0,2,0,10" Color="LightGray" />
-                        </VerticalStackLayout>
+                        <ViewCell>
+                            <Frame BorderColor="DarkGray" CornerRadius="4">
+                                <VerticalStackLayout Spacing="2" Padding="4,0">
+                                    <Image Source="{Binding foto}" HeightRequest="220" Aspect="AspectFill"/>
+                                    <Label Text="{Binding keterangan}"  />
+                                    <Label Text="Sekedar tambahan" TextColor="CadetBlue" Margin="0,10" />
+                                </VerticalStackLayout>
+                            </Frame>
+                        </ViewCell>
                     </DataTemplate>
                 </listview:SfListView.ItemTemplate>
             </listview:SfListView>

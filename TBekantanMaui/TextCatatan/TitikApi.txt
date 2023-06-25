@@ -1,0 +1,54 @@
+﻿'provinsi' = 'KALIMANTAN SELATAN'
+tanggal_awal
+tanggal_akhir
+
+
+
+peta_api/petaApi
+http://bekantan.kalsel.polri.go.id/bekantan-api/api/v1/peta_api/petaApi
+
+
+SELECT * from t_titik_api AS ta WHERE ta.provinsi = 'Kalimantan Selatan' AND ta.date BETWEEN '2023-06-09' AND '2023-06-12' ORDER BY 1 desc LIMIT 10 
+
+
+
+provinsi
+******************************
+Aceh
+Sumatra Utara
+Sumatra Barat
+Riau
+Jambi
+Sumatra Selatan
+Bengkulu
+Lampung
+Kepulauan Bangka Belitung
+Kepulauan Riau
+Daerah Khusus Ibukota Jakarta
+Jawa Barat
+Jawa Tengah
+Daerah Istimewa Yogyakarta
+Jawa Timur
+Banten
+Bali
+Nusa Tenggara Barat
+Nusa Tenggara Timur
+Kalimantan Barat
+Kalimantan Tengah
+Kalimantan Selatan
+Kalimantan Timur
+Kalimantan Utara
+Sulawesi Utara
+Sulawesi Tengah
+Sulawesi Selatan
+Sulawesi Tenggara
+Gorontalo
+Sulawesi Barat
+Maluku
+Maluku Utara
+Papua
+Papua Barat
+Papua Selatan
+Papua Tengah
+Papua Pegunungan
+Papua Barat Daya
