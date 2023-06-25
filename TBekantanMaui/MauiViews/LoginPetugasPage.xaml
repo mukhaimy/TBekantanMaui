@@ -10,7 +10,6 @@
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"></RowDefinition>
                 <RowDefinition Height="Auto"></RowDefinition>
-                <RowDefinition Height="Auto"></RowDefinition>
 
                 <RowDefinition Height="Auto"></RowDefinition>
                 <RowDefinition Height="Auto"></RowDefinition>
@@ -19,14 +18,21 @@
                 <RowDefinition Height="Auto"></RowDefinition>
                 <RowDefinition Height="Auto"></RowDefinition>
             </Grid.RowDefinitions>
-            <Image Grid.Row="0"  Source="bekantan_nue.png" HeightRequest="110" HorizontalOptions="Center" Margin="10"/>
-            <Label Grid.Row="1"  Text="Selamat Datang Petugas!" FontSize="20" FontAttributes="Bold" TextColor="#1C375C" HorizontalOptions="CenterAndExpand"></Label>
-            <Label Grid.Row="2" Text="NRP" FontSize="12" TextColor="Red" />
-            <Entry Grid.Row="3" x:Name="entryUsername" Placeholder="NRP" HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand"></Entry>
-            <Label Grid.Row="4" Text="Passowrd" FontSize="12" TextColor="Red" />
-            <Entry Grid.Row="5" x:Name="entryPassword" Placeholder="Password" IsPassword="True" HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand"></Entry>
-            <Button Grid.Row="6" Text="Login" Margin="0,18,0,0" BackgroundColor="#1C375C" x:Name="btnLogin" Clicked="LoginButton_Clicked"></Button>
-            <Button Grid.Row="7" Text="Lupa Password" Margin="0,14,0,0"  BackgroundColor="#1C375C" x:Name="btnLupaPassword" Clicked="btnLupaPassword_Clicked"></Button>
+            <!--<Image Grid.Row="0"  Source="bekantan_nue.png" HeightRequest="110" HorizontalOptions="Center" Margin="10"/>-->
+            <HorizontalStackLayout Grid.Row="0" HorizontalOptions="Fill" Spacing="10" Margin="0,20">
+                <Image Source="login_petugas.png" HeightRequest="50"/>
+                <VerticalStackLayout VerticalOptions="End">
+                    <Label Text="User Login" FontSize="14" />
+                    <Label Text="PETUGAS" FontSize="22" />
+                </VerticalStackLayout>
+            </HorizontalStackLayout>
+            
+            <Label Grid.Row="1" Text="NRP" FontSize="12" TextColor="Red" />
+            <Entry Grid.Row="2" x:Name="entryUsername" Placeholder="NRP" HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand"></Entry>
+            <Label Grid.Row="3" Text="Passowrd" FontSize="12" TextColor="Red" />
+            <Entry Grid.Row="4" x:Name="entryPassword" Placeholder="Password" IsPassword="True" HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand"></Entry>
+            <Button Grid.Row="5" Text="Login" Margin="0,18,0,0" BackgroundColor="#1C375C" x:Name="btnLogin" Clicked="LoginButton_Clicked"></Button>
+            <Button Grid.Row="6" Text="Lupa Password" Margin="0,14,0,0"  BackgroundColor="#1C375C" x:Name="btnLupaPassword" Clicked="btnLupaPassword_Clicked"></Button>
             <!--<Label Grid.Row="8" Margin="0,-4,0,0" Text="Don't have an account? Sign up here" HorizontalOptions="CenterAndExpand"></Label>-->
         </Grid>
     </ContentPage.Content>
