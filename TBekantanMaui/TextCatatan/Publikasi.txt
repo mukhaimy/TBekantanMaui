@@ -1,4 +1,11 @@
-﻿dotnet build -f net7.0-android  --configuration Release
+﻿https://www.telerik.com/blogs/publishing-dotnet-maui-app-android
+https://www.youtube.com/watch?v=zguQvyVw7bo
+https://www.youtube.com/watch?v=Y_RZWiGN6rc
+
+----------------------------------------------------------
+
+
+dotnet build -f net7.0-android  --configuration Release
 
 keytool -genkey -v -keystore tbekantanmauikey.keystore -alias key -keyalg RSA -keysize 2048 -validity 10000
 ---
@@ -9,3 +16,6 @@ organizational:polri
 city:Banjarmasin
 province:Kalimatan Selatan
 country:id
+
+
+dotnet publish -f:net7.0-android -c:Release /p:AndroidSigningKeyPass=Banjarmasin1 /p:AndroidSigningStorePass=Banjarmasin1
