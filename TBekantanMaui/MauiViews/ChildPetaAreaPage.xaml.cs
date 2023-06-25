@@ -2,6 +2,7 @@ using Mapsui.Projections;
 using Mapsui.Tiling;
 using Map = Mapsui.Map;
 using Mapsui.Extensions;
+using Mapsui;
 
 
 namespace TBekantanMaui.MauiViews;
@@ -20,26 +21,13 @@ public partial class ChildPetaAreaPage : ContentPage
 
    private async void ChildPetaAreaPage_Loaded(object sender, EventArgs e)
    {
-
-      mapCtrl.Map = CreateBaseKalimantanMap().GetAwaiter().GetResult();
+      mapCtrl.Map = await CreateBaseKalimantanMap();
 
       if (isFirstLoad)
       {
-
          Services.Maps.UserPositionLayerService layerService = new Services.Maps.UserPositionLayerService();
          var userpositionLayer = await layerService.CreateUserPointLayer();
-         mapCtrl.Map.Layers.Add(userpositionLayer);
-         
-         //if (mapCtrl.Map != null)
-         //{
-         //   var map1 = mapCtrl.Map;
-         //   var usrLocation = GetCurrentLocation().GetAwaiter().GetResult();
-         //   usrLatitude = usrLocation.Latitude;
-         //   usrLongitude = usrLocation.Longitude;
-         //   map1.Layers.Add(CreateUserPointLayer());
-         //}
-         
-         
+         mapCtrl.Map.Layers.Add(userpositionLayer);        
       }
       isFirstLoad = false;
    }
@@ -55,4 +43,15 @@ public partial class ChildPetaAreaPage : ContentPage
       return Task.FromResult(map);
    }
 
+   private async void btnTitikApi_Clicked(object sender, EventArgs e)
+   {
+      
+      Services.Maps.TitikFireService service = new Services.Maps.TitikFireService("KALIMANTAN SELATAN",
+         new DateTime(2023, 6, 10), new DateTime(2023, 6, 12));
+
+      mapCtrl.Map = await service.CreateMapAsync();      
+
+   }
+
+   
 }

@@ -12,11 +12,11 @@ public partial class ChildHaloPolisiPage : ContentPage
       
    }
 
-   private void ListView_Loaded(object sender, Syncfusion.Maui.ListView.ListViewLoadedEventArgs e)
+   private async void ListView_Loaded(object sender, Syncfusion.Maui.ListView.ListViewLoadedEventArgs e)
    {
       busyIndicator.IsRunning = true;
       busyIndicator.IsVisible = true;
-      var mainData = Services.BasicBekantanApiQuery.PostHeloPolisi().GetAwaiter().GetResult();
+      var mainData = await Services.BasicBekantanApiQuery.PostHeloPolisi();
       listView.ItemsSource = mainData.data;
       busyIndicator.IsRunning = false;
       busyIndicator.IsVisible = false;
