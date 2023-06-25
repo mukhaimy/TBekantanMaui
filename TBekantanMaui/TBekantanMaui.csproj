@@ -15,7 +15,7 @@
 		<ApplicationTitle>TBekantanMaui</ApplicationTitle>
 
 		<!-- App Identifier -->
-		<ApplicationId>com.companyname.tbekantanmaui</ApplicationId>
+		<ApplicationId>com.bayuarief.tbekantanmaui</ApplicationId>
 		<ApplicationIdGuid>d2409cbe-f0ee-482d-9120-ace0f40ab434</ApplicationIdGuid>
 
 		<!-- Versions -->
@@ -77,6 +77,15 @@
 	  <ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
 	  <ApplicationId>com.bayuarief.tbekantanmaui</ApplicationId>
 	</PropertyGroup>
+
+	<PropertyGroup Condition="$(TargetFramework.Contains('-android')) and '$(Configuration)' == 'Release'">
+		<AndroidKeyStore>True</AndroidKeyStore>
+		<AndroidSigningKeyStore>..\tbekantanmauikey.keystore</AndroidSigningKeyStore>
+		<AndroidSigningKeyAlias>key</AndroidSigningKeyAlias>
+		<AndroidSigningKeyPass>Banjarmasin1</AndroidSigningKeyPass>
+		<AndroidSigningStorePass>Banjarmasin1</AndroidSigningStorePass>
+	</PropertyGroup>
+
 
 	<ItemGroup>
 		<!-- App Icon -->
