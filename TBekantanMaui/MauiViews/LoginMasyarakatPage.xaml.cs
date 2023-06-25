@@ -39,6 +39,8 @@ public partial class LoginMasyarakatPage : ContentPage
          {
             Preferences.Set("nama_person", "?");
          }
+         Preferences.Set("is_petugas", false);
+         Preferences.Set("is_masyarakat", true);
 
          btnLogin.IsEnabled = true;
          btnLupaPassword.IsEnabled = true;

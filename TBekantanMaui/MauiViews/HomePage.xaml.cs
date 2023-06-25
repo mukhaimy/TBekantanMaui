@@ -2,26 +2,40 @@ namespace TBekantanMaui.MauiViews;
 
 public partial class HomePage : ContentPage
 {
-	public HomePage()
-	{
-		InitializeComponent();
-	}
-   
-   // onPetaAreaClicked
-   private async void OnPetaAreaClicked(object sender, EventArgs e)
-   {
-      await Shell.Current.GoToAsync(nameof(ChildPetaAreaPage));
-   }
+    public HomePage()
+    {
+        InitializeComponent();
 
-   //onLaporKarthutlaClicked
-   private async void OnLaporKarthulaClicked(object sender, EventArgs e)
-   {
-      await Shell.Current.GoToAsync(nameof(ChildLaporKarthulaPage));
-   }
+        #region Menu Grid
+        gridPetugas.IsVisible = false;
+        gridMasyarakat.IsVisible = false;
+        bool isPetugas = Preferences.Get("is_petugas", false);
+        if (isPetugas)
+        {
+            gridPetugas.IsVisible = true;
+            gridMasyarakat.IsVisible = false;
+        }
+        else
+        {
+            bool isMasyarakat = Preferences.Get("is_masyarakat", false);
+            if (isMasyarakat)
+            {
+                gridPetugas.IsVisible = false;
+                gridMasyarakat.IsVisible = true;
+            }
+        }
+        #endregion
+    }
 
-   // OnLaporKegiatanClicked
-   private async void OnLaporKegiatanClicked(object sender, EventArgs e)
-    {        
+    // onPetaAreaClicked
+    private async void OnPetaAreaClicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(ChildPetaAreaPage));
+    }
+
+    // OnLaporKegiatanClicked
+    private async void OnLaporKegiatanClicked(object sender, EventArgs e)
+    {
         await Shell.Current.GoToAsync(nameof(ChildLaporKegiatanBekantanPage));
     }
 
@@ -46,14 +60,14 @@ public partial class HomePage : ContentPage
     // OnPenandaanBpkClicked
     private async void OnPenandaanBpkClicked(object sender, EventArgs e)
     {
-      await Shell.Current.GoToAsync(nameof(ChildPenandaanBpkPage));
-   }
+        await Shell.Current.GoToAsync(nameof(ChildPenandaanBpkPage));
+    }
 
     // OnPenandaanRukanBhabinClicked
     private async void OnPenandaanRukanBhabinClicked(object sender, EventArgs e)
     {
-      await Shell.Current.GoToAsync(nameof(ChildPenandaanRukanPage));
-   }
+        await Shell.Current.GoToAsync(nameof(ChildPenandaanRukanPage));
+    }
 
     // OnAplikasiTimestampClicked
     private async void OnAplikasiTimestampClicked(object sender, EventArgs e)
@@ -61,6 +75,27 @@ public partial class HomePage : ContentPage
         await DisplayAlert("Alert", "Belum Selesai", "OK");
         // await Shell.Current.GoToAsync(nameof(ChildTest1Page));
     }
+
+    #region Masyarakat
+    //onLaporKarthutlaClicked
+    private async void OnLaporKarhutlaClicked(object sender, EventArgs e)
+    {
+        // await Shell.Current.GoToAsync(nameof(ChildLaporKarthulaPage));
+    }
+
+    // OnPesanUntukMasyarakatClicked
+    private async void OnPesanUntukMasyarakatClicked(object sender, EventArgs e)
+    {
+        // await Shell.Current.GoToAsync(nameof(ChildLaporKarthulaPage));
+    }
+
+    // OnLaporanTambangIlegalClicked
+    private async void OnLaporanTambangIlegalClicked(object sender, EventArgs e)
+    {
+        // await Shell.Current.GoToAsync(nameof(ChildLaporKarthulaPage));
+    }
+    #endregion
+
 
 
 }

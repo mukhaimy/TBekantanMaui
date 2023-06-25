@@ -90,7 +90,7 @@
                     <ImageButton 
                     BackgroundColor="Transparent"
                     Source="icon_lapor_kegiatan.png"                    
-                    Clicked="OnLaporKarthutlaClicked" HeightRequest="64" WidthRequest="64"/>
+                    Clicked="OnLaporKarhutlaClicked" HeightRequest="64" WidthRequest="64"/>
                     <Label Text="Lapor KARHUTLA" Style="{StaticResource labelHomeButton}" />
                 </VerticalStackLayout>
 

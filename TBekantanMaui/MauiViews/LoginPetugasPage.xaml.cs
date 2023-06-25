@@ -5,66 +5,68 @@ namespace TBekantanMaui.MauiViews;
 
 public partial class LoginPetugasPage : ContentPage
 {
-	public LoginPetugasPage()
-	{
-		InitializeComponent();
-	}
+   public LoginPetugasPage()
+   {
+      InitializeComponent();
+   }
 
-    private async void LoginButton_Clicked(object sender, EventArgs e)
-    {
-        btnLogin.IsEnabled = false;
-        btnLupaPassword.IsEnabled = false;
-        // await SecureStorage.SetAsync("hasAuth", "true");
-        // Preferences.Set("hasAuth", true);
-        ObjLoginPetugas loginPetugas1 = await DoLogin(entryUsername.Text, entryPassword.Text);
-        if (loginPetugas1 == null)
-        {
-            await DisplayAlert("Login Error", "Username atau Password SALAH", "OK");
+   private async void LoginButton_Clicked(object sender, EventArgs e)
+   {
+      btnLogin.IsEnabled = false;
+      btnLupaPassword.IsEnabled = false;
+      // await SecureStorage.SetAsync("hasAuth", "true");
+      // Preferences.Set("hasAuth", true);
+      ObjLoginPetugas loginPetugas1 = await DoLogin(entryUsername.Text, entryPassword.Text);
+      if (loginPetugas1 == null)
+      {
+         await DisplayAlert("Login Error", "Username atau Password SALAH", "OK");
 
-            btnLogin.IsEnabled = true;
-            btnLupaPassword.IsEnabled = true;
-            return;
-        }
+         btnLogin.IsEnabled = true;
+         btnLupaPassword.IsEnabled = true;
+         return;
+      }
 
-        if(loginPetugas1.is_login)
-        {
-            Preferences.Set("hasAuth", true);
-            Preferences.Set("username", entryUsername.Text);
+      if (loginPetugas1.is_login)
+      {
+         Preferences.Set("hasAuth", true);
+         Preferences.Set("username", entryUsername.Text);
 
-            if(loginPetugas1.data != null)
-            {
-                Preferences.Set("nama_person", loginPetugas1.data.nama);
-                Preferences.Set("id_user", loginPetugas1.data.id);
-            }
-            else
-            {
-                Preferences.Set("nama_person", "?");
-            }
+         if (loginPetugas1.data != null)
+         {
+            Preferences.Set("nama_person", loginPetugas1.data.nama);
+            Preferences.Set("id_user", loginPetugas1.data.id);            
+         }
+         else
+         {
+            Preferences.Set("nama_person", "?");
+         }
+         Preferences.Set("is_petugas", true);
+         Preferences.Set("is_masyarakat", false);
 
-            btnLogin.IsEnabled = true;
-            btnLupaPassword.IsEnabled = true;
+         btnLogin.IsEnabled = true;
+         btnLupaPassword.IsEnabled = true;
 
-            await Shell.Current.GoToAsync($"///home");
+         await Shell.Current.GoToAsync($"///home");
 
-        }
-        else
-        {
-            await DisplayAlert("Login Error", "Username atau Password SALAH", "OK");
+      }
+      else
+      {
+         await DisplayAlert("Login Error", "Username atau Password SALAH", "OK");
 
-            btnLogin.IsEnabled = true;
-            btnLupaPassword.IsEnabled = true;
-        }
+         btnLogin.IsEnabled = true;
+         btnLupaPassword.IsEnabled = true;
+      }
 
-    }
+   }
 
-    private void btnLupaPassword_Clicked(object sender, EventArgs e)
-    {
+   private void btnLupaPassword_Clicked(object sender, EventArgs e)
+   {
 
-    }
+   }
 
-    private async Task<ObjLoginPetugas> DoLogin(string username, string password)
-    {
-        var mainData = await Services.BasicBekantanApiQuery.PostLoginPetugas(username, password);
-        return mainData;
-    }
+   private async Task<ObjLoginPetugas> DoLogin(string username, string password)
+   {
+      var mainData = await Services.BasicBekantanApiQuery.PostLoginPetugas(username, password);
+      return mainData;
+   }
 }

@@ -118,6 +118,8 @@
 	  <None Remove="Resources\Images\icon_peta_area.png" />
 	  <None Remove="Resources\Images\icon_telpon_penting.png" />
 	  <None Remove="Resources\Images\icon_timestamp.png" />
+	  <None Remove="Resources\Images\login_masyarakat.png" />
+	  <None Remove="Resources\Images\login_petugas.png" />
 	  <None Remove="Resources\Images\pin_user_location.png" />
 	  <None Remove="Resources\Images\tab_menu.png" />
 	  <None Remove="Resources\Images\tab_news.png" />
@@ -176,9 +178,6 @@
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="MauiViews\ChildTest1Page.xaml">
-	    <Generator>MSBuild:Compile</Generator>
-	  </MauiXaml>
-	  <MauiXaml Update="MauiViews\homeMasyarakat.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="MauiViews\HomePage.xaml">
