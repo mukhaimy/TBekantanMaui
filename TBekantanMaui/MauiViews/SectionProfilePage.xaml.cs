@@ -14,10 +14,11 @@ public partial class SectionProfilePage : ContentPage
     {
         if (await DisplayAlert("Are you sure?", "You will be logged out.", "Yes", "No"))
         {
-            Preferences.Set("hasAuth", false);
-            Preferences.Set("username", string.Empty);
-            Preferences.Set("nama_person", string.Empty);
-            Preferences.Set("id_user", -1);
+            //Preferences.Set("hasAuth", false);
+            //Preferences.Set("username", string.Empty);
+            //Preferences.Set("nama_person", string.Empty);
+            //Preferences.Set("id_user", -1);
+            Preferences.Clear();
 
             await Shell.Current.GoToAsync("///prelogin");
         }
