@@ -18,8 +18,6 @@ public partial class PopupFilterTitikPanasPage : Popup
         dtpTanggalAwal.Date = TanggalAwal;
         dtpTanggalAkhir.Date = TanggalAkhir;
         cmbProvinsi.ItemsSource = NamaProvinsi();
-
-        
     }
 
     private List<string> NamaProvinsi()
@@ -81,7 +79,6 @@ public partial class PopupFilterTitikPanasPage : Popup
             Provinsi = string.Empty;
         }
         
-
         Close(true);
     }
 
