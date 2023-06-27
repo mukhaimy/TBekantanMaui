@@ -5,7 +5,7 @@
              xmlns:map="clr-namespace:Mapsui.UI.Maui;assembly=Mapsui.UI.Maui"
              Title="Peta Area">
     <Grid Grid.Row="2" RowDefinitions="Auto,*">
-        <HorizontalStackLayout Padding="10" BackgroundColor="{StaticResource Gray400}" Spacing="10">
+        <HorizontalStackLayout Padding="8" BackgroundColor="{StaticResource Gray400}" >
             <Button x:Name="btnTitikApi" Text="Titik Panas" Clicked="btnTitikApi_Clicked"/>
             <Button x:Name="btnFilterData" Text="Filter Data"/>
             <Button x:Name="btnFilterKesatuan" Text="Filter Kesatuan"/>

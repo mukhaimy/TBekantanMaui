@@ -19,7 +19,7 @@ using Mapsui.Tiling;
 // https://mapsui.com/samples/
 namespace TBekantanMaui.Services.Maps
 {
-   public class TitikFireService : MyBasicHttpService
+   public class TitikPanasService : MyBasicHttpService
    {
       public string Provinsi { get; private set; }
       public DateTime TanggalAwal { get; private set; }
@@ -27,14 +27,14 @@ namespace TBekantanMaui.Services.Maps
 
 
 
-      public TitikFireService()
+      public TitikPanasService()
       {
          Provinsi = string.Empty;
          TanggalAkhir = DateTime.Today.AddDays(1);
          TanggalAwal = DateTime.Today;
       }
 
-      public TitikFireService(string provinsi, DateTime tanggal_awal, DateTime tanggal_akhir)
+      public TitikPanasService(string provinsi, DateTime tanggal_awal, DateTime tanggal_akhir)
       {
          Provinsi = provinsi;
          TanggalAwal = tanggal_awal;

@@ -27,7 +27,7 @@ public partial class ChildPetaAreaPage : ContentPage
       {
          Services.Maps.UserPositionLayerService layerService = new Services.Maps.UserPositionLayerService();
          var userpositionLayer = await layerService.CreateUserPointLayer();
-         mapCtrl.Map.Layers.Add(userpositionLayer);        
+         mapCtrl.Map.Layers.Add(userpositionLayer);
       }
       isFirstLoad = false;
    }
@@ -46,7 +46,7 @@ public partial class ChildPetaAreaPage : ContentPage
    private async void btnTitikApi_Clicked(object sender, EventArgs e)
    {
       
-      Services.Maps.TitikFireService service = new Services.Maps.TitikFireService("KALIMANTAN SELATAN",
+      Services.Maps.TitikPanasService service = new Services.Maps.TitikPanasService("KALIMANTAN SELATAN",
          new DateTime(2023, 6, 10), new DateTime(2023, 6, 12));
 
       mapCtrl.Map = await service.CreateMapAsync();      
