@@ -29,42 +29,42 @@ namespace TBekantanMaui.Services.Maps
       }
 
       #region Get Current Location
-      public async Task<bool> GetCachedLocation()
-      {
-         try
-         {
-            Location location = await Geolocation.Default.GetLastKnownLocationAsync();
+      //public async Task<bool> GetCachedLocation()
+      //{
+      //   try
+      //   {
+      //      Location location = await Geolocation.Default.GetLastKnownLocationAsync();
 
-            if (location != null)
-            {
-               usrLatitude = location.Latitude;
-               usrLongitude = location.Longitude;
-               return true;
-            }
-            return false;
-               // return $"Latitude: {location.Latitude}, Longitude: {location.Longitude}, Altitude: {location.Altitude}";
-         }
-         catch (FeatureNotSupportedException fnsEx)
-         {
-            // Handle not supported on device exception
-            return false;
-         }
-         catch (FeatureNotEnabledException fneEx)
-         {
-            // Handle not enabled on device exception
-            return false;
-         }
-         catch (PermissionException pEx)
-         {
-            // Handle permission exception
-            return false;
-         }
-         catch (Exception ex)
-         {
-            // Unable to get location
-            return false;
-         }         
-      }
+      //      if (location != null)
+      //      {
+      //         usrLatitude = location.Latitude;
+      //         usrLongitude = location.Longitude;
+      //         return true;
+      //      }
+      //      return false;
+      //         // return $"Latitude: {location.Latitude}, Longitude: {location.Longitude}, Altitude: {location.Altitude}";
+      //   }
+      //   catch (FeatureNotSupportedException fnsEx)
+      //   {
+      //      // Handle not supported on device exception
+      //      return false;
+      //   }
+      //   catch (FeatureNotEnabledException fneEx)
+      //   {
+      //      // Handle not enabled on device exception
+      //      return false;
+      //   }
+      //   catch (PermissionException pEx)
+      //   {
+      //      // Handle permission exception
+      //      return false;
+      //   }
+      //   catch (Exception ex)
+      //   {
+      //      // Unable to get location
+      //      return false;
+      //   }         
+      //}
 
       private CancellationTokenSource _cancelTokenSource;
       private bool _isCheckingLocation;
@@ -123,7 +123,7 @@ namespace TBekantanMaui.Services.Maps
 
 
 
-      private async Task<IEnumerable<IFeature>> CreateUserFeatures()
+      public async Task<IEnumerable<IFeature>> CreateUserFeatures()
       {
          Location usrLocation = await GetCurrentLocation();
          if (usrLocation != null)

@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.Logging;
 using Syncfusion.Maui.Core.Hosting;
 using SkiaSharp.Views.Maui.Controls.Hosting;
+using CommunityToolkit.Maui;
 
 namespace TBekantanMaui;
 
@@ -11,7 +12,7 @@ public static class MauiProgram
 		var builder = MauiApp.CreateBuilder();
 		builder
 			.UseMauiApp<App>()
-            // .UseMauiCommunityToolkit()
+            .UseMauiCommunityToolkit()
             .UseSkiaSharp(true)
             .ConfigureSyncfusionCore()
             .ConfigureFonts(fonts =>

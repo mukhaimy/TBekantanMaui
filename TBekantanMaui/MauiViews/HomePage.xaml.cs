@@ -30,7 +30,7 @@ public partial class HomePage : ContentPage
     // onPetaAreaClicked
     private async void OnPetaAreaClicked(object sender, EventArgs e)
     {
-        await Shell.Current.GoToAsync(nameof(ChildPetaAreaPage));
+        await Shell.Current.GoToAsync(nameof(ChildPetaArea2Page));
     }
 
     // OnLaporKegiatanClicked

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TBekantanMaui.MauiViews.ChildPetaArea2Page"
+             xmlns:map="clr-namespace:Mapsui.UI.Maui;assembly=Mapsui.UI.Maui"             
+             Title="Peta Area">
+
+    <Grid Grid.Row="2" RowDefinitions="Auto,*">
+        <StackLayout>
+            <HorizontalStackLayout Padding="10" BackgroundColor="{StaticResource Gray300}" Spacing="10">
+                <ImageButton x:Name="btnTitikPanas" 
+                         Source="imgbtn_titikpanas.png" 
+                         Style="{StaticResource imgbtnSimple}"
+                         Clicked="btnTitikPanas_Clicked" />
+
+                <ImageButton x:Name="btnFilterData" 
+                         Source="imgbtn_filterdata.png" 
+                         Style="{StaticResource imgbtnSimple}"
+                         Clicked="btnFilterData_Clicked" />
+
+                <ImageButton x:Name="btnFilterKesatuan" 
+                         Source="imgbtn_filterkantor.png" 
+                         Style="{StaticResource imgbtnSimple}"
+                         Clicked="btnFilterKesatuan_Clicked" />
+            </HorizontalStackLayout>
+            
+            <!--<popup:SfPopup x:Name="popupFilterTitikPanas" HeaderTitle="Filter Titik Panas">
+                <popup:SfPopup.ContentTemplate>
+                    <DataTemplate>
+                        <VerticalStackLayout Padding="10" Spacing="4">
+                            <Label Text="Tanggal Awal" TextColor="DarkBlue" />
+                            <DatePicker x:Name="dtpFtpTanggalAwal" MinimumDate="01/01/2010" />
+                            <Label Text="Tanggal Akhir" TextColor="DarkBlue" />
+                            <DatePicker x:Name="dtpFtpTanggalAkhir" MinimumDate="01/01/2010" />
+                            <Label Text="Provinsi" />
+                            <editors:SfComboBox x:Name="cmbFtpProvinsi" />
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </popup:SfPopup.ContentTemplate>
+            </popup:SfPopup>-->
+        </StackLayout>
+        <map:MapControl x:Name="mapCtrl" Grid.Row="1" />
+    </Grid>
+
+</ContentPage>

@@ -1,0 +1,212 @@
+using Mapsui.Extensions;
+using Mapsui.Layers;
+using Mapsui.Projections;
+using Mapsui.Styles;
+using Mapsui.Tiling;
+using Mapsui;
+using Map = Mapsui.Map;
+using TBekantanMaui.WApiModels.Peta;
+using CommunityToolkit.Maui.Views;
+
+namespace TBekantanMaui.MauiViews;
+
+public partial class ChildPetaArea2Page : ContentPage
+{
+    public ChildPetaArea2Page()
+    {
+        InitializeComponent();
+        this.Loaded += ChildPetaArea2Page_Loaded;
+    }
+
+    private async void ChildPetaArea2Page_Loaded(object sender, EventArgs e)
+    {
+        mapCtrl.Map = await CreateMapAsync(); // await TitikPanas_CreateMapAsync();
+    }
+
+    #region Basic Map
+
+    public async Task<Map> CreateMapAsync()
+    {
+        var map = new Map();
+        map.Layers.Add(OpenStreetMap.CreateTileLayer());
+
+        var sphericalMercatorCoordinate = SphericalMercator.FromLonLat(115.283758, -3.092642).ToMPoint();
+
+        map.Home = n => n.CenterOnAndZoomTo(sphericalMercatorCoordinate, n.Resolutions[5]);
+        map.Layers.Add(CreatePointLayer());
+        //Services.Maps.UserPositionLayerService layerService = new Services.Maps.UserPositionLayerService();
+        //var userpositionLayer = await layerService.CreateUserPointLayer();
+        //mapCtrl.Map.Layers.Add(userpositionLayer);
+
+        map.Info += MapOnInfo;
+
+        return map;
+    }
+
+    // private static SymbolStyle CreateBitmapStyle(int bitmapId, int bitmapHeight)
+    private SymbolStyle CreateBitmapStyle(int bitmapId, int bitmapHeight)
+    {
+        return new SymbolStyle { BitmapId = bitmapId, SymbolScale = 0.4, SymbolOffset = new Offset(0, bitmapHeight * 0.1) };
+    }
+
+    // private static MemoryLayer CreatePointLayer
+    private MemoryLayer CreatePointLayer()
+    {
+        return new MemoryLayer
+        {
+            Features = CreateSampleFeatures(),
+            IsMapInfoLayer = true,
+            Name = "Informasi saja",
+            Style = null
+        };
+    }
+
+    private MemoryLayer CreatePointLayer(string name, IEnumerable<IFeature> features)
+    {
+        return new MemoryLayer
+        {
+            Features = features,
+            IsMapInfoLayer = true,
+            Name = name,
+            Style = null
+        };
+    }
+
+
+    // private static void MapOnInfo
+    private void MapOnInfo(object sender, MapInfoEventArgs e)
+    {
+        var calloutStyle = e.MapInfo?.Feature?.Styles.Where(s => s is CalloutStyle).Cast<CalloutStyle>().FirstOrDefault();
+        if (calloutStyle != null)
+        {
+            calloutStyle.Enabled = !calloutStyle.Enabled;
+            e.MapInfo?.Layer?.DataHasChanged(); // To trigger a refresh of graphics.
+        }
+    }
+
+    // private static IEnumerable CreateSampleFeatures
+    private IEnumerable<IFeature> CreateSampleFeatures()
+    {
+        int bitmapId = typeof(MainPage).LoadBitmapId(@"Resources.Images.pin_user_location.png");
+        var feature = new PointFeature(SphericalMercator.FromLonLat(114.590111, -3.316694).ToMPoint());
+        feature["Lintang"] = 114.590111;
+        feature["Bujur"] = -3.316694;
+        feature["Lokasi"] = "Banjarmasin";
+        feature["Waktu"] = DateTime.Now.ToLongTimeString();
+        feature.Styles = new List<IStyle>{
+                    CreateBitmapStyle(bitmapId, 128),
+                    CreateCalloutStyle(feature.ToStringOfKeyValuePairs())
+
+                };
+
+        return new List<IFeature>()
+        {
+            feature            
+        };
+    }
+
+    // private static CalloutStyle CreateCalloutStyle
+    private CalloutStyle CreateCalloutStyle(string content) // (string title, string subtitle)
+    {
+        return new CalloutStyle
+        {
+            Title = content,
+            TitleFont = { FontFamily = null, Size = 13, Italic = false, Bold = false },
+            TitleFontColor = Mapsui.Styles.Color.Black,
+
+            //Subtitle = subtitle,
+            //SubtitleFont = { FontFamily = null, Size = 12, Italic = false, Bold = true },
+            //SubtitleFontColor = Color.Gray,
+
+            Type = CalloutType.Detail,
+            MaxWidth = 220,
+            RectRadius = 10,
+            ShadowWidth = 4,
+            Enabled = false,
+            SymbolOffset = new Offset(0, SymbolStyle.DefaultHeight * 1f)
+        };
+    }
+    #endregion
+
+    #region Button Action
+
+    #region Titik Panas
+    private async void btnTitikPanas_Clicked(object sender, EventArgs e)
+    {
+        var popup = new MauiPopups.PopupFilterTitikPanasPage();
+        var result = await this.ShowPopupAsync(popup);
+
+        if (result is bool boolResult)
+        {
+            if (boolResult)
+            {
+                Services.Maps.TitikPanasService service =
+                    new Services.Maps.TitikPanasService(popup.Provinsi, popup.TanggalAwal, popup.TanggalAkhir);
+
+                ObjPetaFire xfire = await service.PostPetaApi();
+                IEnumerable<IFeature> features = TitikPanas_MakeFeature(xfire.data);
+
+                var lastLayer = mapCtrl.Map.Layers[mapCtrl.Map.Layers.Count - 1];
+                mapCtrl.Map.Layers.Remove(lastLayer);
+                mapCtrl.Map.Layers.Add(CreatePointLayer("Titik Panas", features));
+            }
+            else
+            {
+                // No was tapped
+            }
+        }
+
+        
+    }
+
+    private IEnumerable<IFeature> TitikPanas_MakeFeature(MdlPetaFire[] mfire)
+    {
+        var bitmapId = typeof(MainPage).LoadBitmapId(@"Resources.Images.pin_api_kuning.png");
+        var bitmapHeight = 128; // To set the offset correct we need to know the bitmap height
+
+        List<IFeature> hsl = new List<IFeature>();
+        foreach (var x in mfire)
+        {
+            var feature = new PointFeature(SphericalMercator.FromLonLat(x.lng, x.lat).ToMPoint());
+            feature["Lintang"] = x.lat;
+            feature["Bujur"] = x.lng;
+            feature["Lokasi"] = x.kecamatan + ", " + x.kabupaten + ", " + x.provinsi;
+            feature["Waktu"] = x.date + " " + x.time;
+            feature["Satelit"] = x.satelit;            
+
+            feature.Styles = new List<IStyle>
+                {
+                    CreateBitmapStyle(bitmapId, bitmapHeight),
+                    CreateCalloutStyle(feature.ToStringOfKeyValuePairs())
+
+                };
+            hsl.Add(feature);
+        }
+        return hsl;
+    }
+    #endregion
+
+    #endregion
+
+    #region Current Location
+    private async Task<MemoryLayer> MakeUserPositionLayer()
+    {
+        Services.Maps.UserPositionLayerService layerService = new Services.Maps.UserPositionLayerService();
+        var userpositionLayer = await layerService.CreateUserPointLayer();
+        return userpositionLayer;
+    }
+
+
+
+    #endregion
+
+    private void btnFilterData_Clicked(object sender, EventArgs e)
+    {
+
+    }
+
+    private void btnFilterKesatuan_Clicked(object sender, EventArgs e)
+    {
+
+    }
+}

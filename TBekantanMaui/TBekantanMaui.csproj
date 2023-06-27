@@ -127,6 +127,9 @@
 	  <None Remove="Resources\Images\icon_peta_area.png" />
 	  <None Remove="Resources\Images\icon_telpon_penting.png" />
 	  <None Remove="Resources\Images\icon_timestamp.png" />
+	  <None Remove="Resources\Images\imgbtn_filterdata.png" />
+	  <None Remove="Resources\Images\imgbtn_filterkantor.png" />
+	  <None Remove="Resources\Images\imgbtn_titikpanas.png" />
 	  <None Remove="Resources\Images\login_masyarakat.png" />
 	  <None Remove="Resources\Images\login_petugas.png" />
 	  <None Remove="Resources\Images\pin_user_location.png" />
@@ -143,6 +146,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<PackageReference Include="CommunityToolkit.Maui" Version="5.2.0" />
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.0" />
 		<PackageReference Include="Mapsui.Maui" Version="4.0.0" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="7.0.0" />
@@ -163,6 +167,9 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <MauiXaml Update="MauiPopups\PopupFilterTitikPanasPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="MauiViews\ChildHaloPolisiPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
@@ -179,6 +186,9 @@
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="MauiViews\ChildPesanUntukPetugasPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="MauiViews\ChildPetaArea2Page.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="MauiViews\ChildPetaAreaPage.xaml">
