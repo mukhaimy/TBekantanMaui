@@ -7,7 +7,7 @@
 
     <ContentPage.Content>
         <Grid Grid.Row="3" Grid.Column="1" RowDefinitions="Auto,Auto,*,Auto" Margin="20">
-            <Image Grid.Row="0" Source="bekantan_head.png" HeightRequest="180" Margin="0,10,0,20" />
+            <Image Grid.Row="0" Source="bekantan_green.png" HeightRequest="180" Margin="0,10,0,20" />
             <VerticalStackLayout Grid.Row="1">
                 <Button Text="MASYARAKAT" x:Name="BtnLoginMasyarakat" 
                 Clicked="BtnLoginMasyarakat_Clicked"  />
