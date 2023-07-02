@@ -6,22 +6,25 @@
              Title="Peta Area">
 
     <Grid Grid.Row="2" RowDefinitions="Auto,*">
-        <StackLayout>
-            <HorizontalStackLayout Padding="10" BackgroundColor="{StaticResource Gray300}" Spacing="10">
-                <ImageButton x:Name="btnTitikPanas" 
+        <Grid Grid.Row="0" Padding="10" BackgroundColor="{StaticResource Gray300}" ColumnDefinitions="Auto,Auto,Auto,Auto,*">
+            <ImageButton x:Name="btnTitikPanas" Grid.Column="0"
                          Source="imgbtn_titikpanas.png" 
                          Style="{StaticResource imgbtnSimple}"
                          Clicked="btnTitikPanas_Clicked" />
 
-                <ImageButton x:Name="btnFilterData" 
+            <ImageButton x:Name="btnFilterData" Grid.Column="1" 
                          Source="imgbtn_filterdata.png" 
                          Style="{StaticResource imgbtnSimple}"
                          Clicked="btnFilterData_Clicked" />
 
-                <ImageButton x:Name="btnFilterKesatuan" 
+            <ImageButton x:Name="btnFilterKesatuan"  Grid.Column="2"
                          Source="imgbtn_filterkantor.png" 
                          Style="{StaticResource imgbtnSimple}"
                          Clicked="btnFilterKesatuan_Clicked" />
+        </Grid>
+        <StackLayout>
+            <HorizontalStackLayout Padding="10" BackgroundColor="{StaticResource Gray300}" Spacing="10">
+                
             </HorizontalStackLayout>
             
             <!--<popup:SfPopup x:Name="popupFilterTitikPanas" HeaderTitle="Filter Titik Panas">

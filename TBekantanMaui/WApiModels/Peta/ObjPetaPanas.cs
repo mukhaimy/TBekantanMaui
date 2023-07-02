@@ -12,7 +12,7 @@ namespace TBekantanMaui.WApiModels.Peta
    //   tanggal_awal
    //   tanggal_akhir
 
-   public class ObjPetaFire
+   public class ObjPetaPanas
    {
       public bool status { get; set; }
       public int status_code { get; set; }
