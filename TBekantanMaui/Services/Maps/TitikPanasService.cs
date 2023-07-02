@@ -42,7 +42,7 @@ namespace TBekantanMaui.Services.Maps
       }
 
       #region Get Peta Fire from Web API
-      public async Task<ObjPetaFire> PostPetaApi()
+      public async Task<ObjPetaPanas> PostPetaApi()
       {
          string baseContent = "\"tanggal_awal\": \"" + TanggalAwal.ToString("yyyy-MM-dd") + "\"";
          baseContent += ", \"tanggal_akhir\": \"" + TanggalAkhir.ToString("yyyy-MM-dd") + "\"";
@@ -52,7 +52,7 @@ namespace TBekantanMaui.Services.Maps
          }
          var httpContent = new StringContent("{ " + baseContent + " }", Encoding.UTF8, "application/json");
          string jsonResult = await BasicPostStringAsync("api/v1/peta_api/petaApi", httpContent);
-         ObjPetaFire hsl = JsonConvert.DeserializeObject<ObjPetaFire>(jsonResult);
+         ObjPetaPanas hsl = JsonConvert.DeserializeObject<ObjPetaPanas>(jsonResult);
          return hsl;
       }
 
@@ -85,7 +85,7 @@ namespace TBekantanMaui.Services.Maps
 
       private async Task<MemoryLayer> CreatePointLayer()
       {
-         ObjPetaFire xfire = await PostPetaApi();
+         ObjPetaPanas xfire = await PostPetaApi();
          IEnumerable<IFeature> features = MakeFireFeature(xfire.data);
 
          return new MemoryLayer

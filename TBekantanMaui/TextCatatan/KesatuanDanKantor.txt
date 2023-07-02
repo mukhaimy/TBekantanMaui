@@ -1,0 +1,6 @@
+﻿Route::post('peta/peta_kesatuan', 'PetaController@getPetaKesatuan');
+  polda
+  polres
+  polda
+  polres
+  polsek
