@@ -11,7 +11,6 @@ namespace TBekantanMaui.Services
     public class BasicBekantanApiQuery
     {
         private static string _baseAddress = "http://bekantan.kalsel.polri.go.id/bekantan-api/";
-
         
         private static async Task<string> BasicPostStringAsync(string path, HttpContent obj_parameter)
         {
