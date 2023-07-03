@@ -15,7 +15,7 @@
         <Setter Property="HeightRequest" Value="48" />
         <Setter Property="WidthRequest" Value="48" />
         <Setter Property="CornerRadius" Value="10" />
-        <Setter Property="Padding" Value="4" />
+        <Setter Property="Padding" Value="8" />
     </Style>
 
     <!--EOF - OUR Style-->
