@@ -31,51 +31,60 @@
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net7.0-android|AnyCPU'">
-	  <ApplicationTitle>Bekantan Maui</ApplicationTitle>
-	  <ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
+	  <ApplicationTitle>Bekantan Polda Kalsel</ApplicationTitle>
+	  <ApplicationDisplayVersion>1.2.0</ApplicationDisplayVersion>
 	  <ApplicationId>com.bayuarief.tbekantanmaui</ApplicationId>
+	  <ApplicationVersion>02072023</ApplicationVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net7.0-ios|AnyCPU'">
-	  <ApplicationTitle>Bekantan Maui</ApplicationTitle>
-	  <ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
+	  <ApplicationTitle>Bekantan Polda Kalsel</ApplicationTitle>
+	  <ApplicationDisplayVersion>1.2.0</ApplicationDisplayVersion>
 	  <ApplicationId>com.bayuarief.tbekantanmaui</ApplicationId>
+	  <ApplicationVersion>02072023</ApplicationVersion>
+	  <MtouchLink>SdkOnly</MtouchLink>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net7.0-maccatalyst|AnyCPU'">
-	  <ApplicationTitle>Bekantan Maui</ApplicationTitle>
-	  <ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
+	  <ApplicationTitle>Bekantan Polda Kalsel</ApplicationTitle>
+	  <ApplicationDisplayVersion>1.2.0</ApplicationDisplayVersion>
 	  <ApplicationId>com.bayuarief.tbekantanmaui</ApplicationId>
+	  <ApplicationVersion>02072023</ApplicationVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net7.0-windows10.0.19041.0|AnyCPU'">
-	  <ApplicationTitle>Bekantan Maui</ApplicationTitle>
-	  <ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
+	  <ApplicationTitle>Bekantan Polda Kalsel</ApplicationTitle>
+	  <ApplicationDisplayVersion>1.2.0</ApplicationDisplayVersion>
 	  <ApplicationId>com.bayuarief.tbekantanmaui</ApplicationId>
+	  <ApplicationVersion>02072023</ApplicationVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net7.0-android|AnyCPU'">
-	  <ApplicationTitle>Bekantan Maui</ApplicationTitle>
-	  <ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
+	  <ApplicationTitle>Bekantan Polda Kalsel</ApplicationTitle>
+	  <ApplicationDisplayVersion>1.2.0</ApplicationDisplayVersion>
 	  <ApplicationId>com.bayuarief.tbekantanmaui</ApplicationId>
+	  <ApplicationVersion>02072023</ApplicationVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net7.0-ios|AnyCPU'">
-	  <ApplicationTitle>Bekantan Maui</ApplicationTitle>
-	  <ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
+	  <ApplicationTitle>Bekantan Polda Kalsel</ApplicationTitle>
+	  <ApplicationDisplayVersion>1.2.0</ApplicationDisplayVersion>
 	  <ApplicationId>com.bayuarief.tbekantanmaui</ApplicationId>
+	  <ApplicationVersion>02072023</ApplicationVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net7.0-maccatalyst|AnyCPU'">
-	  <ApplicationTitle>Bekantan Maui</ApplicationTitle>
-	  <ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
+	  <ApplicationTitle>Bekantan Polda Kalsel</ApplicationTitle>
+	  <ApplicationDisplayVersion>1.2.0</ApplicationDisplayVersion>
 	  <ApplicationId>com.bayuarief.tbekantanmaui</ApplicationId>
+	  <ApplicationVersion>02072023</ApplicationVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net7.0-windows10.0.19041.0|AnyCPU'">
-	  <ApplicationTitle>Bekantan Maui</ApplicationTitle>
-	  <ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
+	  <ApplicationTitle>Bekantan Polda Kalsel</ApplicationTitle>
+	  <ApplicationDisplayVersion>1.2.0</ApplicationDisplayVersion>
 	  <ApplicationId>com.bayuarief.tbekantanmaui</ApplicationId>
+	  <ApplicationVersion>02072023</ApplicationVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="$(TargetFramework.Contains('-android')) and '$(Configuration)' == 'Release'">
