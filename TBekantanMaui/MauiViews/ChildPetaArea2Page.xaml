@@ -6,22 +6,29 @@
              Title="Peta Area">
 
     <Grid Grid.Row="2" RowDefinitions="Auto,*">
-        <Grid Grid.Row="0" Padding="10" 
+        <Grid Grid.Row="0" Padding="8"
               BackgroundColor="{StaticResource Gray300}"  ColumnDefinitions="Auto,Auto,Auto,Auto,*">
-            <ImageButton x:Name="btnTitikPanas" Grid.Column="0"
-                         Source="imgbtn_titikpanas.png" 
-                         Style="{StaticResource imgbtnSimple}"
-                         Clicked="btnTitikPanas_Clicked" />
 
-            <ImageButton x:Name="btnFilterData" Grid.Column="1" 
-                         Source="imgbtn_filterdata.png" 
-                         Style="{StaticResource imgbtnSimple}"
-                         Clicked="btnFilterData_Clicked" />
+            <Button x:Name="btnrTitikPanas" Grid.Column="0" 
+                    Text="Titik Panas" ImageSource="imgbtn_titikpanas_small.png" 
+                    Style="{StaticResource btnSimple}" 
+                    Clicked="btnTitikPanas_Clicked" />
 
-            <ImageButton x:Name="btnFilterKesatuan"  Grid.Column="2"
-                         Source="imgbtn_filterkantor.png" 
-                         Style="{StaticResource imgbtnSimple}"
-                         Clicked="btnFilterKesatuan_Clicked" />
+            <Button x:Name="btnrFilterData" Grid.Column="0" 
+                    Text="Kegiatan" ImageSource="imgbtn_filterinfo_small.png" 
+                    Style="{StaticResource btnSimple}" 
+                    Clicked="btnFilterData_Clicked" />
+
+            <Button x:Name="btnrFilterPolisi" Grid.Column="0" 
+                    Text="Polisi" ImageSource="imgbtn_filterkantor_small.png" 
+                    Style="{StaticResource btnSimple}" 
+                    Clicked="btnFilterPolisi_Clicked" />
+            
+            <Button x:Name="btnrFilterKesatuan" Grid.Column="0" 
+                    Text="Lainnya" ImageSource="imgbtn_filterkantor_small.png" 
+                    Style="{StaticResource btnSimple}" 
+                    Clicked="btnFilterKesatuan_Clicked" />
+            
         </Grid>
 
         <map:MapControl x:Name="mapCtrl" Grid.Row="1" />
