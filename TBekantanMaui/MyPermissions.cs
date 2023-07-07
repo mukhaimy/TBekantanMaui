@@ -1,0 +1,46 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+// https://stackoverflow.com/questions/76275381/an-easy-way-to-check-and-request-maui-permissions-including-bluetooth
+// https://learn.microsoft.com/en-us/dotnet/maui/platform-integration/appmodel/permissions?WT.mc_id=friends-0000-jamont&tabs=windows#extending-permissions
+
+namespace TBekantanMaui
+{
+    public class MyPermissions 
+    {
+        string appName = AppInfo.Current.Name;
+
+        public async Task RequestPermission()
+        {
+            PermissionStatus locationStatus = await CheckPermissions<Permissions.LocationWhenInUse>("LOCATION", "This [" + appName + "] uses the location tagging facility for reporting incidents of forest or land fires or other disasters. Likewise with the tagging of related offices such as the Fire Department office.");
+            PermissionStatus cameraStatus = await CheckPermissions<Permissions.Camera>("CAMERA", "This [" + appName + "] uses the CAMERA to provide reports on Forest / Land Fires and Case Incidents. Likewise with photos of related offices such as the Fire Department.");
+            PermissionStatus storageWriteStatus = await CheckPermissions<Permissions.StorageWrite>("Storage Write", "This [" + appName + "] uses the Storage Write to temporarily save the photo");
+            PermissionStatus storageReadStatus = await CheckPermissions<Permissions.StorageRead>("Storage Read", "This [" + appName + "] uses the Storage Read to get photos for incident reports.");
+        }
+
+        private async Task<PermissionStatus> CheckPermissions<TPermission>(string permissionType,  string requestMsg) where TPermission : Permissions.BasePermission, new()
+        {
+            PermissionStatus status = await Permissions.CheckStatusAsync<TPermission>();
+
+            if (status == PermissionStatus.Granted)
+            {
+                return status;
+            }
+             
+            if (Permissions.ShouldShowRationale<TPermission>())
+            {
+                await Shell.Current.DisplayAlert(permissionType + " Permission", requestMsg, "OK", "Cancel");
+            }
+            
+            if (status != PermissionStatus.Granted)
+            {
+                status = await Permissions.RequestAsync<TPermission>();
+            }
+
+            return status;
+        }
+    }
+}

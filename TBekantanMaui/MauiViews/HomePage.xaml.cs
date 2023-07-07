@@ -27,6 +27,15 @@ public partial class HomePage : ContentPage
         #endregion
     }
 
+
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+
+        MyPermissions permissions = new MyPermissions();
+        await permissions.RequestPermission();
+    }
+
     // onPetaAreaClicked
     private async void OnPetaAreaClicked(object sender, EventArgs e)
     {

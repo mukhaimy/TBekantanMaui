@@ -68,6 +68,7 @@
                     <Label Text="Penandaan Rukan Bhabin" Style="{StaticResource labelHomeButton}" />
                 </VerticalStackLayout>
 
+                <!--
                 <VerticalStackLayout Grid.Row="2" Grid.Column="1">
                     <ImageButton 
                     BackgroundColor="Transparent"
@@ -75,6 +76,7 @@
                     Clicked="OnAplikasiTimestampClicked" HeightRequest="64" WidthRequest="64"/>
                     <Label Text="Aplikasi Timestamp" Style="{StaticResource labelHomeButton}" />
                 </VerticalStackLayout>
+                -->
 
             </Grid>
 
