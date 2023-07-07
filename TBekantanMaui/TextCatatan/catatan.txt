@@ -1,0 +1,12 @@
+--- fontawesome: 
+https://www.youtube.com/watch?v=rYdJP2t7foU
+https://andreinitescu.github.io/IconFont2Code/
+
+
+
+https://www.youtube.com/watch?v=VrhorjMDYBE
+
+
+
+
+https://github.com/dotnet/maui/discussions/7701
