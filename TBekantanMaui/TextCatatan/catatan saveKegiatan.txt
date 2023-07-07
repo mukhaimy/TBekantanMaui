@@ -1,0 +1,18 @@
+$request->foto
+
+username=92040570
+
+id_user = 73911
+id_kegiatan = 6
+id_jenis_kegiatan = 18
+keterangan = "demo upload"
+foto => dari base64
+lat = -2.88834222
+lng = 115.26245117
+alamat_lokasi = "Jalan Tanpa Nama, Malutu, Kec. Padang Batung, Kabupaten Hulu Sungai Selatan, Kalimantan Selatan 71271, Indonesia"
+
+
+
+https://nominatim.openstreetmap.org/reverse?format=json&lat=-3.3128673112679334&lon=114.59699816816611
+
+-3.3128673112679334, 114.59699816816611
