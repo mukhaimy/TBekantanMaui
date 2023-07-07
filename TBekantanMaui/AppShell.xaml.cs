@@ -32,7 +32,7 @@ public partial class AppShell : Shell
 
         Routing.RegisterRoute(nameof(ChildPenandaanRukanPage), typeof(ChildPenandaanRukanPage));
         Routing.RegisterRoute(nameof(ChildPenandaanBpkPage), typeof(ChildPenandaanBpkPage));
-        Routing.RegisterRoute(nameof(ChildPetaAreaPage), typeof(ChildPetaAreaPage));
+        // Routing.RegisterRoute(nameof(ChildPetaAreaPage), typeof(ChildPetaAreaPage));
         Routing.RegisterRoute(nameof(ChildPetaArea2Page), typeof(ChildPetaArea2Page));
 
         Routing.RegisterRoute(nameof(PopupFilterTitikPanasPage), typeof(PopupFilterTitikPanasPage));
