@@ -24,25 +24,25 @@
         <ShellContent
             Title="Menu"
             ContentTemplate="{DataTemplate localmaui:HomePage}"
-            Icon="tab_menu.png" 
+            Icon="{OnPlatform 'tab_menu.png', iOS='tab_menu_small.png', MacCatalyst='tab_menu_small.png'}" 
             Route="home" />
 
         <ShellContent
             Title="Petugas"
             ContentTemplate="{DataTemplate localmaui:SectionLaporanPetugasPage}"
-            Icon="tab_news.png" 
+            Icon="{OnPlatform 'tab_news.png', iOS='tab_news_small.png', MacCatalyst='tab_news_small.png'}" 
             Route="SectionLaporanPetugasPage" />
 
         <ShellContent
             Title="Masyarakat"
             ContentTemplate="{DataTemplate localmaui:SectionLaporanMasyarakatPage}"
-            Icon="tab_news.png" 
+            Icon="{OnPlatform 'tab_news_2.png', iOS='tab_news_2_small.png', MacCatalyst='tab_news_2_small.png'}" 
             Route="SectionLaporanPetugasPage" />
 
         <ShellContent
             Title="Profile"
             ContentTemplate="{DataTemplate localmaui:SectionProfilePage}"
-            Icon="tab_profile.png" 
+            Icon="{OnPlatform 'tab_profile.png', iOS='tab_profile_small.png', MacCatalyst='tab_profile_small.png'}" 
             Route="SectionProfilePage" />
         
     </TabBar>
