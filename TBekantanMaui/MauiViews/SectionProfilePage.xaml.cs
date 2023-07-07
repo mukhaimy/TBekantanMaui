@@ -1,3 +1,5 @@
+using CommunityToolkit.Maui.Views;
+
 namespace TBekantanMaui.MauiViews;
 
 public partial class SectionProfilePage : ContentPage
@@ -23,4 +25,11 @@ public partial class SectionProfilePage : ContentPage
             await Shell.Current.GoToAsync("///prelogin");
         }
     }
+
+    private async void btnPrivacyPolicy_Clicked(object sender, EventArgs e)
+    {
+        var popup = new MauiPopups.PopupPrivacyPolicyPage();
+        var result = await this.ShowPopupAsync(popup);
+    }
+
 }
