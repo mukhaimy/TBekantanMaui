@@ -103,7 +103,7 @@ public partial class ChildPetaArea2Page : ContentPage
 
         return new List<IFeature>()
         {
-            feature            
+            feature
         };
     }
 
@@ -115,7 +115,7 @@ public partial class ChildPetaArea2Page : ContentPage
             Title = content,
             TitleFont = { FontFamily = null, Size = 13, Italic = false, Bold = false },
             TitleFontColor = Mapsui.Styles.Color.Black,
-            
+
 
             //Subtitle = subtitle,
             //SubtitleFont = { FontFamily = null, Size = 12, Italic = false, Bold = true },
@@ -170,7 +170,7 @@ public partial class ChildPetaArea2Page : ContentPage
                     new Services.Maps.TitikPanasService(popup.Provinsi, popup.TanggalAwal, popup.TanggalAkhir);
 
                 ObjPetaPanas xfire = await service.PostPetaApi();
-                IEnumerable<IFeature> features = TitikPanas_MakeFeature(xfire.data);
+                IEnumerable<IFeature> features = service.TitikPanas_MakeFeature(xfire.data);
 
                 CleanNonbaseLayer(mapCtrl.Map.Layers);
                 mapCtrl.Map.Layers.Add(CreatePointLayer("Titik Panas", features));
@@ -180,8 +180,6 @@ public partial class ChildPetaArea2Page : ContentPage
                 // No was tapped
             }
         }
-
-        
     }
 
     private void CleanNonbaseLayer(LayerCollection layers)
@@ -197,32 +195,33 @@ public partial class ChildPetaArea2Page : ContentPage
         }
     }
 
-    private IEnumerable<IFeature> TitikPanas_MakeFeature(MdlPetaFire[] mfire)
-    {
-        var bitmapId = typeof(MainPage).LoadBitmapId(@"Resources.Images.pin_api_kuning.png");
-        var bitmapHeight = 128; // To set the offset correct we need to know the bitmap height
+    //private IEnumerable<IFeature> TitikPanas_MakeFeature(MdlPetaFire[] mfire)
+    //{
+    //    var bitmapId = typeof(MainPage).LoadBitmapId(@"Resources.Images.pin_api_kuning.png");
+    //    var bitmapHeight = 128; // To set the offset correct we need to know the bitmap height
 
-        List<IFeature> hsl = new List<IFeature>();
-        foreach (var x in mfire)
-        {
-            var feature = new PointFeature(SphericalMercator.FromLonLat(x.lng, x.lat).ToMPoint());
-            feature["Lintang"] = x.lat;
-            feature["Bujur"] = x.lng;
-            feature["Lokasi"] = x.kecamatan + ", " + x.kabupaten + ", " + x.provinsi;
-            feature["Waktu"] = x.date + " " + x.time;
-            feature["Satelit"] = x.satelit;            
+    //    List<IFeature> hsl = new List<IFeature>();
+    //    foreach (var x in mfire)
+    //    {
+    //        var feature = new PointFeature(SphericalMercator.FromLonLat(x.lng, x.lat).ToMPoint());
+    //        feature["Lintang"] = x.lat;
+    //        feature["Bujur"] = x.lng;
+    //        feature["Lokasi"] = x.kecamatan + ", " + x.kabupaten + ", " + x.provinsi;
+    //        feature["Waktu"] = x.date + " " + x.time;
+    //        feature["Satelit"] = x.satelit;            
 
-            
-            feature.Styles = new List<IStyle>
-                {
-                    CreateBitmapStyle(bitmapId, bitmapHeight),
-                    CreateCalloutStyle(feature.ToStringOfKeyValuePairs())
 
-                };
-            hsl.Add(feature);
-        }
-        return hsl;
-    }
+    //        feature.Styles = new List<IStyle>
+    //            {
+    //                CreateBitmapStyle(bitmapId, bitmapHeight),
+    //                CreateCalloutStyle(feature.ToStringOfKeyValuePairs())
+
+    //            };
+    //        hsl.Add(feature);
+    //    }
+    //    return hsl;
+    //}
+    //
     #endregion
 
 
@@ -263,7 +262,7 @@ public partial class ChildPetaArea2Page : ContentPage
             default:
                 break;
         }
-        
+
     }
 
     private async void KantorTni_SetLayer()
@@ -283,7 +282,7 @@ public partial class ChildPetaArea2Page : ContentPage
         mapCtrl.Map.Layers.Add(CreatePointLayer("POSPOL", features,
             SymbolStyles.CreatePinStyle(pinColor: Mapsui.Styles.Color.Red, symbolScale: 0.7)));
     }
-    
+
     private async void KantorManggalaAgni_SetLayer()
     {
         KantorService kantorService = new KantorService();
@@ -314,6 +313,46 @@ public partial class ChildPetaArea2Page : ContentPage
 
 
     #endregion
+
+
+    private async void btnFilterPolisi_Clicked(object sender, EventArgs e)
+    {
+        string action = await DisplayActionSheet("Pilih Kesatuan", "Batal", null,
+            "TNI", "Pos Polisi", "Manggala Agni", "BHABIN", "BPK");
+
+        if (string.IsNullOrEmpty(action))
+            return;
+
+        Services.Maps.KantorService service =
+            new Services.Maps.KantorService();
+
+        switch (action)
+        {
+            case "TNI":
+                KantorTni_SetLayer();
+                break;
+
+            case "Pos Polisi":
+                KantorPospol_SetLayer();
+                break;
+
+            case "Manggala Agni":
+                KantorManggalaAgni_SetLayer();
+                break;
+
+            case "BHABIN":
+                KantorBhabin_SetLayer();
+                break;
+
+            case "BPK":
+                KantorBpk_SetLayer();
+                break;
+
+            default:
+                break;
+        }
+
+    }
 
 
     #endregion
