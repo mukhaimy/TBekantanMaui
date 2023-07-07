@@ -180,6 +180,9 @@
 	  <MauiXaml Update="MauiPopups\PopupFilterTitikPanasPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="MauiPopups\PopupPrivacyPolicyPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="MauiViews\ChildHaloPolisiPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
