@@ -9,7 +9,7 @@
     <ContentPage.Content>
         <synccore:SfBusyIndicator x:Name="busyIndicator" Grid.Row="1"                                
                                   IsRunning="True"
-                                  AnimationType="Cupertino"
+                                  AnimationType="SingleCircle"
                                   IndicatorColor="{StaticResource Cornsilk}"
                                   BackgroundColor="{StaticResource Primary}"/>
 
