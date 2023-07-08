@@ -5,13 +5,13 @@
                Size="400,500"
                x:Class="TBekantanMaui.MauiPopups.PopupPrivacyPolicyPage">
 
-    <Grid RowDefinitions="*,Auto" Margin="20" HorizontalOptions="FillAndExpand">
+    <Grid RowDefinitions="*,Auto" Padding="20" HorizontalOptions="FillAndExpand">
         <ScrollView>
             <VerticalStackLayout>
                 <Label Text="Privacy Policy" FontSize="20" />
                 <BoxView Color="Gray" HeightRequest="1" HorizontalOptions="Fill" Margin="0,0,0,10" />
 
-                <VerticalStackLayout x:Name="vslEnglish" IsVisible="False">
+                <VerticalStackLayout x:Name="vslEnglish" IsVisible="True">
                     <Label Text="CONTENT in English"></Label>
                 </VerticalStackLayout>
                 
@@ -21,10 +21,10 @@
                 
             </VerticalStackLayout>
         </ScrollView>
-        <HorizontalStackLayout Grid.Row="1">
-            <Button Text="Bahasa Indonesia" x:Name="btnChangeLanguage" Clicked="btnChangeLanguage_Clicked" />
-            <Button Text="OK" Clicked="OnYesButtonClicked" HorizontalOptions="End" />
-        </HorizontalStackLayout>
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="20">
+            <Button Grid.Column="1" Text="Bahasa Indonesia" x:Name="btnChangeLanguage" Clicked="btnChangeLanguage_Clicked" />
+            <Button Grid.Column="2" Text="OK" Clicked="OnYesButtonClicked" HorizontalOptions="End" />
+        </Grid>
     </Grid>
     
 </toolkit:Popup>
