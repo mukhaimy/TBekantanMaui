@@ -30,9 +30,9 @@ namespace TBekantanMaui
                 return status;
             }
              
-            if (Permissions.ShouldShowRationale<TPermission>())
+            if (status == PermissionStatus.Unknown || Permissions.ShouldShowRationale<TPermission>())
             {
-                await Shell.Current.DisplayAlert(permissionType + " Permission", requestMsg, "OK", "Cancel");
+                await Shell.Current.DisplayAlert(permissionType + " Permission", requestMsg, "OK");
             }
             
             if (status != PermissionStatus.Granted)
