@@ -31,14 +31,14 @@
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net7.0-android|AnyCPU'">
-	  <ApplicationTitle>Bekantan POLDA KALSEL</ApplicationTitle>
+	  <ApplicationTitle>Bekantan Polda Kalsel</ApplicationTitle>
 	  <ApplicationDisplayVersion>1.2.0</ApplicationDisplayVersion>
 	  <ApplicationId>com.bayuarief.tbekantanmaui</ApplicationId>
 	  <ApplicationVersion>230702</ApplicationVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net7.0-ios|AnyCPU'">
-	  <ApplicationTitle>Bekantan POLDA KALSEL</ApplicationTitle>
+	  <ApplicationTitle>Bekantan Polda Kalsel</ApplicationTitle>
 	  <ApplicationDisplayVersion>1.2.0</ApplicationDisplayVersion>
 	  <ApplicationId>com.bayuarief.tbekantanmaui</ApplicationId>
 	  <ApplicationVersion>230702</ApplicationVersion>
