@@ -7,8 +7,7 @@
         SAND DOLLAR : #E4D4C8
         TAN : #D0B49F
         BROWN : #A47551
-        CARAFE : 
-    
+        CARAFE : #523A28
     
         <palette>
             <color name="Dark moss green" hex="606c38" r="96" g="108" b="56" />

@@ -17,8 +17,8 @@ namespace TBekantanMaui
         {
             PermissionStatus locationStatus = await CheckPermissions<Permissions.LocationWhenInUse>("LOCATION", "This [" + appName + "] uses the location tagging facility for reporting incidents of forest or land fires or other disasters. Likewise with the tagging of related offices such as the Fire Department office.");
             PermissionStatus cameraStatus = await CheckPermissions<Permissions.Camera>("CAMERA", "This [" + appName + "] uses the CAMERA to provide reports on Forest / Land Fires and Case Incidents. Likewise with photos of related offices such as the Fire Department.");
-            PermissionStatus storageWriteStatus = await CheckPermissions<Permissions.StorageWrite>("Storage Write", "This [" + appName + "] uses the Storage Write to temporarily save the photo");
-            PermissionStatus storageReadStatus = await CheckPermissions<Permissions.StorageRead>("Storage Read", "This [" + appName + "] uses the Storage Read to get photos for incident reports.");
+            //PermissionStatus storageWriteStatus = await CheckPermissions<Permissions.StorageWrite>("Storage Write", "This [" + appName + "] uses the Storage Write to temporarily save the photo");
+            //PermissionStatus storageReadStatus = await CheckPermissions<Permissions.StorageRead>("Storage Read", "This [" + appName + "] uses the Storage Read to get photos for incident reports.");
         }
 
         private async Task<PermissionStatus> CheckPermissions<TPermission>(string permissionType,  string requestMsg) where TPermission : Permissions.BasePermission, new()
