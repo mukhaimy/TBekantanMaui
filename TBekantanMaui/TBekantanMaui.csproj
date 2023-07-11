@@ -146,6 +146,7 @@
 	  <None Remove="Resources\Images\tab_news.png" />
 	  <None Remove="Resources\Images\tab_news_2.png" />
 	  <None Remove="Resources\Images\tab_profile.png" />
+	  <None Remove="Resources\Raw\pp3.html" />
 	  <None Remove="Services\Maps\TitikPanasService.cs.bak" />
 	</ItemGroup>
 

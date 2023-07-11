@@ -16,13 +16,16 @@ public partial class PopupPrivacyPolicyPage : Popup
         isEnglish = !isEnglish;
         if (isEnglish)
         {
-            vslEnglish.IsVisible = true;
-            vslBahasa.IsVisible = false;
+            wvEnglish.IsVisible = true;
+            wvBahasa.IsVisible = false;
+            btnChangeLanguage.Text = "Bahasa Indonesia";
+
         }
         else
         {
-            vslEnglish.IsVisible = false;
-            vslBahasa.IsVisible = true;
+            wvEnglish.IsVisible = false;
+            wvBahasa.IsVisible = true;
+            btnChangeLanguage.Text = "English";
         }
     }
 
