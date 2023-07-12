@@ -45,7 +45,7 @@ public partial class HomePage : ContentPage
     // OnLaporKegiatanClicked
     private async void OnLaporKegiatanClicked(object sender, EventArgs e)
     {
-        await Shell.Current.GoToAsync(nameof(ChildLaporKegiatanBekantanPage));
+        await Shell.Current.GoToAsync(nameof(ChildLaporTambangIlegalPage));
     }
 
     // OnPesanUntukPetugasClicked
@@ -89,7 +89,7 @@ public partial class HomePage : ContentPage
     //onLaporKarthutlaClicked
     private async void OnLaporKarhutlaClicked(object sender, EventArgs e)
     {
-        // await Shell.Current.GoToAsync(nameof(ChildLaporKarthulaPage));
+        await Shell.Current.GoToAsync(nameof(ChildLaporKarthutlaPage));
     }
 
     // OnPesanUntukMasyarakatClicked
@@ -101,7 +101,7 @@ public partial class HomePage : ContentPage
     // OnLaporanTambangIlegalClicked
     private async void OnLaporanTambangIlegalClicked(object sender, EventArgs e)
     {
-        // await Shell.Current.GoToAsync(nameof(ChildLaporKarthulaPage));
+        await Shell.Current.GoToAsync(nameof(ChildLaporTambangIlegal));
     }
     #endregion
 

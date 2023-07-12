@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TBekantanMaui.MauiViews.ChildPenandaanBpkPage"
+             xmlns:editors="clr-namespace:Syncfusion.Maui.Inputs;assembly=Syncfusion.Maui.Inputs"
+             Title="Lapor Tambang Ilegal">
+    
+    <Grid RowDefinitions="Auto,Auto,*" Grid.Row="2">
+        <Image x:Name="imgFoto" Grid.Row="0" Source="base_photo.png" BackgroundColor="DarkGray" 
+               HeightRequest="200" Aspect="AspectFit" />
+        <Button x:Name="btnFoto" Grid.Row="1" Text="Ambil Gambar" Clicked="btnFoto_Clicked"/>
+
+        <VerticalStackLayout Grid.Row="2" Margin="10" >
+            <Label Text="Judul" />
+            <Entry x:Name="entryJudul" Margin="0,0,0,10"/>
+
+            <Label Text="Deskripsi" />
+            <Entry x:Name="entryDeskripsi" Margin="0,0,0,10"/>
+
+            <Label Text="Tempat Kejadian" />
+            <Entry x:Name="entryTempatKejadian" Margin="0,0,0,10"/>
+
+            <Label Text="Dugaan Pelaku" />
+            <Entry x:Name="entryDugaanPelaku" Margin="0,0,0,10"/>
+
+            <Label Text="Modus Operandi" />
+            <Entry x:Name="entryModusOperandi" Margin="0,0,0,10"/>
+
+            <Label Text="Jumlah Alat dan Luas Area" />
+            <Entry x:Name="entryAlatLuasArea" Margin="0,0,0,10"/>
+            
+            <Label Text="Penanggung Jawab" />
+            <Entry x:Name="entryPenanggungJawab" Margin="0,0,0,10"/>
+
+            <Button  x:Name="btnBrowsePhoto" Text="Browse Photo" Clicked="btnBrowsePhoto_Clicked" Margin="0,0,0,10"/>
+            <Button  x:Name="btnTakePicture" Text="Camera" Clicked="btnTakePicture_Clicked" Margin="0,0,0,10"/>
+
+            <Image Source="base_photo.png" Grid.Row="7" x:Name="imgFoto" HeightRequest="200" WidthRequest="200" HorizontalOptions="Center" Margin="0,0,0,10"/>
+            
+            <Button x:Name="btnSubmit" Text="SIMPAN Laporan Tambang Ilegal" Margin="0,10,0,0" Clicked="btnSubmit_Clicked" />
+            
+        </VerticalStackLayout>
+    </Grid>
+
+</ContentPage>

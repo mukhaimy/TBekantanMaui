@@ -147,7 +147,7 @@
                 <VerticalStackLayout Grid.Row="2" Grid.Column="1">
                     <ImageButton 
                     BackgroundColor="Transparent"
-                    Source="icon_penandaan_rukan_bhabin.png"                    
+                    Source="icon_lapor_tambang_ilegal.png"                    
                     Clicked="OnLaporanTambangIlegalClicked" HeightRequest="64" WidthRequest="64"/>
                     <Label Text="Laporan Tambang Ilegal" Style="{StaticResource labelHomeButton}" />
                 </VerticalStackLayout>

@@ -8,14 +8,14 @@ namespace TBekantanMaui.MauiViews;
 // https://www.youtube.com/watch?v=ozNm46JDL78
 // https://nominatim.openstreetmap.org/reverse?format=json&lat=-3.3128673112679334&lon=114.59699816816611
 
-public partial class ChildLaporKegiatanBekantanPage : ContentPage
+public partial class ChildLaporTambangIlegalPage : ContentPage
 {
     private UploadImage _uploadImage { get; set; }
     private Models.ImageFile _uploadImageFile;
 
     private bool isBasePhoto = true;
 
-    public ChildLaporKegiatanBekantanPage()
+    public ChildLaporTambangIlegalPage()
 	{
 		InitializeComponent();
 

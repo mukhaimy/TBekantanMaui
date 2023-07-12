@@ -10,7 +10,7 @@
         <Button x:Name="btnFoto" Grid.Row="1" Text="Ambil Gambar" Clicked="btnFoto_Clicked"/>
 
         <VerticalStackLayout Grid.Row="2" Margin="10" >
-            <Label Text="Nama BPK" />
+            <Label Text="Nama Rukhan Bhabin" />
             <Entry x:Name="entryNama" Margin="0,0,0,10"/>
 
             <Label Text="Nomor Telpon" />

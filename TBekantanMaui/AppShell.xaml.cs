@@ -27,7 +27,7 @@ public partial class AppShell : Shell
         Routing.RegisterRoute(nameof(ChildTelponPentingPage), typeof(ChildTelponPentingPage));
         Routing.RegisterRoute(nameof(ChildHaloPolisiPage), typeof(ChildHaloPolisiPage));
         Routing.RegisterRoute(nameof(ChildPesanUntukPetugasPage), typeof(ChildPesanUntukPetugasPage));
-        Routing.RegisterRoute(nameof(ChildLaporKegiatanBekantanPage), typeof(ChildLaporKegiatanBekantanPage));
+        Routing.RegisterRoute(nameof(ChildLaporTambangIlegalPage), typeof(ChildLaporTambangIlegalPage));
         Routing.RegisterRoute(nameof(ChildTest1Page), typeof(ChildTest1Page));
 
         Routing.RegisterRoute(nameof(ChildPenandaanRukanPage), typeof(ChildPenandaanRukanPage));
