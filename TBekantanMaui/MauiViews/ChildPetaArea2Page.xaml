@@ -14,17 +14,17 @@
                     Style="{StaticResource btnSimple}" 
                     Clicked="btnTitikPanas_Clicked" />
 
-            <Button x:Name="btnrFilterData" Grid.Column="0" 
+            <Button x:Name="btnrFilterData" Grid.Column="1" 
                     Text="Kegiatan" ImageSource="imgbtn_filterinfo_small.png" 
                     Style="{StaticResource btnSimple}" 
                     Clicked="btnFilterData_Clicked" />
 
-            <Button x:Name="btnrFilterPolisi" Grid.Column="0" 
+            <Button x:Name="btnrFilterPolisi" Grid.Column="2" 
                     Text="Polisi" ImageSource="imgbtn_filterkantor_small.png" 
                     Style="{StaticResource btnSimple}" 
                     Clicked="btnFilterPolisi_Clicked" />
             
-            <Button x:Name="btnrFilterKesatuan" Grid.Column="0" 
+            <Button x:Name="btnrFilterKesatuan" Grid.Column="3" 
                     Text="Lainnya" ImageSource="imgbtn_filterkantor_small.png" 
                     Style="{StaticResource btnSimple}" 
                     Clicked="btnFilterKesatuan_Clicked" />
