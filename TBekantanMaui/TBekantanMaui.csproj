@@ -95,7 +95,14 @@
 		<AndroidSigningStorePass>Banjarmasin1</AndroidSigningStorePass>
 	</PropertyGroup>
 
-
+  <PropertyGroup Condition="$(TargetFramework.Contains('-ios')) and '$(Configuration)' == 'Release'">
+    <RuntimeIdentifier>iossimulator-x64</RuntimeIdentifier>    
+    <!-- Only needed when you have a need for entitlements -->
+    <!-- <CodesignEntitlement>Entitlements.plist</CodesignEntitlements> -->
+    <!--<CodesignKey>Apple Distribution: Bayu Arief </CodesignKey>-->
+    <!--<CodesignProvision> MyMauiiOSSigning </CodesignProvision>-->
+  </PropertyGroup>
+  
 	<ItemGroup>
 		<!-- App Icon -->
 		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#512BD4" BaseSize="64,64" />
