@@ -32,59 +32,59 @@
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net7.0-android|AnyCPU'">
 	  <ApplicationTitle>Bekantan POLDA KALSEL</ApplicationTitle>
-	  <ApplicationDisplayVersion>1.4.0</ApplicationDisplayVersion>
-	  <ApplicationId>com.bayuarief.tbekantanmaui</ApplicationId>
-	  <ApplicationVersion>230710</ApplicationVersion>
+	  <ApplicationDisplayVersion>1.5.0</ApplicationDisplayVersion>
+	  <ApplicationId>com.bayuarief.bekantanpoldakalsel</ApplicationId>
+	  <ApplicationVersion>230713</ApplicationVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net7.0-ios|AnyCPU'">
 	  <ApplicationTitle>Bekantan POLDA KALSEL</ApplicationTitle>
-	  <ApplicationDisplayVersion>1.4.0</ApplicationDisplayVersion>
-	  <ApplicationId>com.bayuarief.tbekantanmaui</ApplicationId>
-	  <ApplicationVersion>230710</ApplicationVersion>
+	  <ApplicationDisplayVersion>1.5.0</ApplicationDisplayVersion>
+	  <ApplicationId>com.bayuarief.bekantanpoldakalsel</ApplicationId>
+	  <ApplicationVersion>230713</ApplicationVersion>
 	  <MtouchLink>SdkOnly</MtouchLink>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net7.0-maccatalyst|AnyCPU'">
 	  <ApplicationTitle>Bekantan POLDA KALSEL</ApplicationTitle>
-	  <ApplicationDisplayVersion>1.4.0</ApplicationDisplayVersion>
-	  <ApplicationId>com.bayuarief.tbekantanmaui</ApplicationId>
-	  <ApplicationVersion>230710</ApplicationVersion>
+	  <ApplicationDisplayVersion>1.5.0</ApplicationDisplayVersion>
+	  <ApplicationId>com.bayuarief.bekantanpoldakalsel</ApplicationId>
+	  <ApplicationVersion>230713</ApplicationVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net7.0-windows10.0.19041.0|AnyCPU'">
 	  <ApplicationTitle>Bekantan POLDA KALSEL</ApplicationTitle>
-	  <ApplicationDisplayVersion>1.4.0</ApplicationDisplayVersion>
-	  <ApplicationId>com.bayuarief.tbekantanmaui</ApplicationId>
-	  <ApplicationVersion>230710</ApplicationVersion>
+	  <ApplicationDisplayVersion>1.5.0</ApplicationDisplayVersion>
+	  <ApplicationId>com.bayuarief.bekantanpoldakalsel</ApplicationId>
+	  <ApplicationVersion>230713</ApplicationVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net7.0-android|AnyCPU'">
 	  <ApplicationTitle>Bekantan POLDA KALSEL</ApplicationTitle>
-	  <ApplicationDisplayVersion>1.4.0</ApplicationDisplayVersion>
-	  <ApplicationId>com.bayuarief.tbekantanmaui</ApplicationId>
-	  <ApplicationVersion>230710</ApplicationVersion>
+	  <ApplicationDisplayVersion>1.5.0</ApplicationDisplayVersion>
+	  <ApplicationId>com.bayuarief.bekantanpoldakalsel</ApplicationId>
+	  <ApplicationVersion>230713</ApplicationVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net7.0-ios|AnyCPU'">
 	  <ApplicationTitle>Bekantan POLDA KALSEL</ApplicationTitle>
-	  <ApplicationDisplayVersion>1.4.0</ApplicationDisplayVersion>
-	  <ApplicationId>com.bayuarief.tbekantanmaui</ApplicationId>
-	  <ApplicationVersion>230710</ApplicationVersion>
+	  <ApplicationDisplayVersion>1.5.0</ApplicationDisplayVersion>
+	  <ApplicationId>com.bayuarief.bekantanpoldakalsel</ApplicationId>
+	  <ApplicationVersion>230713</ApplicationVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net7.0-maccatalyst|AnyCPU'">
 	  <ApplicationTitle>Bekantan POLDA KALSEL</ApplicationTitle>
-	  <ApplicationDisplayVersion>1.4.0</ApplicationDisplayVersion>
-	  <ApplicationId>com.bayuarief.tbekantanmaui</ApplicationId>
-	  <ApplicationVersion>230710</ApplicationVersion>
+	  <ApplicationDisplayVersion>1.5.0</ApplicationDisplayVersion>
+	  <ApplicationId>com.bayuarief.bekantanpoldakalsel</ApplicationId>
+	  <ApplicationVersion>230713</ApplicationVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net7.0-windows10.0.19041.0|AnyCPU'">
 	  <ApplicationTitle>Bekantan POLDA KALSEL</ApplicationTitle>
-	  <ApplicationDisplayVersion>1.4.0</ApplicationDisplayVersion>
-	  <ApplicationId>com.bayuarief.tbekantanmaui</ApplicationId>
-	  <ApplicationVersion>230710</ApplicationVersion>
+	  <ApplicationDisplayVersion>1.5.0</ApplicationDisplayVersion>
+	  <ApplicationId>com.bayuarief.bekantanpoldakalsel</ApplicationId>
+	  <ApplicationVersion>230713</ApplicationVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="$(TargetFramework.Contains('-android')) and '$(Configuration)' == 'Release'">
@@ -176,9 +176,6 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Compile Update="MauiViews\ChildLaporTambangIlegalPage.xaml.cs">
-	    <DependentUpon>ChildLaporTambangIlegalPage.xaml</DependentUpon>
-	  </Compile>
 	  <Compile Update="MauiViews\ChildPenandaanRukanPage.xaml.cs">
 	    <DependentUpon>ChildPenandaanRukanPage.xaml</DependentUpon>
 	  </Compile>
@@ -203,7 +200,7 @@
 	  <MauiXaml Update="MauiViews\ChildLaporKegiatanBekantanPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="MauiViews\ChildLaporTambangIlegalPage.xaml">
+	  <MauiXaml Update="MauiViews\ChildLaporTambangIlegal.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="MauiViews\ChildPenandaanRukanPage.xaml">
