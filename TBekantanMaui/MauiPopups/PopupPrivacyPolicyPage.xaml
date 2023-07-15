@@ -5,11 +5,11 @@
                Size="400,500"
                x:Class="TBekantanMaui.MauiPopups.PopupPrivacyPolicyPage">
 
-    <Grid RowDefinitions="*,Auto" Padding="20" HorizontalOptions="FillAndExpand">
+    <Grid RowDefinitions="*,Auto" Padding="10" HorizontalOptions="FillAndExpand">
         <WebView x:Name="wvEnglish" Source="pp3.html" IsVisible="True" />
         <WebView x:Name="wvBahasa" Source="pp3id.html" IsVisible="False" />
         
-        <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="20">
+        <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="20" Margin="0,10">
             <Button Grid.Column="0" Text="Bahasa Indonesia" x:Name="btnChangeLanguage" Clicked="btnChangeLanguage_Clicked" />
             <Button Grid.Column="2" Text="OK" Clicked="OnYesButtonClicked" HorizontalOptions="End" />
         </Grid>

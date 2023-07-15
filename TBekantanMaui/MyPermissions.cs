@@ -41,7 +41,7 @@ namespace TBekantanMaui
             //}
 
             // https://cmbdn.cognex.com/v2.7.x/knowledge/net-maui/requesting-camera-permission-for-phone-camera-scanner-for-android-only
-            if (Permissions.ShouldShowRationale<TPermission>())
+            if (Permissions.ShouldShowRationale<TPermission>() || status == PermissionStatus.Denied)
             {
                 var isAllow = await Shell.Current.DisplayAlert(permissionType + " Permission",
                     requestMsg, "OK", "Cancel");

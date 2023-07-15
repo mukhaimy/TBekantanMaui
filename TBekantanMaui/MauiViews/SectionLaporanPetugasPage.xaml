@@ -2,11 +2,44 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="TBekantanMaui.MauiViews.SectionLaporanPetugasPage"
-             Title="SectionLaporanPetugasPage">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+             xmlns:listview="clr-namespace:Syncfusion.Maui.ListView;assembly=Syncfusion.Maui.ListView"
+             xmlns:busyIndicator="clr-namespace:Syncfusion.Maui.Core;assembly=Syncfusion.Maui.Core"
+             xmlns:editors="clr-namespace:Syncfusion.Maui.Inputs;assembly=Syncfusion.Maui.Inputs"
+             Title="Laporan Petugas">
+
+    <ContentPage.Content>
+
+        <Grid RowDefinitions="Auto,*, Auto">
+            <Grid Grid.Row="0" ColumnDefinitions="*" Margin="10">
+                <editors:SfAutocomplete x:Name="cmbKota" Placeholder="Pilih Kota / Kabupaten"/>
+            </Grid>
+            <Grid Grid.Row="1">
+                <listview:SfListView x:Name="listView" ItemSpacing="8" AutoFitMode="Height" FooterSize="40" >
+
+                    <listview:SfListView.ItemTemplate>
+                        <DataTemplate>
+                            <ViewCell>
+                                <Frame BorderColor="DarkGray" CornerRadius="4">
+                                    <VerticalStackLayout Spacing="2" Padding="4,0">
+                                        <Image Source="{Binding foto}" HeightRequest="220" Aspect="AspectFill"/>
+                                        <Label Text="{Binding keterangan}"  />
+                                    </VerticalStackLayout>
+                                </Frame>
+                            </ViewCell>
+                        </DataTemplate>
+                    </listview:SfListView.ItemTemplate>
+                </listview:SfListView>
+
+                
+            </Grid>
+
+            <Grid Grid.Row="2" Margin="10">
+                <Button x:Name="btnLoadMore" Text="Berikutnya..." Clicked="btnLoadMore_Clicked" />
+            </Grid>
+        </Grid>
+        
+
+    </ContentPage.Content>
+
+
 </ContentPage>
