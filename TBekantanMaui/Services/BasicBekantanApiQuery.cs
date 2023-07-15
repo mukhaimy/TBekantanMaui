@@ -55,16 +55,16 @@ namespace TBekantanMaui.Services
         }
 
         // TimelineApiMasyarakat
-        public static async Task<ObjTimelineApiMasyarakat> PostTimelineApiMasyarakat(int id_user, int? id_kota, int? page = null)
+        public static async Task<ObjTimelineApiMasyarakat> PostTimelineApiMasyarakat(long id_user, int? id_kota, long? index = null)
         {
             string baseContent = "\"id_user\": \"" + id_user.ToString() + "\"";
             if (id_kota != null)
             {
                 baseContent += ", \"id_kota\": \"" + id_kota.Value.ToString() + "\"";
             }
-            if (page != null)
+            if (index != null)
             {
-                baseContent += ", \"index\": \"" + page.Value.ToString() + "\"";
+                baseContent += ", \"index\": \"" + index.Value.ToString() + "\"";
             }
             var httpContent = new StringContent("{ " + baseContent + " }", Encoding.UTF8, "application/json");
 
@@ -72,6 +72,29 @@ namespace TBekantanMaui.Services
             ObjTimelineApiMasyarakat hsl = JsonConvert.DeserializeObject<ObjTimelineApiMasyarakat>(jsonResult);
             return hsl;
         }
+
+
+        // TimelineApipetugas -- dengan model yang sama dengan TimelineApiMasyarakat
+        public static async Task<ObjTimelineApiMasyarakat> PostTimelineApiPetugas(long id_user, int? id_kota, long? index = null)
+        {
+            string baseContent = "\"id_user\": \"" + id_user.ToString() + "\"";
+            if (id_kota != null)
+            {
+                baseContent += ", \"id_kota\": \"" + id_kota.Value.ToString() + "\"";
+            }
+            if (index != null)
+            {
+                baseContent += ", \"index\": \"" + index.Value.ToString() + "\"";
+            }
+            var httpContent = new StringContent("{ " + baseContent + " }", Encoding.UTF8, "application/json");
+
+            string jsonResult = await BasicPostStringAsync("api/v1/getTimelineApiPetugas", httpContent);
+            // baris di atas disesuaikan dengan kode getTimelineApiPetugas
+
+            ObjTimelineApiMasyarakat hsl = JsonConvert.DeserializeObject<ObjTimelineApiMasyarakat>(jsonResult);
+            return hsl;
+        }
+
 
         #region Kegiatan
         // api/v1/lapor/kategoriKegiatan
