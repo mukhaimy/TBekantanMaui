@@ -40,7 +40,7 @@
             Route="SectionLaporanPetugasPage" />
 
         <ShellContent
-            Title="Profile"
+            Title="Policy"
             ContentTemplate="{DataTemplate localmaui:SectionProfilePage}"
             Icon="{OnPlatform 'tab_profile.png', iOS='tab_profile_small.png', MacCatalyst='tab_profile_small.png'}" 
             Route="SectionProfilePage" />

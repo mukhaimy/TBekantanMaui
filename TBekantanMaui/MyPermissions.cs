@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -29,17 +29,27 @@ namespace TBekantanMaui
             {
                 return status;
             }
-             
-            if (Permissions.ShouldShowRationale<TPermission>() || status == PermissionStatus.Denied)
+
+            //if (status == PermissionStatus.Unknown || Permissions.ShouldShowRationale<TPermission>())
+            //{
+            //    await Shell.Current.DisplayAlert(permissionType + " Permission", requestMsg, "OK");
+            //}
+
+            //if (status != PermissionStatus.Granted)
+            //{
+            //    status = await Permissions.RequestAsync<TPermission>();
+            //}
+
+            // https://cmbdn.cognex.com/v2.7.x/knowledge/net-maui/requesting-camera-permission-for-phone-camera-scanner-for-android-only
+            if (Permissions.ShouldShowRationale<TPermission>())
             {
-                if (await Shell.Current.DisplayAlert(permissionType + " Permission", requestMsg, "OK", "Cancel"))
+                var isAllow = await Shell.Current.DisplayAlert(permissionType + " Permission",
+                    requestMsg, "OK", "Cancel");
+                if (isAllow)
                 {
                     status = await Permissions.RequestAsync<TPermission>();
                 }
             }
-            
-            
-
             return status;
         }
     }
