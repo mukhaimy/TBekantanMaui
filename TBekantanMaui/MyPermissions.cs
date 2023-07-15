@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -50,7 +50,6 @@ namespace TBekantanMaui
                     status = await Permissions.RequestAsync<TPermission>();
                 }
             }
-
             return status;
         }
     }

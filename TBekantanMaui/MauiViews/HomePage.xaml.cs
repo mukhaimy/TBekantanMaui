@@ -5,8 +5,7 @@ public partial class HomePage : ContentPage
     public HomePage()
     {
         InitializeComponent();
-
-            }
+    }
 
 
     protected override async void OnAppearing()
@@ -15,6 +14,7 @@ public partial class HomePage : ContentPage
 
         //MyPermissions permissions = new MyPermissions();
         //await permissions.RequestPermission();
+
         #region Menu Grid
         gridPetugas.IsVisible = false;
         gridMasyarakat.IsVisible = false;
@@ -34,7 +34,6 @@ public partial class HomePage : ContentPage
             }
         }
         #endregion
-
     }
 
     // onPetaAreaClicked

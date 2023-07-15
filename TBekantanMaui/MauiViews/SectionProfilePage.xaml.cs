@@ -8,9 +8,16 @@ public partial class SectionProfilePage : ContentPage
 	{
 		InitializeComponent();
 
+        
+	}
+
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+
         string nama = Preferences.Get("nama_person", "?");
         lblNama.Text = nama;
-	}
+    }
 
     private async void Button_Clicked(object sender, EventArgs e)
     {
