@@ -30,15 +30,15 @@ namespace TBekantanMaui
                 return status;
             }
              
-            if (status == PermissionStatus.Unknown || Permissions.ShouldShowRationale<TPermission>())
+            if (Permissions.ShouldShowRationale<TPermission>() || status == PermissionStatus.Denied)
             {
-                await Shell.Current.DisplayAlert(permissionType + " Permission", requestMsg, "OK");
+                if (await Shell.Current.DisplayAlert(permissionType + " Permission", requestMsg, "OK", "Cancel"))
+                {
+                    status = await Permissions.RequestAsync<TPermission>();
+                }
             }
             
-            if (status != PermissionStatus.Granted)
-            {
-                status = await Permissions.RequestAsync<TPermission>();
-            }
+            
 
             return status;
         }
