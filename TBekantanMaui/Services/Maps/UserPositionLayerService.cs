@@ -84,7 +84,7 @@ namespace TBekantanMaui.Services.Maps
             if (location != null)
                Console.WriteLine($"Latitude: {location.Latitude}, Longitude: {location.Longitude}, Altitude: {location.Altitude}");
 
-            _isCheckingLocation = false;
+            // _isCheckingLocation = false;
 
             return location;
          }

@@ -14,6 +14,10 @@ namespace TBekantanMaui.MauiViews;
 
 public partial class ChildPetaArea2Page : ContentPage
 {
+    bool _isUserPositionExist = false;
+    double _userPositionLon = 114.590111;
+    double _userPositionLat = -3.316694;
+
     public ChildPetaArea2Page()
     {
         InitializeComponent();
@@ -35,11 +39,19 @@ public partial class ChildPetaArea2Page : ContentPage
         var sphericalMercatorCoordinate = SphericalMercator.FromLonLat(115.283758, -3.092642).ToMPoint();
 
         map.Home = n => n.CenterOnAndZoomTo(sphericalMercatorCoordinate, n.Resolutions[5]);
-        map.Layers.Add(CreatePointLayer());
-        //Services.Maps.UserPositionLayerService layerService = new Services.Maps.UserPositionLayerService();
-        //var userpositionLayer = await layerService.CreateUserPointLayer();
-        //mapCtrl.Map.Layers.Add(userpositionLayer);
 
+        Services.Maps.UserPositionLayerService userlayerService = new Services.Maps.UserPositionLayerService();
+        // var userpositionLayer = await layerService.CreateUserPointLayer();
+        Location usrLocation = await userlayerService.GetCurrentLocation();
+        if (usrLocation != null)
+        {
+            _isUserPositionExist = true;
+            _userPositionLon = usrLocation.Longitude;
+            _userPositionLat = usrLocation.Latitude;
+        }
+        // mapCtrl.Map.Layers.Add(userpositionLayer);
+
+        map.Layers.Add(CreatePointLayer());
         map.Info += MapOnInfo;
 
         return map;
@@ -58,7 +70,7 @@ public partial class ChildPetaArea2Page : ContentPage
         {
             Features = CreateSampleFeatures(),
             IsMapInfoLayer = true,
-            Name = "Informasi saja",
+            Name = "User Position",
             Style = null
         };
     }
@@ -74,6 +86,18 @@ public partial class ChildPetaArea2Page : ContentPage
         };
     }
 
+    private void CleanNonbaseLayer(LayerCollection layers)
+    {
+        //var lastLayer = mapCtrl.Map.Layers[mapCtrl.Map.Layers.Count - 1];
+        //mapCtrl.Map.Layers.Remove(lastLayer);
+        int nLayer = layers.Count;
+        while (nLayer > 1)
+        {
+            var lastLayer = mapCtrl.Map.Layers[nLayer - 1];
+            layers.Remove(lastLayer);
+            --nLayer;
+        }
+    }
 
     // private static void MapOnInfo
     private void MapOnInfo(object sender, MapInfoEventArgs e)
@@ -90,21 +114,44 @@ public partial class ChildPetaArea2Page : ContentPage
     private IEnumerable<IFeature> CreateSampleFeatures()
     {
         int bitmapId = typeof(MainPage).LoadBitmapId(@"Resources.Images.pin_user_location.png");
-        var feature = new PointFeature(SphericalMercator.FromLonLat(114.590111, -3.316694).ToMPoint());
-        feature["Lintang"] = 114.590111;
-        feature["Bujur"] = -3.316694;
-        feature["Lokasi"] = "Banjarmasin";
-        feature["Waktu"] = DateTime.Now.ToLongTimeString();
-        feature.Styles = new List<IStyle>{
+        if (_isUserPositionExist)
+        {
+            string nama_person = Preferences.Get("nama_person", "?");
+            var feature = new PointFeature(SphericalMercator.FromLonLat(_userPositionLon, _userPositionLat).ToMPoint());
+            feature["Lintang"] = _userPositionLon;
+            feature["Bujur"] = _userPositionLat;
+            feature["Person"] = nama_person;
+            feature["Waktu"] = DateTime.Now.ToLongTimeString();
+            feature.Styles = new List<IStyle>{
                     CreateBitmapStyle(bitmapId, 128),
                     CreateCalloutStyle(feature.ToStringOfKeyValuePairs())
 
                 };
 
-        return new List<IFeature>()
+            return new List<IFeature>()
+            {
+                feature
+            };
+        }
+        else
         {
-            feature
-        };
+            var feature = new PointFeature(SphericalMercator.FromLonLat(114.590111, -3.316694).ToMPoint());
+            feature["Lintang"] = 114.590111;
+            feature["Bujur"] = -3.316694;
+            feature["Lokasi"] = "Banjarmasin";
+            feature["Waktu"] = DateTime.Now.ToLongTimeString();
+            feature.Styles = new List<IStyle>{
+                    CreateBitmapStyle(bitmapId, 128),
+                    CreateCalloutStyle(feature.ToStringOfKeyValuePairs())
+
+                };
+
+            return new List<IFeature>()
+            {
+                feature
+            };
+        }
+
     }
 
     // private static CalloutStyle CreateCalloutStyle
@@ -159,7 +206,7 @@ public partial class ChildPetaArea2Page : ContentPage
     #region Titik Panas
     private async void btnTitikPanas_Clicked(object sender, EventArgs e)
     {
-        var popup = new MauiPopups.PopupFilterTitikPanasPage();
+        var popup = new MauiPopups.FilterTitikPanasPopup();
         var result = await this.ShowPopupAsync(popup);
 
         if (result is bool boolResult)
@@ -182,18 +229,6 @@ public partial class ChildPetaArea2Page : ContentPage
         }
     }
 
-    private void CleanNonbaseLayer(LayerCollection layers)
-    {
-        //var lastLayer = mapCtrl.Map.Layers[mapCtrl.Map.Layers.Count - 1];
-        //mapCtrl.Map.Layers.Remove(lastLayer);
-        int nLayer = layers.Count;
-        while (nLayer > 1)
-        {
-            var lastLayer = mapCtrl.Map.Layers[nLayer - 1];
-            layers.Remove(lastLayer);
-            --nLayer;
-        }
-    }
 
     //private IEnumerable<IFeature> TitikPanas_MakeFeature(MdlPetaFire[] mfire)
     //{

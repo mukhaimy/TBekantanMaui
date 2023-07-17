@@ -3,13 +3,15 @@ using CommunityToolkit.Maui.Views;
 
 namespace TBekantanMaui.MauiPopups;
 
-public partial class PopupFilterTitikPanasPage : Popup
+
+
+public partial class FilterTitikPanasPopup : Popup
 {
     public DateTime TanggalAwal { get; set; }
     public DateTime TanggalAkhir { get; set; }
     public string Provinsi { get; set; } = string.Empty;
 
-    public PopupFilterTitikPanasPage()
+    public FilterTitikPanasPopup()
 	{
 		InitializeComponent();
         TanggalAwal = DateTime.Today.AddDays(-1);
