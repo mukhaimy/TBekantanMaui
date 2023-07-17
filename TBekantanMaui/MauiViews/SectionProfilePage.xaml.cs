@@ -35,7 +35,7 @@ public partial class SectionProfilePage : ContentPage
 
     private async void btnPrivacyPolicy_Clicked(object sender, EventArgs e)
     {
-        var popup = new MauiPopups.PopupPrivacyPolicyPage();
+        var popup = new MauiPopups.PrivacyPolicyPopup();
         var result = await this.ShowPopupAsync(popup);
     }
 

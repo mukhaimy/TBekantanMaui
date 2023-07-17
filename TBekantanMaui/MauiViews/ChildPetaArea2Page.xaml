@@ -6,30 +6,32 @@
              Title="Peta Area">
 
     <Grid Grid.Row="2" RowDefinitions="Auto,*">
-        <Grid Grid.Row="0" Padding="8"
-              BackgroundColor="{StaticResource Gray300}"  ColumnDefinitions="Auto,Auto,Auto,Auto,*">
-
-            <Button x:Name="btnrTitikPanas" Grid.Column="0" 
-                    Text="Titik Panas" ImageSource="imgbtn_titikpanas_small.png" 
+        <ScrollView Grid.Row="0" Padding="8" Orientation="Horizontal"
+              BackgroundColor="{StaticResource Gray300}" >
+            <StackLayout Spacing="8" Orientation="Horizontal">
+                <Button x:Name="btnrTitikPanas" 
+                    Text="" ImageSource="imgbtn_titikpanas_small.png" 
                     Style="{StaticResource btnSimple}" 
                     Clicked="btnTitikPanas_Clicked" />
 
-            <Button x:Name="btnrFilterData" Grid.Column="1" 
-                    Text="Kegiatan" ImageSource="imgbtn_filterinfo_small.png" 
+                <Button x:Name="btnrFilterData" 
+                    Text="" ImageSource="imgbtn_filterinfo_small.png" 
                     Style="{StaticResource btnSimple}" 
                     Clicked="btnFilterData_Clicked" />
 
-            <Button x:Name="btnrFilterPolisi" Grid.Column="2" 
+                <Button x:Name="btnrFilterPolisi" 
                     Text="Polisi" ImageSource="imgbtn_filterkantor_small.png" 
                     Style="{StaticResource btnSimple}" 
                     Clicked="btnFilterPolisi_Clicked" />
-            
-            <Button x:Name="btnrFilterKesatuan" Grid.Column="3" 
+
+                <Button x:Name="btnrFilterKesatuan" 
                     Text="Lainnya" ImageSource="imgbtn_filterkantor_small.png" 
                     Style="{StaticResource btnSimple}" 
                     Clicked="btnFilterKesatuan_Clicked" />
-            
-        </Grid>
+
+            </StackLayout>
+        </ScrollView>
+        
 
         <map:MapControl x:Name="mapCtrl" Grid.Row="1" />
     </Grid>

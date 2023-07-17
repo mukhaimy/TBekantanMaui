@@ -32,59 +32,59 @@
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net7.0-android|AnyCPU'">
 	  <ApplicationTitle>Bekantan Polda Kalsel</ApplicationTitle>
-	  <ApplicationDisplayVersion>1.2.0</ApplicationDisplayVersion>
-	  <ApplicationId>com.bayuarief.tbekantanmaui</ApplicationId>
-	  <ApplicationVersion>230702</ApplicationVersion>
+	  <ApplicationDisplayVersion>1.6.0</ApplicationDisplayVersion>
+	  <ApplicationId>com.bayuarief.bekantanpoldakalsel</ApplicationId>
+	  <ApplicationVersion>230717</ApplicationVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net7.0-ios|AnyCPU'">
 	  <ApplicationTitle>Bekantan Polda Kalsel</ApplicationTitle>
-	  <ApplicationDisplayVersion>1.2.0</ApplicationDisplayVersion>
-	  <ApplicationId>com.bayuarief.tbekantanmaui</ApplicationId>
-	  <ApplicationVersion>230702</ApplicationVersion>
+	  <ApplicationDisplayVersion>1.6.0</ApplicationDisplayVersion>
+	  <ApplicationId>com.bayuarief.bekantanpoldakalsel</ApplicationId>
+	  <ApplicationVersion>230717</ApplicationVersion>
 	  <MtouchLink>SdkOnly</MtouchLink>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net7.0-maccatalyst|AnyCPU'">
 	  <ApplicationTitle>Bekantan POLDA KALSEL</ApplicationTitle>
-	  <ApplicationDisplayVersion>1.2.0</ApplicationDisplayVersion>
-	  <ApplicationId>com.bayuarief.tbekantanmaui</ApplicationId>
-	  <ApplicationVersion>230702</ApplicationVersion>
+	  <ApplicationDisplayVersion>1.6.0</ApplicationDisplayVersion>
+	  <ApplicationId>com.bayuarief.bekantanpoldakalsel</ApplicationId>
+	  <ApplicationVersion>230717</ApplicationVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net7.0-windows10.0.19041.0|AnyCPU'">
 	  <ApplicationTitle>Bekantan POLDA KALSEL</ApplicationTitle>
-	  <ApplicationDisplayVersion>1.2.0</ApplicationDisplayVersion>
-	  <ApplicationId>com.bayuarief.tbekantanmaui</ApplicationId>
-	  <ApplicationVersion>230702</ApplicationVersion>
+	  <ApplicationDisplayVersion>1.6.0</ApplicationDisplayVersion>
+	  <ApplicationId>com.bayuarief.bekantanpoldakalsel</ApplicationId>
+	  <ApplicationVersion>230717</ApplicationVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net7.0-android|AnyCPU'">
 	  <ApplicationTitle>Bekantan POLDA KALSEL</ApplicationTitle>
-	  <ApplicationDisplayVersion>1.2.0</ApplicationDisplayVersion>
-	  <ApplicationId>com.bayuarief.tbekantanmaui</ApplicationId>
-	  <ApplicationVersion>230702</ApplicationVersion>
+	  <ApplicationDisplayVersion>1.6.0</ApplicationDisplayVersion>
+	  <ApplicationId>com.bayuarief.bekantanpoldakalsel</ApplicationId>
+	  <ApplicationVersion>230717</ApplicationVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net7.0-ios|AnyCPU'">
 	  <ApplicationTitle>Bekantan POLDA KALSEL</ApplicationTitle>
-	  <ApplicationDisplayVersion>1.2.0</ApplicationDisplayVersion>
-	  <ApplicationId>com.bayuarief.tbekantanmaui</ApplicationId>
-	  <ApplicationVersion>230702</ApplicationVersion>
+	  <ApplicationDisplayVersion>1.6.0</ApplicationDisplayVersion>
+	  <ApplicationId>com.bayuarief.bekantanpoldakalsel</ApplicationId>
+	  <ApplicationVersion>230717</ApplicationVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net7.0-maccatalyst|AnyCPU'">
 	  <ApplicationTitle>Bekantan POLDA KALSEL</ApplicationTitle>
-	  <ApplicationDisplayVersion>1.2.0</ApplicationDisplayVersion>
-	  <ApplicationId>com.bayuarief.tbekantanmaui</ApplicationId>
-	  <ApplicationVersion>230702</ApplicationVersion>
+	  <ApplicationDisplayVersion>1.6.0</ApplicationDisplayVersion>
+	  <ApplicationId>com.bayuarief.bekantanpoldakalsel</ApplicationId>
+	  <ApplicationVersion>230717</ApplicationVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net7.0-windows10.0.19041.0|AnyCPU'">
 	  <ApplicationTitle>Bekantan POLDA KALSEL</ApplicationTitle>
-	  <ApplicationDisplayVersion>1.2.0</ApplicationDisplayVersion>
-	  <ApplicationId>com.bayuarief.tbekantanmaui</ApplicationId>
-	  <ApplicationVersion>230702</ApplicationVersion>
+	  <ApplicationDisplayVersion>1.6.0</ApplicationDisplayVersion>
+	  <ApplicationId>com.bayuarief.bekantanpoldakalsel</ApplicationId>
+	  <ApplicationVersion>230717</ApplicationVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="$(TargetFramework.Contains('-android')) and '$(Configuration)' == 'Release'">
@@ -114,10 +114,19 @@
 		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
 	</ItemGroup>
 
+
+	<ItemGroup>
+	  <Compile Remove="MauiPopups\KegiatanPencegahanPopup.xaml.cs" />
+	</ItemGroup>
+
 	<ItemGroup>
 	  <MauiImage Remove="Resources\Images\pin_api_kuning.png" />
 	  <MauiImage Remove="Resources\Images\pin_api_merah.png" />
 	  <MauiImage Remove="Resources\Images\pin_user_location.png" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <MauiXaml Remove="MauiPopups\KegiatanPencegahanPopup.xaml" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -169,6 +178,12 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <Compile Update="MauiPopups\FilterTitikPanasPopup.xaml.cs">
+	    <DependentUpon>FilterTitikPanasPopup.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="MauiPopups\PrivacyPolicyPagePopup.xaml.cs">
+	    <DependentUpon>PrivacyPolicyPagePopup.xaml</DependentUpon>
+	  </Compile>
 	  <Compile Update="MauiViews\ChildPenandaanRukanPage.xaml.cs">
 	    <DependentUpon>ChildPenandaanRukanPage.xaml</DependentUpon>
 	  </Compile>
@@ -178,10 +193,10 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <MauiXaml Update="MauiPopups\PopupFilterTitikPanasPage.xaml">
+	  <MauiXaml Update="MauiPopups\FilterTitikPanasPopup.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="MauiPopups\PopupPrivacyPolicyPage.xaml">
+	  <MauiXaml Update="MauiPopups\PrivacyPolicyPagePopup.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="MauiViews\ChildHaloPolisiPage.xaml">

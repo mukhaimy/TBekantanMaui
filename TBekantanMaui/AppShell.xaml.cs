@@ -35,7 +35,8 @@ public partial class AppShell : Shell
         // Routing.RegisterRoute(nameof(ChildPetaAreaPage), typeof(ChildPetaAreaPage));
         Routing.RegisterRoute(nameof(ChildPetaArea2Page), typeof(ChildPetaArea2Page));
 
-        Routing.RegisterRoute(nameof(PopupFilterTitikPanasPage), typeof(PopupFilterTitikPanasPage));
-        Routing.RegisterRoute(nameof(PopupPrivacyPolicyPage), typeof(PopupPrivacyPolicyPage));
+        Routing.RegisterRoute(nameof(FilterTitikPanasPopup), typeof(FilterTitikPanasPopup));
+        Routing.RegisterRoute(nameof(PrivacyPolicyPopup), typeof(PrivacyPolicyPopup));
+        // Routing.RegisterRoute(nameof(KegiatanPencegahanPopup), typeof(KegiatanPencegahanPopup));
     }
 }

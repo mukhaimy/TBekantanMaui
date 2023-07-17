@@ -2,11 +2,11 @@ using CommunityToolkit.Maui.Views;
 
 namespace TBekantanMaui.MauiPopups;
 
-public partial class PopupPrivacyPolicyPage : Popup
+public partial class PrivacyPolicyPopup : Popup
 {
     bool isEnglish = true;
 
-	public PopupPrivacyPolicyPage()
+	public PrivacyPolicyPopup()
 	{
 		InitializeComponent();
 	}
