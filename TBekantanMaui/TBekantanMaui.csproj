@@ -95,6 +95,10 @@
 		<AndroidSigningStorePass>Banjarmasin1</AndroidSigningStorePass>
 	</PropertyGroup>
 
+	<PropertyGroup Condition="'$(TargetFramework)'=='net7.0-ios'">
+	  <ProvisioningType>automatic</ProvisioningType>
+	</PropertyGroup>
+
 
 	<ItemGroup>
 		<!-- App Icon -->
