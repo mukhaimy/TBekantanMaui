@@ -32,59 +32,59 @@
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net7.0-android|AnyCPU'">
 	  <ApplicationTitle>Bekantan Polda Kalsel</ApplicationTitle>
-	  <ApplicationDisplayVersion>1.6.0</ApplicationDisplayVersion>
+	  <ApplicationDisplayVersion>1.7.0</ApplicationDisplayVersion>
 	  <ApplicationId>com.bayuarief.bekantanpoldakalsel</ApplicationId>
-	  <ApplicationVersion>230717</ApplicationVersion>
+	  <ApplicationVersion>230718</ApplicationVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net7.0-ios|AnyCPU'">
 	  <ApplicationTitle>Bekantan Polda Kalsel</ApplicationTitle>
-	  <ApplicationDisplayVersion>1.6.0</ApplicationDisplayVersion>
+	  <ApplicationDisplayVersion>1.7.0</ApplicationDisplayVersion>
 	  <ApplicationId>com.bayuarief.bekantanpoldakalsel</ApplicationId>
-	  <ApplicationVersion>230717</ApplicationVersion>
+	  <ApplicationVersion>230718</ApplicationVersion>
 	  <MtouchLink>SdkOnly</MtouchLink>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net7.0-maccatalyst|AnyCPU'">
 	  <ApplicationTitle>Bekantan POLDA KALSEL</ApplicationTitle>
-	  <ApplicationDisplayVersion>1.6.0</ApplicationDisplayVersion>
+	  <ApplicationDisplayVersion>1.7.0</ApplicationDisplayVersion>
 	  <ApplicationId>com.bayuarief.bekantanpoldakalsel</ApplicationId>
-	  <ApplicationVersion>230717</ApplicationVersion>
+	  <ApplicationVersion>230718</ApplicationVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net7.0-windows10.0.19041.0|AnyCPU'">
 	  <ApplicationTitle>Bekantan POLDA KALSEL</ApplicationTitle>
-	  <ApplicationDisplayVersion>1.6.0</ApplicationDisplayVersion>
+	  <ApplicationDisplayVersion>1.7.0</ApplicationDisplayVersion>
 	  <ApplicationId>com.bayuarief.bekantanpoldakalsel</ApplicationId>
-	  <ApplicationVersion>230717</ApplicationVersion>
+	  <ApplicationVersion>230718</ApplicationVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net7.0-android|AnyCPU'">
 	  <ApplicationTitle>Bekantan POLDA KALSEL</ApplicationTitle>
-	  <ApplicationDisplayVersion>1.6.0</ApplicationDisplayVersion>
+	  <ApplicationDisplayVersion>1.7.0</ApplicationDisplayVersion>
 	  <ApplicationId>com.bayuarief.bekantanpoldakalsel</ApplicationId>
-	  <ApplicationVersion>230717</ApplicationVersion>
+	  <ApplicationVersion>230718</ApplicationVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net7.0-ios|AnyCPU'">
 	  <ApplicationTitle>Bekantan POLDA KALSEL</ApplicationTitle>
-	  <ApplicationDisplayVersion>1.6.0</ApplicationDisplayVersion>
+	  <ApplicationDisplayVersion>1.7.0</ApplicationDisplayVersion>
 	  <ApplicationId>com.bayuarief.bekantanpoldakalsel</ApplicationId>
-	  <ApplicationVersion>230717</ApplicationVersion>
+	  <ApplicationVersion>230718</ApplicationVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net7.0-maccatalyst|AnyCPU'">
 	  <ApplicationTitle>Bekantan POLDA KALSEL</ApplicationTitle>
-	  <ApplicationDisplayVersion>1.6.0</ApplicationDisplayVersion>
+	  <ApplicationDisplayVersion>1.7.0</ApplicationDisplayVersion>
 	  <ApplicationId>com.bayuarief.bekantanpoldakalsel</ApplicationId>
-	  <ApplicationVersion>230717</ApplicationVersion>
+	  <ApplicationVersion>230718</ApplicationVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net7.0-windows10.0.19041.0|AnyCPU'">
 	  <ApplicationTitle>Bekantan POLDA KALSEL</ApplicationTitle>
-	  <ApplicationDisplayVersion>1.6.0</ApplicationDisplayVersion>
+	  <ApplicationDisplayVersion>1.7.0</ApplicationDisplayVersion>
 	  <ApplicationId>com.bayuarief.bekantanpoldakalsel</ApplicationId>
-	  <ApplicationVersion>230717</ApplicationVersion>
+	  <ApplicationVersion>230718</ApplicationVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="$(TargetFramework.Contains('-android')) and '$(Configuration)' == 'Release'">
@@ -100,7 +100,7 @@
 		<!-- App Icon -->
 		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#512BD4" BaseSize="64,64" />
 
-		<!-- Splash Screen #D48420 #dda15e TintColor="#d4d4d4" BaseSize="256,256"-->
+		<!-- Splash Screen TintColor="#d4d4d4" BaseSize="256,256"-->
 		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#DDA15E" TintColor="#D4D4D4" />
 
 		<!-- Images -->

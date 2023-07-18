@@ -21,7 +21,7 @@
     <!--
     <Color x:Key="Primary">#bc6c25</Color>
     <Color x:Key="Secondary">#fefae0</Color>
-    <Color x:Key="Tertiary">#dda15e</Color>
+    
     <Color x:Key="White">White</Color>
     <Color x:Key="Black">Black</Color>
     <Color x:Key="Black">Black</Color>
@@ -30,7 +30,7 @@
     <Color x:Key="DarkMossGreen">#606c38</Color>
     <Color x:Key="PakistanGreen">#283618</Color>
     <Color x:Key="Cornsilk">#fefae0</Color>
-    <Color x:Key="EarthYellow">#dda15e</Color>
+    
     <Color x:Key="TigerEye">#bc6c25</Color>
 
     <Color x:Key="Primary">#523A28</Color>
