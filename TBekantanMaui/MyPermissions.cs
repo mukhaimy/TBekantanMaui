@@ -13,7 +13,7 @@ namespace TBekantanMaui
     {
         string appName = AppInfo.Current.Name;
 
-        public async Task RequestPermission()
+        public async Task<bool> RequestPermission()
         {
             PermissionStatus locationStatus = await CheckPermissions<Permissions.LocationWhenInUse>("LOCATION", 
                 "This [" + appName + "] uses the location tagging facility for reporting incidents of forest or land fires or other disasters. Likewise with the tagging of related offices such as the Fire Department office."
@@ -26,6 +26,8 @@ namespace TBekantanMaui
             PermissionStatus cameraStatus = await CheckPermissions<Permissions.Camera>("CAMERA", "This [" + appName + "] uses the CAMERA to provide reports on Forest / Land Fires and Case Incidents. Likewise with photos of related offices such as the Fire Department.");
             PermissionStatus storageWriteStatus = await CheckPermissions<Permissions.StorageWrite>("Storage Write", "This [" + appName + "] uses the Storage Write to temporarily save the photo");
             PermissionStatus storageReadStatus = await CheckPermissions<Permissions.StorageRead>("Storage Read", "This [" + appName + "] uses the Storage Read to get photos for incident reports.");
+
+            return true;
         }
 
         private async Task<PermissionStatus> CheckPermissions<TPermission>(string permissionType,  string requestMsg) where TPermission : Permissions.BasePermission, new()
@@ -58,6 +60,20 @@ namespace TBekantanMaui
                 }
             }
             return status;
+        }
+
+        public static async Task<bool> IsLocationGranted()
+        {
+            PermissionStatus status = await Permissions.CheckStatusAsync<Permissions.LocationWhenInUse>();
+
+            if (status == PermissionStatus.Granted)
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
         }
     }
 }

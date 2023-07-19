@@ -36,6 +36,16 @@ public partial class HomePage : ContentPage
         #endregion
     }
 
+    private async Task<bool> CekAksesLokasi()
+    {
+        bool isLocationGranted = await MyPermissions.IsLocationGranted();
+        if (!isLocationGranted)
+        {
+            await DisplayAlert("Location", "Maaf bagian ini tidak bisa digunakan.\n Karena Akses LOKASI untuk Aplikasi tidak diizinkan", "OK");
+            return false;
+        }
+        return true;
+    }
     // onPetaAreaClicked
     private async void OnPetaAreaClicked(object sender, EventArgs e)
     {
@@ -45,6 +55,9 @@ public partial class HomePage : ContentPage
     // OnLaporKegiatanClicked
     private async void OnLaporKegiatanClicked(object sender, EventArgs e)
     {
+        if (await CekAksesLokasi())
+            return;
+
         await Shell.Current.GoToAsync(nameof(ChildLaporKegiatanBekantanPage));
     }
 
@@ -81,8 +94,8 @@ public partial class HomePage : ContentPage
     // OnAplikasiTimestampClicked
     private async void OnAplikasiTimestampClicked(object sender, EventArgs e)
     {
-        await DisplayAlert("Alert", "Belum Selesai", "OK");
-        // await Shell.Current.GoToAsync(nameof(ChildTest1Page));
+        // await DisplayAlert("Alert", "Belum Selesai", "OK");
+        await Shell.Current.GoToAsync(nameof(ChildTest1Page));
     }
 
     #region Masyarakat

@@ -16,10 +16,11 @@
             <Label Grid.Row="4" Text="Keterangan" Margin="0,10"/>
             <Editor Grid.Row="5" x:Name="txtKeterangan" HeightRequest="80" />
 
-            <HorizontalStackLayout Grid.Row="6" Spacing="10">
-                <Button  x:Name="btnBrowsePhoto" Text="Browse Photo" Clicked="btnBrowsePhoto_Clicked" />
+            <Grid Grid.Row="6" ColumnSpacing="10" ColumnDefinitions="*,Auto">
+                <!--<Button  x:Name="btnBrowsePhoto" Text="Browse Photo" Clicked="btnBrowsePhoto_Clicked" />-->
                 <Button  x:Name="btnTakePicture" Text="Camera" Clicked="btnTakePicture_Clicked" />
-            </HorizontalStackLayout>
+                <ActivityIndicator x:Name="busyIndicator" IsRunning="False" />
+            </Grid>
 
             <Image Source="base_photo.png" Grid.Row="7" x:Name="imgFoto" HeightRequest="200" WidthRequest="200" HorizontalOptions="Center" />
 

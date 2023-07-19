@@ -12,6 +12,10 @@ public partial class ChildLaporKegiatanBekantanPage : ContentPage
 {
     private UploadImage _uploadImage { get; set; }
     private Models.ImageFile _uploadImageFile;
+    Location currLocation = null;
+    string currAddress = string.Empty;
+
+
 
     private bool isBasePhoto = true;
 
@@ -24,21 +28,24 @@ public partial class ChildLaporKegiatanBekantanPage : ContentPage
         this.cmbKategoriKegiatan.SelectionChanged += CmbKategoriKegiatan_SelectionChanged;
 	}
 
-    private void ChildLaporKegiatanBekantanPage_Loaded(object sender, EventArgs e)
+    private async void ChildLaporKegiatanBekantanPage_Loaded(object sender, EventArgs e)
     {
         // cmbKategoriKegiatan.ItemsSource
 
-        var kategoriKegiatan = Services.BasicBekantanApiQuery.PostKategoriKegiatan().GetAwaiter().GetResult();
+        var kategoriKegiatan = await Services.BasicBekantanApiQuery.PostKategoriKegiatan();
         cmbKategoriKegiatan.ItemsSource = kategoriKegiatan;
         cmbKategoriKegiatan.DisplayMemberPath = "kategori_kegiatan";
         cmbKategoriKegiatan.SelectedValuePath = "id";
 
+        Services.Maps.UserPositionService userPositionService = new Services.Maps.UserPositionService();
+        currLocation = await userPositionService.GetCurrentLocation();
+        currAddress = await userPositionService.GetLocationName(currLocation);
     }
 
-    private void CmbKategoriKegiatan_SelectionChanged(object sender, Syncfusion.Maui.Inputs.SelectionChangedEventArgs e)
+    private async void CmbKategoriKegiatan_SelectionChanged(object sender, Syncfusion.Maui.Inputs.SelectionChangedEventArgs e)
     {
         string id_kategori = cmbKategoriKegiatan.SelectedValue.ToString();
-        var jenisKegiatan = Services.BasicBekantanApiQuery.PostJenisKegiatan(id_kategori).GetAwaiter().GetResult();
+        var jenisKegiatan = await Services.BasicBekantanApiQuery.PostJenisKegiatan(id_kategori);
         cmbJenisKegiatan.ItemsSource = jenisKegiatan;
         cmbJenisKegiatan.DisplayMemberPath = "jenis_kegiatan";
         cmbJenisKegiatan.SelectedValuePath = "id";
@@ -46,84 +53,84 @@ public partial class ChildLaporKegiatanBekantanPage : ContentPage
 
 
     #region Get Location and Address
-    private static async Task<string> BasicGetStringAsync(string baseAddress, string path)
-    {
-        using (var client = new HttpClient())
-        {
-            client.BaseAddress = new Uri(baseAddress);
-            var responseTask = client.GetAsync(path);
-            responseTask.Wait();
+    //private static async Task<string> BasicGetStringAsync(string baseAddress, string path)
+    //{
+    //    using (var client = new HttpClient())
+    //    {
+    //        client.BaseAddress = new Uri(baseAddress);
+    //        var responseTask = client.GetAsync(path);
+    //        responseTask.Wait();
 
-            var result = responseTask.Result;
-            if (result.IsSuccessStatusCode)
-            {
-                var readTask = await result.Content.ReadAsStringAsync();
-                return readTask;
-            }
-        }
-        return string.Empty;
-    }
+    //        var result = responseTask.Result;
+    //        if (result.IsSuccessStatusCode)
+    //        {
+    //            var readTask = await result.Content.ReadAsStringAsync();
+    //            return readTask;
+    //        }
+    //    }
+    //    return string.Empty;
+    //}
 
-    private static async Task<string> BasicPostStringAsync(string baseAddress, string path, HttpContent obj_parameter)
-    {
-        using (var client = new HttpClient())
-        {
-            client.BaseAddress = new Uri(baseAddress);
-            var responseTask = client.PostAsync(path, obj_parameter);
-            responseTask.Wait();
+    //private static async Task<string> BasicPostStringAsync(string baseAddress, string path, HttpContent obj_parameter)
+    //{
+    //    using (var client = new HttpClient())
+    //    {
+    //        client.BaseAddress = new Uri(baseAddress);
+    //        var responseTask = client.PostAsync(path, obj_parameter);
+    //        responseTask.Wait();
 
-            var result = responseTask.Result;
-            if (result.IsSuccessStatusCode)
-            {
-                var readTask = await result.Content.ReadAsStringAsync();
-                return readTask;
-            }
-        }
-        return string.Empty;
-    }
+    //        var result = responseTask.Result;
+    //        if (result.IsSuccessStatusCode)
+    //        {
+    //            var readTask = await result.Content.ReadAsStringAsync();
+    //            return readTask;
+    //        }
+    //    }
+    //    return string.Empty;
+    //}
 
 
-    private CancellationTokenSource _cancelTokenSource;
-    private bool _isCheckingLocation;
+    //private CancellationTokenSource _cancelTokenSource;
+    //private bool _isCheckingLocation;
 
-    public async Task<Location> GetCurrentLocation()
-    {
-        try
-        {
-            _isCheckingLocation = true;
+    //public async Task<Location> GetCurrentLocation()
+    //{
+    //    try
+    //    {
+    //        _isCheckingLocation = true;
 
-            GeolocationRequest request = new GeolocationRequest(GeolocationAccuracy.Medium, TimeSpan.FromSeconds(10));
+    //        GeolocationRequest request = new GeolocationRequest(GeolocationAccuracy.Medium, TimeSpan.FromSeconds(10));
 
-            _cancelTokenSource = new CancellationTokenSource();
+    //        _cancelTokenSource = new CancellationTokenSource();
 
-            Location location = await Geolocation.Default.GetLocationAsync(request, _cancelTokenSource.Token);
+    //        Location location = await Geolocation.Default.GetLocationAsync(request, _cancelTokenSource.Token);
 
-            if (location != null)
-                Console.WriteLine($"Latitude: {location.Latitude}, Longitude: {location.Longitude}, Altitude: {location.Altitude}");
+    //        if (location != null)
+    //            Console.WriteLine($"Latitude: {location.Latitude}, Longitude: {location.Longitude}, Altitude: {location.Altitude}");
 
-            _isCheckingLocation = false;
+    //        _isCheckingLocation = false;
 
-            return location;
-        }
-        // Catch one of the following exceptions:
-        //   FeatureNotSupportedException
-        //   FeatureNotEnabledException
-        //   PermissionException
-        catch (Exception ex)
-        {
-            // Unable to get location
-            Console.WriteLine("ERR: " + ex.Message);
-            _isCheckingLocation = false;
-            return null;
-        }
+    //        return location;
+    //    }
+    //    // Catch one of the following exceptions:
+    //    //   FeatureNotSupportedException
+    //    //   FeatureNotEnabledException
+    //    //   PermissionException
+    //    catch (Exception ex)
+    //    {
+    //        // Unable to get location
+    //        Console.WriteLine("ERR: " + ex.Message);
+    //        _isCheckingLocation = false;
+    //        return null;
+    //    }
 
-    }
+    //}
 
-    public void CancelRequest()
-    {
-        if (_isCheckingLocation && _cancelTokenSource != null && _cancelTokenSource.IsCancellationRequested == false)
-            _cancelTokenSource.Cancel();
-    }
+    //public void CancelRequest()
+    //{
+    //    if (_isCheckingLocation && _cancelTokenSource != null && _cancelTokenSource.IsCancellationRequested == false)
+    //        _cancelTokenSource.Cancel();
+    //}
 
 
     #endregion
@@ -180,25 +187,17 @@ public partial class ChildLaporKegiatanBekantanPage : ContentPage
         hsl.foto = _uploadImageFile.byteBase64;
 
         #region cari posisi dan alamat
-        string address1 = "Banjarmasin";
-        var location = await GetCurrentLocation();
-        if (location != null)
-        {            
-
-            string parameters = $"reverse?format=json&lat={location.Latitude}&lon={location.Longitude}"
-                .Replace(',', '.');
-            string jsonResult = await BasicGetStringAsync("https://nominatim.openstreetmap.org/", parameters);
-            ObjGeolocationNominatim hslLocation = JsonConvert.DeserializeObject<ObjGeolocationNominatim>(jsonResult);
-            
-            if (hsl != null)
-            {
-                address1 = hslLocation.display_name;
-            }
+        Services.Maps.UserPositionService userPositionService = new Services.Maps.UserPositionService();
+        currLocation = await userPositionService.GetCurrentLocation();
+        
+        if (currLocation != null)
+        {
+            currAddress = await userPositionService.GetLocationName(currLocation);
+            hsl.lat = currLocation.Latitude;
+            hsl.lng = currLocation.Longitude;
+            hsl.alamat = currAddress;
         }
-
-        hsl.lat = location.Latitude; 
-        hsl.lng = location.Longitude;
-        hsl.alamat = address1;
+        
         #endregion
 
         return hsl;
@@ -260,16 +259,25 @@ public partial class ChildLaporKegiatanBekantanPage : ContentPage
 
     private async void btnTakePicture_Clicked(object sender, EventArgs e)
     {
+        btnTakePicture.IsEnabled = false;
+        btnSubmit.IsEnabled = false;
+        busyIndicator.IsRunning = true;
+
         var img = await _uploadImage.CapturePhotoAsync();
 
-        var imagefile = await _uploadImage.Upload(img);
-        _uploadImageFile = imagefile;
-        // _uploadImageFile.byteBase64
-
-        imgFoto.Source = ImageSource.FromStream(() =>
-            _uploadImage.ByteArrayToStream(_uploadImage.Base64StringToByte(imagefile.byteBase64))
-        );
+        Services.Maps.UserPositionService userPositionService = new Services.Maps.UserPositionService();
+        string captionText = userPositionService.CreateCaptionText(currLocation, currAddress);
+        var imgFinalStream = await _uploadImage.ProcessLocationText(img, captionText);
+        imgFoto.Source = ImageSource.FromStream(() => imgFinalStream);
         isBasePhoto = false;
+
+        var imagefile = await _uploadImage.UploadFromStream(imgFinalStream, img.ContentType, img.FileName);
+        _uploadImageFile = imagefile;
+        
+        busyIndicator.IsRunning = false;
+        btnTakePicture.IsEnabled = true;
+        btnSubmit.IsEnabled = true;
+
     }
 
     #endregion

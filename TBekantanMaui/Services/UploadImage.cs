@@ -5,12 +5,151 @@ using System.Text;
 using System.Threading.Tasks;
 // using UploadImageApp.Model;
 using TBekantanMaui.Models;
+using SkiaSharp;
+using Newtonsoft.Json;
+using TBekantanMaui.WApiModels.nominatim;
 
 // namespace UploadImageApp.Services
 namespace TBekantanMaui.Services
 {
     public class UploadImage
     {
+        #region Image With Location Caption
+        
+        /// <summary>
+        /// Take picture from camera With Location and Location Name
+        /// </summary>
+        /// <returns></returns>
+        public async Task<Stream> CapturePhotoWithLocationAsync(string text)
+        {
+            try
+            {
+                var img = await this.CapturePhotoAsync();
+                if (img == null)
+                {
+                    return null;
+                }
+
+                Stream outStream = await ProcessLocationText(img, text);
+
+                return outStream;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+                return null;
+            }
+        }
+
+        private List<string> SplitByLength(string inputString, int maxlen)
+        {
+            var result = new List<string>();
+            string[] words = inputString.Split(' ');
+
+            int currentLength = 0;
+            string currentSegment = "";
+
+            foreach (string word in words)
+            {
+                if (currentLength + word.Length + 1 <= maxlen)
+                {
+                    currentSegment += word + " ";
+                    currentLength += word.Length + 1;
+                }
+                else
+                {
+                    // Console.WriteLine(currentSegment.Trim());
+                    result.Add(currentSegment.Trim());
+                    currentSegment = word + " ";
+                    currentLength = word.Length + 1;
+                }
+            }
+
+            if (!string.IsNullOrEmpty(currentSegment))
+            {
+                // Console.WriteLine(currentSegment.Trim());
+                result.Add(currentSegment.Trim());
+            }
+
+            return result;
+        }
+
+        public async Task<Stream> ProcessLocationText(FileResult img, string text)
+        {
+            System.IO.Stream imgStream = await img.OpenReadAsync();
+
+            SKBitmap originalBitmap;
+            using (SKManagedStream skStream = new SKManagedStream(imgStream))
+            {
+                originalBitmap = SKBitmap.Decode(skStream);
+            }
+            int newHeight = 700; // The new height for the resized image
+            double ratio = (double)newHeight / originalBitmap.Height;
+            double newdWidth = originalBitmap.Width * ratio;
+            int newWidth = (int)newdWidth; // The new width for the resized image
+
+            SKBitmap editedBitmap = originalBitmap.Resize(new SKImageInfo(newWidth, newHeight), SKFilterQuality.High);
+            
+            
+            // // --- Tambahkan Text dan Backgroud hitam            
+            string[] textInLine = text.Split("##", StringSplitOptions.RemoveEmptyEntries);
+            double textdSplitLen = (double)newWidth * (65.0 / 525.0);
+            int textSplitLen = (int)textdSplitLen;
+            using (SKCanvas canvas = new SKCanvas(editedBitmap))
+            {
+                #region Buat box hitam
+                SKPaint blackPaint = new SKPaint { Color = SKColors.Black };
+                canvas.DrawRect(0, 600, newWidth, 100, blackPaint);
+                #endregion
+
+                #region Tambah Tulisan
+
+                // Define the text properties
+                SKFont font = new SKFont(SKTypeface.Default);
+                SKPaint paint = new SKPaint
+                {
+                    Color = SKColors.White,
+                    TextSize = 17
+                };
+
+                int textYPost = 620;
+                
+                foreach (var itemText in textInLine)
+                {
+                    if (itemText.Length > textSplitLen)
+                    {
+                        List<string> splitText = SplitByLength(itemText, textSplitLen);
+                        foreach (var itemSplit in splitText)
+                        {
+                            SKPoint position = new SKPoint(24, textYPost);
+                            canvas.DrawText(itemSplit, position, paint);
+                            textYPost += 22;
+                        }
+                    }
+                    else
+                    {
+                        SKPoint position = new SKPoint(24, textYPost);
+                        canvas.DrawText(itemText, position, paint);
+                        textYPost += 22;
+                    } 
+                }
+
+                #endregion
+
+            }
+
+            MemoryStream finalImgStream = new MemoryStream();
+            using (SKData encodedData = editedBitmap.Encode(SKEncodedImageFormat.Jpeg, 95))
+            {
+                encodedData.SaveTo(finalImgStream);
+                finalImgStream.Position = 0;
+            }
+            return finalImgStream;
+        }
+
+        #endregion
+
+
         /// <summary>
         /// Take picture from camera
         /// </summary>
@@ -139,6 +278,36 @@ namespace TBekantanMaui.Services
                 };
             }
             catch(Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+                return null;
+            }
+        }
+
+
+        /// <summary>
+        /// Upload a image
+        /// </summary>
+        /// <param name="fileResult">FileResult</param>
+        /// <returns>ImageFile class</returns>
+        public async Task<ImageFile> UploadFromStream(Stream imageStream, string contentType, string filename)
+        {
+            byte[] bytes;
+
+            try
+            {
+                var memoryStream = new MemoryStream();
+                await memoryStream.CopyToAsync(imageStream);
+                bytes = memoryStream.ToArray();                
+
+                return new ImageFile
+                {
+                    byteBase64 = ByteToBase64String(bytes),
+                    ContentType = contentType,
+                    FileName = filename
+                };
+            }
+            catch (Exception ex)
             {
                 Console.WriteLine(ex.Message);
                 return null;

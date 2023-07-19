@@ -5,14 +5,21 @@ public partial class PreLoginPage : ContentPage
 	public PreLoginPage()
 	{
 		InitializeComponent();
-	}
+        BtnLoginMasyarakat.IsEnabled = false;
+        BtnLoginPetugas.IsEnabled = false;
+    }
 
     protected override async void OnAppearing()
     {
         base.OnAppearing();
 
         MyPermissions permissions = new MyPermissions();
-        await permissions.RequestPermission();
+        bool breq = await permissions.RequestPermission();
+        if (breq)
+        {
+            BtnLoginMasyarakat.IsEnabled = true;
+            BtnLoginPetugas.IsEnabled = true;
+        }
     }
 
     private async void BtnLoginMasyarakat_Clicked(object sender, EventArgs e)
