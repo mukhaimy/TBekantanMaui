@@ -20,14 +20,18 @@ namespace TBekantanMaui
                 +
                 "\nLocation is the position indicating the occurrence of an incident or the location of a building related to a fire or other disaster."
                 +
+                "\nThere is no location marking activity in the background."
+                +
                 "\nLocation features we use include tagging fires, other disasters, and illegal mining. Along with the marking of important offices, namely the fire department."
                 +
-                "\nNo ads are included in this application.");
+                "\nNo ads are included in thisÂ application.");
             PermissionStatus cameraStatus = await CheckPermissions<Permissions.Camera>("CAMERA", "This [" + appName + "] uses the CAMERA to provide reports on Forest / Land Fires and Case Incidents. Likewise with photos of related offices such as the Fire Department.");
             PermissionStatus storageWriteStatus = await CheckPermissions<Permissions.StorageWrite>("Storage Write", "This [" + appName + "] uses the Storage Write to temporarily save the photo");
             PermissionStatus storageReadStatus = await CheckPermissions<Permissions.StorageRead>("Storage Read", "This [" + appName + "] uses the Storage Read to get photos for incident reports.");
 
             return true;
+            //PermissionStatus storageWriteStatus = await CheckPermissions<Permissions.StorageWrite>("Storage Write", "This [" + appName + "] uses the Storage Write to temporarily save the photo");
+            //PermissionStatus storageReadStatus = await CheckPermissions<Permissions.StorageRead>("Storage Read", "This [" + appName + "] uses the Storage Read to get photos for incident reports.");
         }
 
         private async Task<PermissionStatus> CheckPermissions<TPermission>(string permissionType,  string requestMsg) where TPermission : Permissions.BasePermission, new()
