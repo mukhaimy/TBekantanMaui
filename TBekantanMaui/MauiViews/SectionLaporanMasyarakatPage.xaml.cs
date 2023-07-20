@@ -55,6 +55,7 @@ public partial class SectionLaporanMasyarakatPage : ContentPage
         {
             _isDataTerakhir = true;
             btnLoadMore.IsEnabled = false;
+            btnLoadMore.Text = "Tidak ada berita lainnya";
         }
         else
         {

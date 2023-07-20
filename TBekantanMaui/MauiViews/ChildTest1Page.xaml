@@ -5,7 +5,10 @@
              Title="ChildTest1Page">
     <VerticalStackLayout Margin="20" Spacing="10">
         <Button x:Name="btnRun" Text="RUN" Clicked="btnRun_Clicked" />
-        <Label x:Name="lblResult" Text="?" />
-        <Entry x:Name="entryResult" />
+
+        <Label x:Name="lblStatus" Text="running status" />
+        <Image x:Name="imgFoto" Grid.Row="0" Source="base_photo.png" BackgroundColor="DarkGray" 
+               HeightRequest="380" Aspect="AspectFit" />
+        <Label x:Name="lblCaptionText" Text="-" TextColor="Red"/>
     </VerticalStackLayout>
 </ContentPage>

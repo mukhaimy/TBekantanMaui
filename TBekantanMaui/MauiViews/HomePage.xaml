@@ -68,15 +68,15 @@
                     <Label Text="Penandaan Rukan Bhabin" Style="{StaticResource labelHomeButton}" />
                 </VerticalStackLayout>
 
-                <!--
-                <VerticalStackLayout Grid.Row="2" Grid.Column="1">
+                
+                <!--<VerticalStackLayout Grid.Row="2" Grid.Column="1">
                     <ImageButton 
                     BackgroundColor="Transparent"
-                    Source="icon_timestamp.png"                    
+                    Source="storm64.png"                    
                     Clicked="OnAplikasiTimestampClicked" HeightRequest="64" WidthRequest="64"/>
-                    <Label Text="Aplikasi Timestamp" Style="{StaticResource labelHomeButton}" />
-                </VerticalStackLayout>
-                -->
+                    <Label Text="Test Part" Style="{StaticResource labelHomeButton}" />
+                </VerticalStackLayout>-->
+                
 
             </Grid>
 
@@ -99,12 +99,20 @@
                 <VerticalStackLayout Grid.Row="0" Grid.Column="1">
                     <ImageButton 
                     BackgroundColor="Transparent"
+                    Source="icon_penandaan_rukan_bhabin.png"                    
+                    Clicked="OnLaporanTambangIlegalClicked" HeightRequest="64" WidthRequest="64"/>
+                    <Label Text="Laporan Tambang Ilegal" Style="{StaticResource labelHomeButton}" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Row="0" Grid.Column="2">
+                    <ImageButton 
+                    BackgroundColor="Transparent"
                     Source="icon_peta_area.png"                    
                     Clicked="OnPetaAreaClicked" HeightRequest="64" WidthRequest="64"/>
                     <Label Text="Peta Area" Style="{StaticResource labelHomeButton}" />
                 </VerticalStackLayout>
 
-                <VerticalStackLayout Grid.Row="0" Grid.Column="2">
+                <VerticalStackLayout Grid.Row="1" Grid.Column="0">
                     <ImageButton 
                     BackgroundColor="Transparent"
                     Source="icon_pesan_untuk_petugas.png"                    
@@ -112,7 +120,7 @@
                     <Label Text="Pesan Untuk Masyarakat" Style="{StaticResource labelHomeButton}" />
                 </VerticalStackLayout>
 
-                <VerticalStackLayout Grid.Row="1" Grid.Column="0">
+                <VerticalStackLayout Grid.Row="1" Grid.Column="1">
                     <ImageButton 
                     BackgroundColor="Transparent"
                     Source="icon_telpon_penting.png"                    
@@ -120,7 +128,7 @@
                     <Label Text="Telpon Penting" Style="{StaticResource labelHomeButton}" />
                 </VerticalStackLayout>
 
-                <VerticalStackLayout Grid.Row="1" Grid.Column="1">
+                <VerticalStackLayout Grid.Row="1" Grid.Column="2">
                     <ImageButton 
                     BackgroundColor="Transparent"
                     Source="icon_halo_polisi.png"                    
@@ -128,7 +136,7 @@
                     <Label Text="Halo Polisi" Style="{StaticResource labelHomeButton}" />
                 </VerticalStackLayout>
 
-                <VerticalStackLayout Grid.Row="1" Grid.Column="2">
+                <VerticalStackLayout Grid.Row="2" Grid.Column="0">
                     <ImageButton 
                     BackgroundColor="Transparent"
                     Source="icon_penandaan_bpk.png"                    
@@ -136,21 +144,15 @@
                     <Label Text="Penandaan BPK" Style="{StaticResource labelHomeButton}" />
                 </VerticalStackLayout>
 
-                <VerticalStackLayout Grid.Row="2" Grid.Column="0">
+                <!--<VerticalStackLayout Grid.Row="2" Grid.Column="0">
                     <ImageButton 
                     BackgroundColor="Transparent"
                     Source="icon_timestamp.png"                    
                     Clicked="OnAplikasiTimestampClicked" HeightRequest="64" WidthRequest="64"/>
                     <Label Text="Aplikasi Timestamp" Style="{StaticResource labelHomeButton}" />
-                </VerticalStackLayout>
+                </VerticalStackLayout>-->
 
-                <VerticalStackLayout Grid.Row="2" Grid.Column="1">
-                    <ImageButton 
-                    BackgroundColor="Transparent"
-                    Source="icon_penandaan_rukan_bhabin.png"                    
-                    Clicked="OnLaporanTambangIlegalClicked" HeightRequest="64" WidthRequest="64"/>
-                    <Label Text="Laporan Tambang Ilegal" Style="{StaticResource labelHomeButton}" />
-                </VerticalStackLayout>
+                
 
             </Grid>
 
