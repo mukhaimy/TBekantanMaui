@@ -10,8 +10,9 @@
     <ContentPage.Content>
 
         <Grid RowDefinitions="Auto,*, Auto">
-            <Grid Grid.Row="0" ColumnDefinitions="*" Margin="10">
-                <editors:SfAutocomplete x:Name="cmbKota" Placeholder="Pilih Kota / Kabupaten"/>
+            <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="10">
+                <editors:SfComboBox x:Name="cmbKota" Placeholder="Pilih Kota / Kabupaten" />
+                <ImageButton x:Name="btnClearKota" Grid.Column="1" Source="red_close_small.png" HeightRequest="16" WidthRequest="16" Clicked="btnClearKota_Clicked" IsVisible="False" />
             </Grid>
             <Grid Grid.Row="1">
                 <listview:SfListView x:Name="listView" ItemSpacing="8" AutoFitMode="Height" FooterSize="40" >

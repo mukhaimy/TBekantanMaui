@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TBekantanMaui.MauiViews.ChildLaporKarhutlaPage"
+             Title="ChildLaporKarthutlaPage">
+    <ScrollView >
+        <VerticalStackLayout Margin="10"  Spacing="6" >
+            <Grid ColumnSpacing="10" ColumnDefinitions="*,Auto">
+                <!--<Button  x:Name="btnBrowsePhoto" Text="Browse Photo" Clicked="btnBrowsePhoto_Clicked" />-->
+                <Button  x:Name="btnTakePicture" Text="Camera" Clicked="btnTakePicture_Clicked" />
+                <ActivityIndicator x:Name="busyIndicator" IsRunning="False" />
+            </Grid>
+            <Image Source="base_photo.png" x:Name="imgFoto" HeightRequest="200" Aspect="AspectFit" HorizontalOptions="Center" />
+            
+            <Label Text="Keterangan" Margin="0,18,0,0"/>
+            <Editor x:Name="txtKeterangan" HeightRequest="80" Placeholder="Kosongkan jika tidak perlu" />
+
+            <Button x:Name="btnSubmit" Text="KIRIM" Clicked="btnSubmit_Clicked" Margin="0,10,0,0"/>
+        </VerticalStackLayout>
+    </ScrollView>
+    
+</ContentPage>

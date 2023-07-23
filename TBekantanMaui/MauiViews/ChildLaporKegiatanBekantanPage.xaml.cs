@@ -1,7 +1,6 @@
 using TBekantanMaui.Services;
 using TBekantanMaui.WApiModels;
-using Newtonsoft.Json;
-using TBekantanMaui.WApiModels.nominatim;
+
 
 namespace TBekantanMaui.MauiViews;
 
@@ -15,9 +14,8 @@ public partial class ChildLaporKegiatanBekantanPage : ContentPage
     Location currLocation = null;
     string currAddress = string.Empty;
 
-
-
     private bool isBasePhoto = true;
+
 
     public ChildLaporKegiatanBekantanPage()
 	{
@@ -28,6 +26,15 @@ public partial class ChildLaporKegiatanBekantanPage : ContentPage
         this.cmbKategoriKegiatan.SelectionChanged += CmbKategoriKegiatan_SelectionChanged;
 	}
 
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+
+        Services.Maps.UserPositionService userPositionService = new Services.Maps.UserPositionService();
+        currLocation = await userPositionService.GetCurrentLocation();
+        currAddress = await userPositionService.GetLocationName(currLocation);
+    }
+
     private async void ChildLaporKegiatanBekantanPage_Loaded(object sender, EventArgs e)
     {
         // cmbKategoriKegiatan.ItemsSource
@@ -37,9 +44,7 @@ public partial class ChildLaporKegiatanBekantanPage : ContentPage
         cmbKategoriKegiatan.DisplayMemberPath = "kategori_kegiatan";
         cmbKategoriKegiatan.SelectedValuePath = "id";
 
-        Services.Maps.UserPositionService userPositionService = new Services.Maps.UserPositionService();
-        currLocation = await userPositionService.GetCurrentLocation();
-        currAddress = await userPositionService.GetLocationName(currLocation);
+        
     }
 
     private async void CmbKategoriKegiatan_SelectionChanged(object sender, Syncfusion.Maui.Inputs.SelectionChangedEventArgs e)
@@ -136,7 +141,8 @@ public partial class ChildLaporKegiatanBekantanPage : ContentPage
     #endregion
 
     #region Button
-    // await Shell.Current.GoToAsync("..");
+    // await Shell.Current.GoToAsync("..", true);
+    // await Shell.Current.GoToAsync("../../home", true);
 
     private async void btnSubmit_Clicked(object sender, EventArgs e)
     {
@@ -158,7 +164,7 @@ public partial class ChildLaporKegiatanBekantanPage : ContentPage
         if(hasilQueryWeb != null && hasilQueryWeb.status) 
         {
             await DisplayAlert("SUKSES", "Submit data sukses!", "OK");
-            await Shell.Current.GoToAsync($"..");
+            await Shell.Current.GoToAsync($"..", true);
             return;
         }
         else
@@ -271,13 +277,30 @@ public partial class ChildLaporKegiatanBekantanPage : ContentPage
         imgFoto.Source = ImageSource.FromStream(() => imgFinalStream);
         isBasePhoto = false;
 
-        var imagefile = await _uploadImage.UploadFromStream(imgFinalStream, img.ContentType, img.FileName);
+        var imagefile = _uploadImage.UploadFromStream(imgFinalStream, img.ContentType, img.FileName);
         _uploadImageFile = imagefile;
-        
+
+        // imgFoto.Source = ImageSourceFromByte64String(_uploadImageFile.byteBase64);
+
         busyIndicator.IsRunning = false;
         btnTakePicture.IsEnabled = true;
         btnSubmit.IsEnabled = true;
 
+    }
+
+    private ImageSource ImageSourceFromByte64String(string imgstring)
+    {
+        // Convert the Base64 string to a byte array
+        byte[] byteArray = Convert.FromBase64String(imgstring);
+
+        // Create a Stream from the byte array
+        using (var stream = new MemoryStream(byteArray))
+        {
+            // Load the Image from the Stream
+            var imageSource = ImageSource.FromStream(() => stream);
+
+            return imageSource;
+        }
     }
 
     #endregion

@@ -16,17 +16,30 @@ public partial class SectionLaporanMasyarakatPage : ContentPage
 	{
 		InitializeComponent();
         long _idUser = Preferences.Get("id_user", (long)80254);
-
+        
+        
     }
 
-    protected override void OnAppearing()
+      protected override void OnAppearing()
     {
         base.OnAppearing();
+        
         LoadData();
-
+        LoadFilterKota();
 
         listView.ItemsSource = _listviewData;
         listView.RefreshItem(_index, -1, true);
+
+        this.cmbKota.SelectionChanged += CmbKota_SelectionChanged;
+    }
+
+    private async void LoadFilterKota()
+    {
+        var hsl = await Services.BasicBekantanApiQuery.GetKabupetenInKalsel();
+        if (hsl == null) { return; }
+        cmbKota.ItemsSource = hsl.data.OrderBy(x => x.urutan);
+        cmbKota.DisplayMemberPath = "name";
+        cmbKota.SelectedValuePath = "urutan";
     }
 
     private async void LoadData()
@@ -40,8 +53,12 @@ public partial class SectionLaporanMasyarakatPage : ContentPage
         // busyIndicator.IsVisible = true;
         // busyIndicator.IsRunning = true;
 
-        var mainData = await Services.BasicBekantanApiQuery
-            .PostTimelineApiMasyarakat(_idUser, _idKota, _index);
+        if(_index == 0)
+        {
+            _listviewData.Clear();
+        }
+
+        var mainData = await Services.BasicBekantanApiQuery.PostTimelineApiMasyarakat(_idUser, _idKota, _index);
 
         string imgServerPath = "http://bekantan.kalsel.polri.go.id/bekantan-admin/public/";
         foreach (var item in mainData.data)
@@ -73,4 +90,49 @@ public partial class SectionLaporanMasyarakatPage : ContentPage
         listView.RefreshItem();
 
     }
+
+    private void btnClearKota_Clicked(object sender, EventArgs e)
+    {
+        cmbKota.SelectedItem = null;
+    }
+
+    private void CmbKota_SelectionChanged(object sender, Syncfusion.Maui.Inputs.SelectionChangedEventArgs e)
+    {
+
+        try
+        {
+            if (cmbKota.SelectedItem != null)
+            {
+                string id = cmbKota.SelectedValue.ToString();
+                _isDataTerakhir = false;
+                if (!string.IsNullOrEmpty(id))
+                {
+                    int idkota1;
+                    if (int.TryParse(id, out idkota1))
+                    {
+                        _isDataTerakhir = false;
+                        _idKota = idkota1;
+                        _index = 0;
+                        LoadData();
+                        btnClearKota.IsVisible = true;
+                    }
+                }
+
+            }
+            else
+            {
+                _isDataTerakhir = false;
+                _idKota = null;
+                _index = 0;
+                LoadData();
+                btnClearKota.IsVisible = false;
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("SELECTION ERR: " + ex.Message);
+        }
+    }
+
+
 }

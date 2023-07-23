@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TBekantanMaui.MauiViews.ChildLaporTambangIlegalPage"
+             Title="Lapor Tambang Ilegal">
+    <ScrollView Orientation="Vertical">
+        <VerticalStackLayout Margin="10">
+            <Label Text="Judul:" TextColor="DarkRed"/>
+            <Editor x:Name="txtJudul" Margin="0,0,0,10"/>
+
+            <Label Text="Deskripsi:" TextColor="DarkRed"/>
+            <Editor x:Name="txtDeskripsi" Margin="0,0,0,10" AutoSize="TextChanges" />
+
+            <Label Text="Tempat Kejadian:" TextColor="DarkRed"/>
+            <Editor x:Name="txtTempatKejadian" Margin="0,0,0,10" AutoSize="TextChanges" />
+
+            <Label Text="Dugaan Pelaku:" TextColor="DarkRed"/>
+            <Editor x:Name="txtDugaanPelaku" Margin="0,0,0,10" AutoSize="TextChanges" />
+
+            <Label Text="Modus Operandi:" TextColor="DarkRed"/>
+            <Editor x:Name="txtModusOperandi" Margin="0,0,0,10" AutoSize="TextChanges" />
+
+            <Label Text="Jumlah Alat dan Luas Area:" TextColor="DarkRed"/>
+            <Editor x:Name="txtJumlahAlatDanLuas" Margin="0,0,0,10" AutoSize="TextChanges" />
+
+            <Button x:Name="btnFoto" Grid.Row="1" Text="Ambil Gambar" Clicked="btnFoto_Clicked"/>
+            <Image x:Name="imgFoto" Grid.Row="0" Source="base_photo.png" BackgroundColor="DarkGray" 
+               HeightRequest="200" Aspect="AspectFit" />
+
+            <Button x:Name="btnSubmit" Text="KIRIM" Clicked="btnSubmit_Clicked"  Margin="0,20,0,10"/>
+
+        </VerticalStackLayout>
+        
+    </ScrollView>
+</ContentPage>

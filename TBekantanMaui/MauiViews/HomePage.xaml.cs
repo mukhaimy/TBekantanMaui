@@ -102,22 +102,26 @@ public partial class HomePage : ContentPage
     //onLaporKarthutlaClicked
     private async void OnLaporKarhutlaClicked(object sender, EventArgs e)
     {
-        // await Shell.Current.GoToAsync(nameof(ChildLaporKarthulaPage));
+        await Shell.Current.GoToAsync(nameof(ChildLaporKarhutlaPage));
     }
 
     // OnPesanUntukMasyarakatClicked
     private async void OnPesanUntukMasyarakatClicked(object sender, EventArgs e)
     {
-        // await Shell.Current.GoToAsync(nameof(ChildLaporKarthulaPage));
+        await Shell.Current.GoToAsync(nameof(ChildPesanUntukMasyarakatPage));
     }
 
     // OnLaporanTambangIlegalClicked
     private async void OnLaporanTambangIlegalClicked(object sender, EventArgs e)
     {
-        // await Shell.Current.GoToAsync(nameof(ChildLaporKarthulaPage));
+        await Shell.Current.GoToAsync(nameof(ChildLaporTambangIlegalPage));
     }
     #endregion
 
 
-
+    // OnPrakiraanCuacaClicked
+    private async void OnPrakiraanCuacaClicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(ChildPrakiraanCuacaPage));
+    }
 }

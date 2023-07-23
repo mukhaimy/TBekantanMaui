@@ -83,7 +83,7 @@ namespace TBekantanMaui.Services
             {
                 originalBitmap = SKBitmap.Decode(skStream);
             }
-            int newHeight = 700; // The new height for the resized image
+            int newHeight = 800; // The new height for the resized image
             double ratio = (double)newHeight / originalBitmap.Height;
             double newdWidth = originalBitmap.Width * ratio;
             int newWidth = (int)newdWidth; // The new width for the resized image
@@ -93,13 +93,13 @@ namespace TBekantanMaui.Services
             
             // // --- Tambahkan Text dan Backgroud hitam            
             string[] textInLine = text.Split("##", StringSplitOptions.RemoveEmptyEntries);
-            double textdSplitLen = (double)newWidth * (65.0 / 525.0);
+            double textdSplitLen = (double)newWidth * (70.0 / 525.0);
             int textSplitLen = (int)textdSplitLen;
             using (SKCanvas canvas = new SKCanvas(editedBitmap))
             {
                 #region Buat box hitam
                 SKPaint blackPaint = new SKPaint { Color = SKColors.Black };
-                canvas.DrawRect(0, 600, newWidth, 100, blackPaint);
+                canvas.DrawRect(0, 660, newWidth, 140, blackPaint);
                 #endregion
 
                 #region Tambah Tulisan
@@ -109,10 +109,10 @@ namespace TBekantanMaui.Services
                 SKPaint paint = new SKPaint
                 {
                     Color = SKColors.White,
-                    TextSize = 17
+                    TextSize = 16
                 };
 
-                int textYPost = 620;
+                int textYPost = 670;
                 
                 foreach (var itemText in textInLine)
                 {
@@ -123,14 +123,14 @@ namespace TBekantanMaui.Services
                         {
                             SKPoint position = new SKPoint(24, textYPost);
                             canvas.DrawText(itemSplit, position, paint);
-                            textYPost += 22;
+                            textYPost += 21;
                         }
                     }
                     else
                     {
                         SKPoint position = new SKPoint(24, textYPost);
                         canvas.DrawText(itemText, position, paint);
-                        textYPost += 22;
+                        textYPost += 21;
                     } 
                 }
 
@@ -284,28 +284,39 @@ namespace TBekantanMaui.Services
             }
         }
 
+        private string ConvertStreamToBase64(Stream stream)
+        {
+            // Read the content of the Stream into a byte array
+            byte[] byteArray;
+            using (var memoryStream = new MemoryStream())
+            {
+                stream.CopyTo(memoryStream);
+                byteArray = memoryStream.ToArray();
+            }
+
+            // Convert the byte array to Base64 string
+            string base64String = Convert.ToBase64String(byteArray);
+
+            return base64String;
+        }
 
         /// <summary>
         /// Upload a image
         /// </summary>
         /// <param name="fileResult">FileResult</param>
         /// <returns>ImageFile class</returns>
-        public async Task<ImageFile> UploadFromStream(Stream imageStream, string contentType, string filename)
-        {
-            byte[] bytes;
-
+        public ImageFile UploadFromStream(Stream imageStream, string contentType, string filename)
+        {            
             try
             {
-                var memoryStream = new MemoryStream();
-                await memoryStream.CopyToAsync(imageStream);
-                bytes = memoryStream.ToArray();                
-
-                return new ImageFile
+                ImageFile ofile = new ImageFile()
                 {
-                    byteBase64 = ByteToBase64String(bytes),
+                    byteBase64 = ConvertStreamToBase64(imageStream),
                     ContentType = contentType,
                     FileName = filename
-                };
+                };             
+
+                return ofile;
             }
             catch (Exception ex)
             {

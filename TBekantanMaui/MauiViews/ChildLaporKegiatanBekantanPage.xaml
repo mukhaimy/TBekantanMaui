@@ -5,26 +5,24 @@
              xmlns:editors="clr-namespace:Syncfusion.Maui.Inputs;assembly=Syncfusion.Maui.Inputs"
              Title="Lapor Kegiatan Bekantan">
     <ScrollView >
-        <Grid Grid.Row="8" Grid.Column="1" Padding="20" RowSpacing="6" 
-          RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,*,Auto" >
-            <Label Grid.Row="0" Text="Kategori Kegiatan" />
-            <editors:SfComboBox Grid.Row="1"  x:Name="cmbKategoriKegiatan" />
+        <VerticalStackLayout Margin="10"  Spacing="6">
+            <Label Text="Kategori Kegiatan" />
+            <editors:SfComboBox x:Name="cmbKategoriKegiatan" />
 
-            <Label Grid.Row="2" Text="Jenis Kegiatan" Margin="0,10"/>
-            <editors:SfComboBox Grid.Row="3"  x:Name="cmbJenisKegiatan" />
+            <Label Text="Jenis Kegiatan" Margin="0,10,0,0"/>
+            <editors:SfComboBox x:Name="cmbJenisKegiatan" />
 
-            <Label Grid.Row="4" Text="Keterangan" Margin="0,10"/>
-            <Editor Grid.Row="5" x:Name="txtKeterangan" HeightRequest="80" />
+            <Label Text="Keterangan" Margin="0,10,0,0"/>
+            <Editor x:Name="txtKeterangan" HeightRequest="80" />
 
-            <Grid Grid.Row="6" ColumnSpacing="10" ColumnDefinitions="*,Auto">
+            <Grid ColumnSpacing="10" ColumnDefinitions="*,Auto">
                 <!--<Button  x:Name="btnBrowsePhoto" Text="Browse Photo" Clicked="btnBrowsePhoto_Clicked" />-->
                 <Button  x:Name="btnTakePicture" Text="Camera" Clicked="btnTakePicture_Clicked" />
                 <ActivityIndicator x:Name="busyIndicator" IsRunning="False" />
             </Grid>
+            <Image Source="base_photo.png" Grid.Row="7" x:Name="imgFoto" HeightRequest="200" Aspect="AspectFit"  HorizontalOptions="Center" />
 
-            <Image Source="base_photo.png" Grid.Row="7" x:Name="imgFoto" HeightRequest="200" WidthRequest="200" HorizontalOptions="Center" />
-
-            <Button Grid.Row="8" x:Name="btnSubmit" Text="KIRIM" Clicked="btnSubmit_Clicked" />
-        </Grid>
+            <Button x:Name="btnSubmit" Text="KIRIM" Clicked="btnSubmit_Clicked" Margin="0,10,0,0"/>
+        </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

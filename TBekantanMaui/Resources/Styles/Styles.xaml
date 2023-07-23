@@ -26,7 +26,7 @@
 
     <Style x:Key="btnSimple" TargetType="Button">
         <Setter Property="BackgroundColor" Value="GhostWhite" />
-        <Setter Property="HeightRequest" Value="40" />
+        <Setter Property="HeightRequest" Value="48" />
         <Setter Property="CornerRadius" Value="4" />
         <Setter Property="ContentLayout" Value="left, 0" />
         <Setter Property="TextColor" Value="Black" />
