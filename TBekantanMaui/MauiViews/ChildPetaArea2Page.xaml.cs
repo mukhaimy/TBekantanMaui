@@ -9,6 +9,7 @@ using TBekantanMaui.WApiModels.Peta;
 using CommunityToolkit.Maui.Views;
 using System.Diagnostics;
 using TBekantanMaui.Services.Maps;
+using TBekantanMaui.WApiModels;
 
 namespace TBekantanMaui.MauiViews;
 
@@ -17,6 +18,7 @@ public partial class ChildPetaArea2Page : ContentPage
     bool _isUserPositionExist = false;
     double _userPositionLon = 114.590111;
     double _userPositionLat = -3.316694;
+    MdlJenisKegiatan[] _jenisKegiatan;
 
     public ChildPetaArea2Page()
     {
@@ -27,6 +29,9 @@ public partial class ChildPetaArea2Page : ContentPage
     private async void ChildPetaArea2Page_Loaded(object sender, EventArgs e)
     {
         mapCtrl.Map = await CreateMapAsync(); // await TitikPanas_CreateMapAsync();
+
+        _jenisKegiatan = await Services.BasicBekantanApiQuery.PostJenisKegiatan("2");
+        
     }
 
     #region Basic Map
@@ -213,8 +218,15 @@ public partial class ChildPetaArea2Page : ContentPage
         {
             if (boolResult)
             {
+                // if (popup.TanggalAwal > popup.TanggalAkhir)
+                DateTime d0 = popup.TanggalAwal;
+                DateTime d1 = popup.TanggalAkhir;
+                if (d0 > d1)
+                {
+                    (d0, d1) = (d1, d0);
+                }
                 Services.Maps.TitikPanasService service =
-                    new Services.Maps.TitikPanasService(popup.Provinsi, popup.TanggalAwal, popup.TanggalAkhir);
+                    new Services.Maps.TitikPanasService(popup.Provinsi, d0, d1);
 
                 ObjPetaPanas xfire = await service.PostPetaApi();
                 IEnumerable<IFeature> features = service.TitikPanas_MakeFeature(xfire.data);
@@ -404,11 +416,41 @@ public partial class ChildPetaArea2Page : ContentPage
 
     #endregion
 
-    private void btnFilterData_Clicked(object sender, EventArgs e)
+    private async void btnFilterData_Clicked(object sender, EventArgs e)
     {
+        // http://bekantan.kalsel.polri.go.id/bekantan-api/api/v1/peta/peta_kegiatan?dataKegiatan=[4]&tanggal_awal=1&tanggal_akhir=1&tanggal_awal_keg=2019-06-14&tanggal_akhir_keg=2019-08-20
+        var popup = new MauiPopups.KegiatanPencegahanPopup(this._jenisKegiatan);
+        var result = await this.ShowPopupAsync(popup);
 
+        if (result is bool boolResult)
+        {
+            if (boolResult)
+            {
+                int idJenisKegiatan = popup.IdJenisKegiatan;
+                DateTime d0 = popup.TanggalAwal;
+                DateTime d1 = popup.TanggalAkhir;
+                if (d0 > d1)
+                {
+                    (d0, d1) = (d1, d0);
+                }
+                Kegiatan_SetLayer(idJenisKegiatan, d0, d1);
+            }
+            else
+            {
+                // No was tapped
+            }
+        }
     }
 
+
+    private async void Kegiatan_SetLayer(int idJenisKegiatan, DateTime d0, DateTime d1)
+    {
+        KegiatanService service1 = new KegiatanService();
+        IEnumerable<IFeature> features = await service1.Kegiatan_MakeFeature(idJenisKegiatan, d0, d1); // TitikPanas_MakeFeature(xfire.data);
+        CleanNonbaseLayer(mapCtrl.Map.Layers);
+        mapCtrl.Map.Layers.Add(CreatePointLayer("KEGIATAN", features,
+            SymbolStyles.CreatePinStyle(pinColor: Mapsui.Styles.Color.Red, symbolScale: 0.7)));
+    }
 
 
 }

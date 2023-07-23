@@ -32,8 +32,8 @@ namespace TBekantanMaui.WApiModels
         public long id_jenis_kegiatan { get; set; }
         public string keterangan { get; set; }
         public string foto { get; set; }
-        public double lat { get; set; }
-        public double lng { get; set; }
+        public double? lat { get; set; }
+        public double? lng { get; set; }
         public string keterangan_tindak_lanjut { get; set; }
         public long status_tindak_lanjut { get; set; }
         public long id_user_tindak { get; set; }

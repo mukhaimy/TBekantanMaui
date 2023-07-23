@@ -118,19 +118,10 @@
 		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
 	</ItemGroup>
 
-
-	<ItemGroup>
-	  <Compile Remove="MauiPopups\KegiatanPencegahanPopup.xaml.cs" />
-	</ItemGroup>
-
 	<ItemGroup>
 	  <MauiImage Remove="Resources\Images\pin_api_kuning.png" />
 	  <MauiImage Remove="Resources\Images\pin_api_merah.png" />
 	  <MauiImage Remove="Resources\Images\pin_user_location.png" />
-	</ItemGroup>
-
-	<ItemGroup>
-	  <MauiXaml Remove="MauiPopups\KegiatanPencegahanPopup.xaml" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -155,6 +146,7 @@
 	  <None Remove="Resources\Images\login_masyarakat.png" />
 	  <None Remove="Resources\Images\login_petugas.png" />
 	  <None Remove="Resources\Images\pin_user_location.png" />
+	  <None Remove="Resources\Images\red_close_small.png" />
 	  <None Remove="Resources\Images\storm.png" />
 	  <None Remove="Resources\Images\tab_menu.png" />
 	  <None Remove="Resources\Images\tab_news.png" />
@@ -190,8 +182,14 @@
 	  <Compile Update="MauiPopups\PrivacyPolicyPagePopup.xaml.cs">
 	    <DependentUpon>PrivacyPolicyPagePopup.xaml</DependentUpon>
 	  </Compile>
+	  <Compile Update="MauiViews\ChildLaporKarhutlaPage.xaml.cs">
+	    <DependentUpon>ChildLaporKarhutlaPage.xaml</DependentUpon>
+	  </Compile>
 	  <Compile Update="MauiViews\ChildPenandaanRukanPage.xaml.cs">
 	    <DependentUpon>ChildPenandaanRukanPage.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="MauiViews\ChildPesanUntukMasyarakatPage.xaml.cs">
+	    <DependentUpon>ChildPesanUntukMasyarakatPage.xaml</DependentUpon>
 	  </Compile>
 	  <Compile Update="MauiViews\SectionProfilePage.xaml.cs">
 	    <DependentUpon>SectionProfilePage.xaml</DependentUpon>
@@ -202,16 +200,22 @@
 	  <MauiXaml Update="MauiPopups\FilterTitikPanasPopup.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="MauiPopups\KegiatanPencegahanPopup.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="MauiPopups\PrivacyPolicyPagePopup.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="MauiViews\ChildHaloPolisiPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="MauiViews\ChildLaporKarthutlaPage.xaml">
+	  <MauiXaml Update="MauiViews\ChildLaporKarhutlaPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="MauiViews\ChildLaporKegiatanBekantanPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="MauiViews\ChildLaporTambangIlegalPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="MauiViews\ChildPenandaanRukanPage.xaml">
@@ -220,10 +224,16 @@
 	  <MauiXaml Update="MauiViews\ChildPenandaanBpkPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="MauiViews\ChildPesanUntukMasyarakatPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="MauiViews\ChildPesanUntukPetugasPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="MauiViews\ChildPetaArea2Page.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="MauiViews\ChildPrakiraanCuacaPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="MauiViews\ChildTelponPentingPage.xaml">

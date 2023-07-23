@@ -30,6 +30,24 @@ namespace TBekantanMaui.Services
             return string.Empty;
         }
 
+        private static async Task<string> BasicGetStringAsync(string path)
+        {
+            using (var client = new HttpClient())
+            {
+                client.BaseAddress = new Uri(_baseAddress);
+                var responseTask = client.GetAsync(path);
+                responseTask.Wait();
+
+                var result = responseTask.Result;
+                if (result.IsSuccessStatusCode)
+                {
+                    var readTask = await result.Content.ReadAsStringAsync();
+                    return readTask;
+                }
+            }
+            return string.Empty;
+        }
+
         #region Telpon Penting
         public static async Task<ObjHeloPolisi> PostHeloPolisi()
         {
@@ -53,6 +71,29 @@ namespace TBekantanMaui.Services
             ObjPesanUntukPetugas hsl = JsonConvert.DeserializeObject<ObjPesanUntukPetugas>(jsonResult);
             return hsl;
         }
+
+        // model data pesan untuk masyarakat sama dengan pesan untuk petugas
+        public static async Task<ObjPesanUntukPetugas> PostPesanUntukMasyarakat()
+        {
+            string jsonResult = await BasicPostStringAsync("api/v1/lapor/getPesanMasyarakat", null);
+            ObjPesanUntukPetugas hsl = JsonConvert.DeserializeObject<ObjPesanUntukPetugas>(jsonResult);
+            return hsl;
+        }
+
+
+        #region Timeline / Laporan
+
+        // http://bekantan.kalsel.polri.go.id/bekantan-api/api/v1/get_kabupaten?province_id=63
+        public static async Task<ObjKabupatenLaporan> GetKabupetenInKalsel(int province_id = 63)
+        {
+            // string baseContent = "\"province_id\": \"" + province_id.ToString() + "\"";            
+            // var httpContent = new StringContent("{ " + baseContent + " }", Encoding.UTF8, "application/json");
+
+            string jsonResult = await BasicGetStringAsync($"api/v1/get_kabupaten?province_id={province_id}");
+            ObjKabupatenLaporan hsl = JsonConvert.DeserializeObject<ObjKabupatenLaporan>(jsonResult);
+            return hsl;
+        }
+
 
         // TimelineApiMasyarakat
         public static async Task<ObjTimelineApiMasyarakat> PostTimelineApiMasyarakat(long id_user, int? id_kota, long? index = null)
@@ -95,6 +136,7 @@ namespace TBekantanMaui.Services
             return hsl;
         }
 
+        #endregion
 
         #region Kegiatan
         // api/v1/lapor/kategoriKegiatan

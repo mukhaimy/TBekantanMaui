@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TBekantanMaui.MauiViews.ChildPesanUntukMasyarakatPage"
+             xmlns:helpers="clr-namespace:TBekantanMaui.Helpers"
+             xmlns:listview="clr-namespace:Syncfusion.Maui.ListView;assembly=Syncfusion.Maui.ListView"
+             xmlns:busyIndicator="clr-namespace:Syncfusion.Maui.Core;assembly=Syncfusion.Maui.Core"
+             Title="Pesan untuk Masyarakat">
+    <ContentPage.Content>
+        
+        <Grid Margin="10,2">
+        <listview:SfListView x:Name="listView" 
+                             ItemSpacing="8" AutoFitMode="Height" IsVisible="False">
+            <listview:SfListView.ItemTemplate>
+                <DataTemplate>
+                    <VerticalStackLayout Spacing="2">
+                        <Label FontAttributes="Bold" Text="{Binding judul}" Padding="10,0" />
+                        <Label Text="{Binding detail}" Padding="10,0"/>
+                        <HorizontalStackLayout Spacing="8" Padding="10,0">
+                            <Label FontFamily="LaRegular400" TextColor="Red"
+                                   Text="{x:Static helpers:FontLaRegular400.Calendar}" />
+                            <Label FontSize="10" Text="{Binding updated_at}" />
+                        </HorizontalStackLayout>
+                        <BoxView HeightRequest="1" Margin="0,2,0,10" Color="LightGray" />
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </listview:SfListView.ItemTemplate>
+        </listview:SfListView>
+
+        <busyIndicator:SfBusyIndicator x:Name="busyIndicator" 
+                                       AnimationType="SingleCircle"                                        
+                                       TextColor="Magenta"
+                                       VerticalOptions="Center"
+                                       HorizontalOptions="Center"
+                                       SizeFactor="0.5"/>
+    </Grid>
+
+    </ContentPage.Content>
+
+</ContentPage>

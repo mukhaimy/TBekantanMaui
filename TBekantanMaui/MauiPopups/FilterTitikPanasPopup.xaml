@@ -4,12 +4,12 @@
                xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
                xmlns:editors="clr-namespace:Syncfusion.Maui.Inputs;assembly=Syncfusion.Maui.Inputs"
                x:Class="TBekantanMaui.MauiPopups.FilterTitikPanasPopup" 
-               Size="320,340">
+               Size="340,350">
 
     <Grid Margin="10" RowDefinitions="*, Auto" >
         <VerticalStackLayout Grid.Row="0"  Spacing="4" >
             <Label Text="Filter Titik Panas" FontSize="20"/>
-            <BoxView HeightRequest="1" Color="DarkGrey" Margin="0,0,0,20"/>
+            <BoxView HeightRequest="1" Color="DarkGrey" Margin="0,0,0,8"/>
 
             <Label Text="Provinsi"  TextColor="DarkBlue" />
             <editors:SfAutocomplete x:Name="cmbProvinsi" MaxDropDownHeight="180" />

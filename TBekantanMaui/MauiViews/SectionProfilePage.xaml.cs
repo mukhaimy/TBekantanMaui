@@ -17,6 +17,17 @@ public partial class SectionProfilePage : ContentPage
 
         string nama = Preferences.Get("nama_person", "?");
         lblNama.Text = nama;
+        bool isPetugas = Preferences.Get("is_petugas", false);
+        if (isPetugas)
+        {
+            imgIconMasyarakat.IsVisible = false;
+            imgIconPetugas.IsVisible = true;
+        }
+        else
+        {
+            imgIconMasyarakat.IsVisible = true;
+            imgIconPetugas.IsVisible = false;
+        }
     }
 
     private async void Button_Clicked(object sender, EventArgs e)
