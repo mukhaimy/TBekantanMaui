@@ -361,44 +361,38 @@ public partial class ChildPetaArea2Page : ContentPage
 
     #endregion
 
-
+    // Polres dan Polda
     private async void btnFilterPolisi_Clicked(object sender, EventArgs e)
+    {   
+        Services.Maps.KantorService service =
+            new Services.Maps.KantorService();
+
+        PolisiMapService polisiMapService = new PolisiMapService();
+        IEnumerable<IFeature> features = await polisiMapService.KantorPolres_MakeFeature(); // TitikPanas_MakeFeature(xfire.data);
+        CleanNonbaseLayer(mapCtrl.Map.Layers);
+        mapCtrl.Map.Layers.Add(CreatePointLayer("POLRES", features));
+    }
+
+    private async void btnFilterPolisi2_Clicked(object sender, EventArgs e)
     {
-        string action = await DisplayActionSheet("Pilih Kesatuan", "Batal", null,
-            "TNI", "Pos Polisi", "Manggala Agni", "BHABIN", "BPK");
+        PolisiMapService polisiMapService = new PolisiMapService();
+        var dicPolres = await polisiMapService.GetKodePolres();
+        List<string> lstPolresName = new List<string>();
+        foreach (var item in dicPolres)
+        {
+            lstPolresName.Add(item.Value);
+        }
+        //string[] strlistPolres = 
+        string action = await DisplayActionSheet("Pilih Wilayah POLRES", "Batal", null, lstPolresName.ToArray());
 
         if (string.IsNullOrEmpty(action))
             return;
 
-        Services.Maps.KantorService service =
-            new Services.Maps.KantorService();
+        int id_kantor = dicPolres.FirstOrDefault(x => x.Value == action).Key;
 
-        switch (action)
-        {
-            case "TNI":
-                KantorTni_SetLayer();
-                break;
-
-            case "Pos Polisi":
-                KantorPospol_SetLayer();
-                break;
-
-            case "Manggala Agni":
-                KantorManggalaAgni_SetLayer();
-                break;
-
-            case "BHABIN":
-                KantorBhabin_SetLayer();
-                break;
-
-            case "BPK":
-                KantorBpk_SetLayer();
-                break;
-
-            default:
-                break;
-        }
-
+        IEnumerable<IFeature> features = await polisiMapService.KantorPolsek_MakeFeature(id_kantor); // TitikPanas_MakeFeature(xfire.data);
+        CleanNonbaseLayer(mapCtrl.Map.Layers);
+        mapCtrl.Map.Layers.Add(CreatePointLayer("POLSEK", features));
     }
 
 

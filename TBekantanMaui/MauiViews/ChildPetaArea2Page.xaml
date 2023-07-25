@@ -20,12 +20,17 @@
                     Clicked="btnFilterData_Clicked" />
 
                 <Button x:Name="btnrFilterPolisi" 
-                    Text="Polisi" ImageSource="imgbtn_filterkantor_small.png" 
+                    ImageSource="imgbtn_filterpolice_small.png" 
                     Style="{StaticResource btnSimple}" 
                     Clicked="btnFilterPolisi_Clicked" />
 
+                <Button x:Name="btnrFilterPolisi2" 
+                    ImageSource="imgbtn_filterpolice2_small.png" 
+                    Style="{StaticResource btnSimple}" 
+                    Clicked="btnFilterPolisi2_Clicked" />
+                
                 <Button x:Name="btnrFilterKesatuan" 
-                    Text="Lainnya" ImageSource="imgbtn_filterkantor_small.png" 
+                    ImageSource="imgbtn_filterfire_small.png" 
                     Style="{StaticResource btnSimple}" 
                     Clicked="btnFilterKesatuan_Clicked" />
 
