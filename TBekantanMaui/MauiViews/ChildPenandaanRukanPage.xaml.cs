@@ -7,206 +7,134 @@ namespace TBekantanMaui.MauiViews;
 
 public partial class ChildPenandaanRukanPage : ContentPage
 {
-	
-   private UploadImage _uploadImage { get; set; }
-   private Models.ImageFile _uploadImageFile;
 
-   private bool isBasePhoto = true;
+    private UploadImage _uploadImage { get; set; }
+    private Models.ImageFile _uploadImageFile;
+    Location currLocation = null;
+    string currAddress = string.Empty;
 
-   public ChildPenandaanRukanPage()
-   {
-      InitializeComponent();
+    private bool isBasePhoto = true;
 
-      _uploadImage = new UploadImage();
-   }
+    public ChildPenandaanRukanPage()
+    {
+        InitializeComponent();
 
+        _uploadImage = new UploadImage();
+    }
 
-   #region Get Location and Address
-   private static async Task<string> BasicGetStringAsync(string baseAddress, string path)
-   {
-      using (var client = new HttpClient())
-      {
-         client.BaseAddress = new Uri(baseAddress);
-         var responseTask = client.GetAsync(path);
-         responseTask.Wait();
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
 
-         var result = responseTask.Result;
-         if (result.IsSuccessStatusCode)
-         {
-            var readTask = await result.Content.ReadAsStringAsync();
-            return readTask;
-         }
-      }
-      return string.Empty;
-   }
+        Services.Maps.UserPositionService userPositionService = new Services.Maps.UserPositionService();
+        currLocation = await userPositionService.GetCurrentLocation();
+        currAddress = await userPositionService.GetLocationName(currLocation);
+    }
 
-   private static async Task<string> BasicPostStringAsync(string baseAddress, string path, HttpContent obj_parameter)
-   {
-      using (var client = new HttpClient())
-      {
-         client.BaseAddress = new Uri(baseAddress);
-         var responseTask = client.PostAsync(path, obj_parameter);
-         responseTask.Wait();
+    #region Button
+    // await Shell.Current.GoToAsync("..");
 
-         var result = responseTask.Result;
-         if (result.IsSuccessStatusCode)
-         {
-            var readTask = await result.Content.ReadAsStringAsync();
-            return readTask;
-         }
-      }
-      return string.Empty;
-   }
+    private async void btnSubmit_Clicked(object sender, EventArgs e)
+    {
+        if (isBasePhoto)
+        {
+            await DisplayAlert("Pilih Foto", "Silakan pilih foto kegiatan", "OK");
+            return;
+        }
+        if (!IsInputValid())
+        {
+            await DisplayAlert("Data Input", "Silakan isi data input dengan benar", "OK");
+            return;
+        }
 
+        btnSubmit.IsEnabled = false;
+        InputPenadaanBpk input1 = MakeInputPenadaanBpk();
 
-   private CancellationTokenSource _cancelTokenSource;
-   private bool _isCheckingLocation;
+        var hasilQueryWeb = await Services.LaporKegiatanApiQuery.PostPenandaanRukan(input1);
+        if (hasilQueryWeb != null && hasilQueryWeb.status)
+        {
+            await DisplayAlert("SUKSES", "Submit data sukses!", "OK");
+            await Shell.Current.GoToAsync($"..", true);
+            return;
+        }
+        else
+        {
+            await DisplayAlert("GAGAL", "Submit data GAGAL!", "OK");
+            btnSubmit.IsEnabled = true;
+        }
 
-   public async Task<Location> GetCurrentLocation()
-   {
-      try
-      {
-         _isCheckingLocation = true;
+    }
 
-         GeolocationRequest request = new GeolocationRequest(GeolocationAccuracy.Medium, TimeSpan.FromSeconds(10));
+    private InputPenadaanBpk MakeInputPenadaanBpk()
+    {
+        InputPenadaanBpk hsl = new InputPenadaanBpk();
+        long nol_val = 0;
+        hsl.id_user = Preferences.Get("id_user", nol_val);
+        hsl.nama_bpk = entryNama.Text;
+        hsl.nomor_telp = entryTelpon.Text;
+        hsl.penanggung_jawab = entryPenanggungJawab.Text;
+        hsl.foto = _uploadImageFile.byteBase64;
 
-         _cancelTokenSource = new CancellationTokenSource();
+        #region cari posisi dan alamat
+        // string address1 = "Banjarmasin";
+        // var location = await GetCurrentLocation();
+        if (currLocation != null)
+        {
+            // currAddress = await userPositionService.GetLocationName(currLocation);
+            hsl.lat = currLocation.Latitude;
+            hsl.lng = currLocation.Longitude;
+            hsl.alamat = currAddress;
+        }
+        #endregion
 
-         Location location = await Geolocation.Default.GetLocationAsync(request, _cancelTokenSource.Token);
+        return hsl;
+    }
 
-         if (location != null)
-            Console.WriteLine($"Latitude: {location.Latitude}, Longitude: {location.Longitude}, Altitude: {location.Altitude}");
+    private bool IsInputValid()
+    {
+        if (string.IsNullOrEmpty(entryNama.Text))
+        {
+            return false;
+        }
+        if (string.IsNullOrEmpty(entryTelpon.Text))
+        {
+            return false;
+        }
+        if (string.IsNullOrEmpty(entryPenanggungJawab.Text))
+        {
+            return false;
+        }
+        // ===========================
 
-         _isCheckingLocation = false;
+        return true;
+    }
 
-         return location;
-      }
-      // Catch one of the following exceptions:
-      //   FeatureNotSupportedException
-      //   FeatureNotEnabledException
-      //   PermissionException
-      catch (Exception ex)
-      {
-         // Unable to get location
-         Console.WriteLine("ERR: " + ex.Message);
-         _isCheckingLocation = false;
-         return null;
-      }
+    private async void btnFoto_Clicked(object sender, EventArgs e)
+    {
+        btnFoto.IsEnabled = false;
+        btnSubmit.IsEnabled = false;
 
-   }
+        var img = await _uploadImage.CapturePhotoAsync();
 
-   public void CancelRequest()
-   {
-      if (_isCheckingLocation && _cancelTokenSource != null && _cancelTokenSource.IsCancellationRequested == false)
-         _cancelTokenSource.Cancel();
-   }
+        Services.Maps.UserPositionService userPositionService = new Services.Maps.UserPositionService();
+        string captionText = userPositionService.CreateCaptionText(currLocation, currAddress);
+        var imgFinalStream = await _uploadImage.ProcessLocationText(img, captionText);
+        // imgFoto.Source = ImageSource.FromStream(() => imgFinalStream);
+        isBasePhoto = false;
 
+        var imagefile = _uploadImage.UploadFromStream(imgFinalStream, img.ContentType, img.FileName);
+        _uploadImageFile = imagefile;
 
-   #endregion
+        string imgstring = _uploadImageFile.byteBase64;
+        imgFoto.Source = ImageSource.FromStream(() => new MemoryStream(Convert.FromBase64String(imgstring)));
 
-   #region Button
-   // await Shell.Current.GoToAsync("..");
+        btnFoto.IsEnabled = true;
+        btnSubmit.IsEnabled = true;
 
-   private async void btnSubmit_Clicked(object sender, EventArgs e)
-   {
-      if (isBasePhoto)
-      {
-         await DisplayAlert("Pilih Foto", "Silakan pilih foto kegiatan", "OK");
-         return;
-      }
-      if (!IsInputValid())
-      {
-         await DisplayAlert("Data Input", "Silakan isi data input dengan benar", "OK");
-         return;
-      }
+        isBasePhoto = false;
+    }
 
-      btnSubmit.IsEnabled = false;
-      InputPenadaanBpk input1 = await MakeInputPenadaanBpk();
-
-      var hasilQueryWeb = await Services.LaporKegiatanApiQuery.PostPenandaanRukan(input1);
-      if (hasilQueryWeb != null && hasilQueryWeb.status)
-      {
-         await DisplayAlert("SUKSES", "Submit data sukses!", "OK");
-         await Shell.Current.GoToAsync($"../home");
-         return;
-      }
-      else
-      {
-         await DisplayAlert("GAGAL", "Submit data GAGAL!", "OK");
-         btnSubmit.IsEnabled = true;
-      }
-
-   }
-
-   private async Task<InputPenadaanBpk> MakeInputPenadaanBpk()
-   {
-      InputPenadaanBpk hsl = new InputPenadaanBpk();
-      long nol_val = 0;
-      hsl.id_user = Preferences.Get("id_user", nol_val);
-      hsl.nama_bpk = entryNama.Text;
-      hsl.nomor_telp = entryTelpon.Text;
-      hsl.penanggung_jawab = entryPenanggungJawab.Text;
-      hsl.foto = _uploadImageFile.byteBase64;
-
-      #region cari posisi dan alamat
-      string address1 = "Banjarmasin";
-      var location = await GetCurrentLocation();
-      if (location != null)
-      {
-
-         string parameters = $"reverse?format=json&lat={location.Latitude}&lon={location.Longitude}"
-             .Replace(',', '.');
-         string jsonResult = await BasicGetStringAsync("https://nominatim.openstreetmap.org/", parameters);
-         ObjGeolocationNominatim hslLocation = JsonConvert.DeserializeObject<ObjGeolocationNominatim>(jsonResult);
-
-         if (hsl != null)
-         {
-            address1 = hslLocation.display_name;
-         }
-      }
-
-      hsl.lat = location.Latitude;
-      hsl.lng = location.Longitude;
-      hsl.alamat = address1;
-      #endregion
-
-      return hsl;
-   }
-
-   private bool IsInputValid()
-   {
-      if (string.IsNullOrEmpty(entryNama.Text))
-      {
-         return false;
-      }
-      if (string.IsNullOrEmpty(entryTelpon.Text))
-      {
-         return false;
-      }
-      if (string.IsNullOrEmpty(entryPenanggungJawab.Text))
-      {
-         return false;
-      }
-      // ===========================
-
-      return true;
-   }
-
-   private async void btnFoto_Clicked(object sender, EventArgs e)
-   {
-      var img = await _uploadImage.CapturePhotoAsync();
-
-      var imagefile = await _uploadImage.Upload(img);
-      _uploadImageFile = imagefile;
-      // _uploadImageFile.byteBase64
-
-      imgFoto.Source = ImageSource.FromStream(() =>
-          _uploadImage.ByteArrayToStream(_uploadImage.Base64StringToByte(imagefile.byteBase64))
-      );
-      isBasePhoto = false;
-   }
-
-   #endregion
+    #endregion
 
 
 }

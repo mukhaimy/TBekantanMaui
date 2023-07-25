@@ -193,12 +193,12 @@ public partial class ChildLaporKegiatanBekantanPage : ContentPage
         hsl.foto = _uploadImageFile.byteBase64;
 
         #region cari posisi dan alamat
-        Services.Maps.UserPositionService userPositionService = new Services.Maps.UserPositionService();
-        currLocation = await userPositionService.GetCurrentLocation();
+        //Services.Maps.UserPositionService userPositionService = new Services.Maps.UserPositionService();
+        //currLocation = await userPositionService.GetCurrentLocation();
         
         if (currLocation != null)
         {
-            currAddress = await userPositionService.GetLocationName(currLocation);
+            // currAddress = await userPositionService.GetLocationName(currLocation);
             hsl.lat = currLocation.Latitude;
             hsl.lng = currLocation.Longitude;
             hsl.alamat = currAddress;

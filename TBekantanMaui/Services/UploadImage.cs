@@ -99,7 +99,7 @@ namespace TBekantanMaui.Services
             {
                 #region Buat box hitam
                 SKPaint blackPaint = new SKPaint { Color = SKColors.Black };
-                canvas.DrawRect(0, 660, newWidth, 140, blackPaint);
+                canvas.DrawRect(0, 670, newWidth, 130, blackPaint);
                 #endregion
 
                 #region Tambah Tulisan
@@ -112,7 +112,7 @@ namespace TBekantanMaui.Services
                     TextSize = 16
                 };
 
-                int textYPost = 670;
+                int textYPost = 684;
                 
                 foreach (var itemText in textInLine)
                 {
@@ -121,14 +121,14 @@ namespace TBekantanMaui.Services
                         List<string> splitText = SplitByLength(itemText, textSplitLen);
                         foreach (var itemSplit in splitText)
                         {
-                            SKPoint position = new SKPoint(24, textYPost);
+                            SKPoint position = new SKPoint(22, textYPost);
                             canvas.DrawText(itemSplit, position, paint);
                             textYPost += 21;
                         }
                     }
                     else
                     {
-                        SKPoint position = new SKPoint(24, textYPost);
+                        SKPoint position = new SKPoint(22, textYPost);
                         canvas.DrawText(itemText, position, paint);
                         textYPost += 21;
                     } 
