@@ -31,60 +31,60 @@
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net7.0-android|AnyCPU'">
-	  <ApplicationTitle>Bekantan Polda Kalsel</ApplicationTitle>
-	  <ApplicationDisplayVersion>1.7.0</ApplicationDisplayVersion>
-	  <ApplicationId>com.bayuarief.bekantanpoldakalsel</ApplicationId>
-	  <ApplicationVersion>230719</ApplicationVersion>
+	  <ApplicationTitle>BEKANTAN POLDA KALSEL</ApplicationTitle>
+	  <ApplicationDisplayVersion>1.8.0</ApplicationDisplayVersion>
+	  <ApplicationId>id.go.poldakalsel.bekantan</ApplicationId>
+	  <ApplicationVersion>230726</ApplicationVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net7.0-ios|AnyCPU'">
-	  <ApplicationTitle>Bekantan Polda Kalsel</ApplicationTitle>
-	  <ApplicationDisplayVersion>1.7.0</ApplicationDisplayVersion>
-	  <ApplicationId>com.bayuarief.bekantanpoldakalsel</ApplicationId>
-	  <ApplicationVersion>230719</ApplicationVersion>
+	  <ApplicationTitle>BEKANTAN POLDA KALSEL</ApplicationTitle>
+	  <ApplicationDisplayVersion>1.8.0</ApplicationDisplayVersion>
+	  <ApplicationId>id.go.poldakalsel.bekantan</ApplicationId>
+	  <ApplicationVersion>230726</ApplicationVersion>
 	  <MtouchLink>SdkOnly</MtouchLink>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net7.0-maccatalyst|AnyCPU'">
-	  <ApplicationTitle>Bekantan POLDA KALSEL</ApplicationTitle>
-	  <ApplicationDisplayVersion>1.7.0</ApplicationDisplayVersion>
-	  <ApplicationId>com.bayuarief.bekantanpoldakalsel</ApplicationId>
-	  <ApplicationVersion>230719</ApplicationVersion>
+	  <ApplicationTitle>BEKANTAN POLDA KALSEL</ApplicationTitle>
+	  <ApplicationDisplayVersion>1.8.0</ApplicationDisplayVersion>
+	  <ApplicationId>id.go.poldakalsel.bekantan</ApplicationId>
+	  <ApplicationVersion>230726</ApplicationVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net7.0-windows10.0.19041.0|AnyCPU'">
-	  <ApplicationTitle>Bekantan POLDA KALSEL</ApplicationTitle>
-	  <ApplicationDisplayVersion>1.7.0</ApplicationDisplayVersion>
-	  <ApplicationId>com.bayuarief.bekantanpoldakalsel</ApplicationId>
-	  <ApplicationVersion>230719</ApplicationVersion>
+	  <ApplicationTitle>BEKANTAN POLDA KALSEL</ApplicationTitle>
+	  <ApplicationDisplayVersion>1.8.0</ApplicationDisplayVersion>
+	  <ApplicationId>id.go.poldakalsel.bekantan</ApplicationId>
+	  <ApplicationVersion>230726</ApplicationVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net7.0-android|AnyCPU'">
-	  <ApplicationTitle>Bekantan POLDA KALSEL</ApplicationTitle>
-	  <ApplicationDisplayVersion>1.7.0</ApplicationDisplayVersion>
-	  <ApplicationId>com.bayuarief.bekantanpoldakalsel</ApplicationId>
-	  <ApplicationVersion>230719</ApplicationVersion>
+	  <ApplicationTitle>BEKANTAN POLDA KALSEL</ApplicationTitle>
+	  <ApplicationDisplayVersion>1.8.0</ApplicationDisplayVersion>
+	  <ApplicationId>id.go.poldakalsel.bekantan</ApplicationId>
+	  <ApplicationVersion>230726</ApplicationVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net7.0-ios|AnyCPU'">
-	  <ApplicationTitle>Bekantan POLDA KALSEL</ApplicationTitle>
-	  <ApplicationDisplayVersion>1.7.0</ApplicationDisplayVersion>
-	  <ApplicationId>com.bayuarief.bekantanpoldakalsel</ApplicationId>
-	  <ApplicationVersion>230719</ApplicationVersion>
+	  <ApplicationTitle>BEKANTAN POLDA KALSEL</ApplicationTitle>
+	  <ApplicationDisplayVersion>1.8.0</ApplicationDisplayVersion>
+	  <ApplicationId>id.go.poldakalsel.bekantan</ApplicationId>
+	  <ApplicationVersion>230726</ApplicationVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net7.0-maccatalyst|AnyCPU'">
-	  <ApplicationTitle>Bekantan POLDA KALSEL</ApplicationTitle>
-	  <ApplicationDisplayVersion>1.7.0</ApplicationDisplayVersion>
-	  <ApplicationId>com.bayuarief.bekantanpoldakalsel</ApplicationId>
-	  <ApplicationVersion>230719</ApplicationVersion>
+	  <ApplicationTitle>BEKANTAN POLDA KALSEL</ApplicationTitle>
+	  <ApplicationDisplayVersion>1.8.0</ApplicationDisplayVersion>
+	  <ApplicationId>id.go.poldakalsel.bekantan</ApplicationId>
+	  <ApplicationVersion>230726</ApplicationVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net7.0-windows10.0.19041.0|AnyCPU'">
-	  <ApplicationTitle>Bekantan POLDA KALSEL</ApplicationTitle>
-	  <ApplicationDisplayVersion>1.7.0</ApplicationDisplayVersion>
-	  <ApplicationId>com.bayuarief.bekantanpoldakalsel</ApplicationId>
-	  <ApplicationVersion>230719</ApplicationVersion>
+	  <ApplicationTitle>BEKANTAN POLDA KALSEL</ApplicationTitle>
+	  <ApplicationDisplayVersion>1.8.0</ApplicationDisplayVersion>
+	  <ApplicationId>id.go.poldakalsel.bekantan</ApplicationId>
+	  <ApplicationVersion>230726</ApplicationVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="$(TargetFramework.Contains('-android')) and '$(Configuration)' == 'Release'">
@@ -105,7 +105,7 @@
 		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#512BD4" BaseSize="64,64" />
 
 		<!-- Splash Screen TintColor="#d4d4d4" BaseSize="256,256"-->
-		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#523A28" BaseSize="192,192"/>
+		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#523A28" BaseSize="192,192" />
 
 		<!-- Images -->
 		<MauiImage Include="Resources\Images\*" />
