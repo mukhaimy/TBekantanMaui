@@ -4,8 +4,8 @@
              x:Class="TBekantanMaui.MauiViews.SectionProfilePage"
              Title="Profile">
     <VerticalStackLayout Margin="30" Spacing="20" VerticalOptions="Center">
-        <Image x:Name="imgIconPetugas" WidthRequest="100" IsVisible="False" Source="login_petugas.png" />
-        <Image x:Name="imgIconMasyarakat" WidthRequest="100" IsVisible="False" Source="login_masyarakat.png"/>
+        <Image x:Name="imgIconPetugas" WidthRequest="100" HeightRequest="100" IsVisible="False" Source="login_petugas.png" />
+        <Image x:Name="imgIconMasyarakat" WidthRequest="100" HeightRequest="100" IsVisible="False" Source="login_masyarakat.png"/>
         
         <Label x:Name="lblNama" HorizontalOptions="Center" FontSize="Large" />
         <Button Text="Logout" Clicked="Button_Clicked"  Margin="0,20,0,0"/>

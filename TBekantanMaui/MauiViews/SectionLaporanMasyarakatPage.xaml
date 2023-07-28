@@ -21,10 +21,59 @@
                     <listview:SfListView.ItemTemplate>
                         <DataTemplate>
                             <ViewCell>
-                                <Frame BorderColor="DarkGray" CornerRadius="4">
-                                    <VerticalStackLayout Spacing="2" Padding="4,0">
+                                <Frame BorderColor="DarkGray" CornerRadius="4" >
+                                    <VerticalStackLayout Spacing="8" Padding="0,0">
                                         <Image Source="{Binding foto}" HeightRequest="220" Aspect="AspectFill"/>
-                                        <Label Text="{Binding keterangan}"  />
+                                        <Label Text="{Binding keterangan}" />
+                                        <HorizontalStackLayout Spacing="8">
+                                            <Label FontFamily="LaRegular400" TextColor="Black" FontSize="16"
+                                                   Text="{x:Static helpers:FontLaRegular400.CaretSquareRight}" />
+                                            <Label FontSize="12" Text="{Binding kategori_kegiatan}" />
+                                            <Label FontSize="12" Text="|" />
+                                            <Label FontSize="12" Text="{Binding jenis_kegiatan}" />
+                                        </HorizontalStackLayout>
+                                        <HorizontalStackLayout Spacing="8">
+                                            <Label FontFamily="LaRegular400" TextColor="Black" FontSize="16"
+                                                   Text="{x:Static helpers:FontLaRegular400.DotCircle}" />
+                                            <Label FontSize="12" Text="Lat: " />
+                                            <Label FontSize="12" Text="{Binding lat}" />
+                                            <Label FontSize="12" Text="|" />
+                                            <Label FontSize="12" Text="Lng: " />
+                                            <Label FontSize="12" Text="{Binding lng}" />
+                                        </HorizontalStackLayout>
+                                        <HorizontalStackLayout Spacing="8">
+                                            <Label FontFamily="LaRegular400" TextColor="Black" FontSize="16"
+                                                   Text="{x:Static helpers:FontLaRegular400.Map}" />
+                                            <Label FontSize="12" TextTransform="Uppercase" Text="{Binding kota_lokasi}" />
+                                        </HorizontalStackLayout>
+                                        <HorizontalStackLayout Spacing="8">
+                                            <Label FontFamily="LaRegular400" TextColor="Black" FontSize="16"
+                                                   Text="{x:Static helpers:FontLaRegular400.Clipboard}" />
+                                            <Label FontSize="12" TextTransform="Uppercase" LineBreakMode="WordWrap" 
+                                                   Text="{Binding keterangan_tindak_lanjut}" />
+                                        </HorizontalStackLayout>
+                                        <BoxView HeightRequest="1" Margin="0,2,0,10" Color="LightGray" />
+                                        <HorizontalStackLayout Spacing="8">
+                                            <Label FontFamily="LaRegular400" TextColor="Black" FontSize="32"
+                                                   Text="{x:Static helpers:FontLaRegular400.UserCircle}" />
+                                            <VerticalStackLayout Spacing="8" Padding="0,0">
+                                                <HorizontalStackLayout Spacing="8">
+                                                    <Label LineBreakMode="WordWrap">
+                                                        <Label.FormattedText>
+                                                            <FormattedString>
+                                                                <Span FontSize="12" TextTransform="Uppercase" Text="{Binding nama}" />
+                                                                <Span FontSize="12" Text=" (Laporan Masyarakat)" />
+                                                            </FormattedString>
+                                                        </Label.FormattedText>
+                                                    </Label>
+                                                </HorizontalStackLayout>
+                                                <HorizontalStackLayout Spacing="8">
+                                                    <Label FontFamily="LaRegular400" TextColor="Black"
+                                                           Text="{x:Static helpers:FontLaRegular400.Calendar}" />
+                                                    <Label FontSize="12" Text="{Binding created_at}" />
+                                                </HorizontalStackLayout>
+                                            </VerticalStackLayout>
+                                        </HorizontalStackLayout>
                                     </VerticalStackLayout>
                                 </Frame>
                             </ViewCell>
