@@ -13,17 +13,17 @@ public partial class SectionLaporanMasyarakatPage : ContentPage
     int? _idKota = null;
 
     public SectionLaporanMasyarakatPage()
-	{
-		InitializeComponent();
+    {
+        InitializeComponent();
         long _idUser = Preferences.Get("id_user", (long)80254);
-        
-        
+
+
     }
 
-      protected override void OnAppearing()
+    protected override void OnAppearing()
     {
         base.OnAppearing();
-        
+
         LoadData();
         LoadFilterKota();
 
@@ -53,7 +53,7 @@ public partial class SectionLaporanMasyarakatPage : ContentPage
         // busyIndicator.IsVisible = true;
         // busyIndicator.IsRunning = true;
 
-        if(_index == 0)
+        if (_index == 0)
         {
             _listviewData.Clear();
         }
@@ -62,7 +62,16 @@ public partial class SectionLaporanMasyarakatPage : ContentPage
 
         string imgServerPath = "http://bekantan.kalsel.polri.go.id/bekantan-admin/public/";
         foreach (var item in mainData.data)
-        {
+        {            
+            if (item.status_tindak_lanjut == 1)
+            {
+                item.keterangan_tindak_lanjut = "SUDAH DITINDAK";
+            }
+            else
+            {
+                item.keterangan_tindak_lanjut = "BELUM DITINDAK";
+            }
+
             item.foto = imgServerPath + item.foto;
             _listviewData.Add(item);
         }
