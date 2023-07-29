@@ -55,6 +55,6 @@
 	<string>This app needs access to photos gallery for picking photos.</string>
 
   <key>NSLocationWhenInUseUsageDescription</key>
-  <string>Fill in a reason why your app needs access to location.</string>
+  <string>This app needs access to location for picking location while app in use only.</string>
 </dict>
 </plist>
