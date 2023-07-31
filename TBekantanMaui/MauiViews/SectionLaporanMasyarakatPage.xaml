@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="TBekantanMaui.MauiViews.SectionLaporanMasyarakatPage"
@@ -24,6 +24,13 @@
                                 <Frame BorderColor="DarkGray" CornerRadius="4" >
                                     <VerticalStackLayout Spacing="8" Padding="0,0">
                                         <Image Source="{Binding foto}" HeightRequest="220" Aspect="AspectFill"/>
+                                            <HorizontalStackLayout Spacing="8" Padding="8,4" BackgroundColor="{Binding tindakan_warna}">
+                                                <Label FontFamily="LaRegular400" TextColor="White" FontSize="16"
+                                                       Text="{x:Static helpers:FontLaRegular400.Clipboard}" />
+                                                <Label FontSize="12" TextTransform="Uppercase" LineBreakMode="WordWrap" 
+                                                       Text="{Binding tindakan}"
+                                                       TextColor="white" />
+                                            </HorizontalStackLayout>
                                         <Label Text="{Binding keterangan}" />
                                         <HorizontalStackLayout Spacing="8">
                                             <Label FontFamily="LaRegular400" TextColor="Black" FontSize="16"
@@ -45,12 +52,6 @@
                                             <Label FontFamily="LaRegular400" TextColor="Black" FontSize="16"
                                                    Text="{x:Static helpers:FontLaRegular400.Map}" />
                                             <Label FontSize="12" TextTransform="Uppercase" Text="{Binding kota_lokasi}" />
-                                        </HorizontalStackLayout>
-                                        <HorizontalStackLayout Spacing="8">
-                                            <Label FontFamily="LaRegular400" TextColor="Black" FontSize="16"
-                                                   Text="{x:Static helpers:FontLaRegular400.Clipboard}" />
-                                            <Label FontSize="12" TextTransform="Uppercase" LineBreakMode="WordWrap" 
-                                                   Text="{Binding keterangan_tindak_lanjut}" />
                                         </HorizontalStackLayout>
                                         <BoxView HeightRequest="1" Margin="0,2,0,10" Color="LightGray" />
                                         <HorizontalStackLayout Spacing="8">

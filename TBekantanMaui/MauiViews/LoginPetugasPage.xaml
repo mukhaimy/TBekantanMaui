@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="TBekantanMaui.MauiViews.LoginPetugasPage"
@@ -20,7 +20,7 @@
             </Grid.RowDefinitions>
             <!--<Image Grid.Row="0"  Source="bekantan_nue.png" HeightRequest="110" HorizontalOptions="Center" Margin="10"/>-->
             <HorizontalStackLayout Grid.Row="0" HorizontalOptions="Fill" Spacing="10" Margin="0,20">
-                <Image Source="login_petugas.png" HeightRequest="50"/>
+                <Image Source="login_petugas.png" WidthRequest="50" HeightRequest="50"/>
                 <VerticalStackLayout VerticalOptions="End">
                     <Label Text="User Login" FontSize="14" />
                     <Label Text="PETUGAS" FontSize="22" />

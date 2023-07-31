@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using Microsoft.Maui.Graphics.Text;
 using TBekantanMaui.WApiModels;
 
 namespace TBekantanMaui.MauiViews;
@@ -65,11 +66,14 @@ public partial class SectionLaporanMasyarakatPage : ContentPage
         {            
             if (item.status_tindak_lanjut == 1)
             {
-                item.keterangan_tindak_lanjut = "SUDAH DITINDAK";
+                item.tindakan = "SUDAH DITINDAK";
+                item.tindakan_warna = Colors.DarkGreen;
+
             }
             else
             {
-                item.keterangan_tindak_lanjut = "BELUM DITINDAK";
+                item.tindakan = "BELUM DITINDAK";
+                item.tindakan_warna = Colors.Maroon;
             }
 
             item.foto = imgServerPath + item.foto;

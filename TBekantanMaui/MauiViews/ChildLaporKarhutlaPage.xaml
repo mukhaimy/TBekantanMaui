@@ -1,8 +1,8 @@
-<?xml version="1.0" encoding="utf-8" ?>
+﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="TBekantanMaui.MauiViews.ChildLaporKarhutlaPage"
-             Title="ChildLaporKarthutlaPage">
+             Title="Lapor Karthutla">
     <ScrollView >
         <VerticalStackLayout Margin="10"  Spacing="6" >
             <Grid ColumnSpacing="10" ColumnDefinitions="*,Auto">

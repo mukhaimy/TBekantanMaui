@@ -163,15 +163,14 @@ namespace TBekantanMaui.Services
                 //    Title = "Please a pick photo"
                 //});
                 var result = await MediaPicker.Default.CapturePhotoAsync();
-
-                if (result.ContentType == "image/png" ||
-                    result.ContentType == "image/jpeg" ||
-                    result.ContentType == "image/jpg")
-                    return result;
-                else
-                    await App.Current.MainPage.DisplayAlert("Error Type Image", "Please choose a new image", "Ok");
-
-                return null;
+                return result;
+                //if (result.ContentType == "image/png" ||
+                //    result.ContentType == "image/jpeg" ||
+                //    result.ContentType == "image/jpg")
+                //    return result;
+                //else
+                //    await App.Current.MainPage.DisplayAlert("Error Type Image", "Please choose a new image", "Ok");
+                //return null;
             }
             catch (Exception ex)
             {

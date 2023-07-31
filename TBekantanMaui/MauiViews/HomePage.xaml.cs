@@ -56,9 +56,9 @@ public partial class HomePage : ContentPage
     private async void OnLaporKegiatanClicked(object sender, EventArgs e)
     {
         if (await CekAksesLokasi())
-            return;
-
-        await Shell.Current.GoToAsync(nameof(ChildLaporKegiatanBekantanPage));
+        {
+            await Shell.Current.GoToAsync(nameof(ChildLaporKegiatanBekantanPage));
+        }
     }
 
     // OnPesanUntukPetugasClicked

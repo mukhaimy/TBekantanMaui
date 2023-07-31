@@ -158,7 +158,7 @@ public partial class ChildLaporKegiatanBekantanPage : ContentPage
         }
 
         btnSubmit.IsEnabled = false;
-        InputSaveKegiatan inputSaveKegiatan = await MakeSaveKegiatan();
+        InputSaveKegiatan inputSaveKegiatan = MakeSaveKegiatan();
 
         var hasilQueryWeb = await Services.LaporKegiatanApiQuery.PostSaveKegiatan(inputSaveKegiatan);
         if(hasilQueryWeb != null && hasilQueryWeb.status) 
@@ -175,7 +175,7 @@ public partial class ChildLaporKegiatanBekantanPage : ContentPage
         
     }
 
-    private async Task<InputSaveKegiatan> MakeSaveKegiatan()
+    private InputSaveKegiatan MakeSaveKegiatan()
     {
         InputSaveKegiatan hsl = new InputSaveKegiatan();
         long nol_val = 0;
@@ -274,13 +274,16 @@ public partial class ChildLaporKegiatanBekantanPage : ContentPage
         Services.Maps.UserPositionService userPositionService = new Services.Maps.UserPositionService();
         string captionText = userPositionService.CreateCaptionText(currLocation, currAddress);
         var imgFinalStream = await _uploadImage.ProcessLocationText(img, captionText);
-        imgFoto.Source = ImageSource.FromStream(() => imgFinalStream);
+        //imgFoto.Source = ImageSource.FromStream(() => imgFinalStream);
         isBasePhoto = false;
 
         var imagefile = _uploadImage.UploadFromStream(imgFinalStream, img.ContentType, img.FileName);
         _uploadImageFile = imagefile;
 
         // imgFoto.Source = ImageSourceFromByte64String(_uploadImageFile.byteBase64);
+
+        string imgstring = _uploadImageFile.byteBase64;
+        imgFoto.Source = ImageSource.FromStream(() => new MemoryStream(Convert.FromBase64String(imgstring)));
 
         busyIndicator.IsRunning = false;
         btnTakePicture.IsEnabled = true;

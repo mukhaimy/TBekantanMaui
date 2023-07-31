@@ -31,7 +31,7 @@
 	<key>XSAppIconAssets</key>
 	<string>Assets.xcassets/appicon.appiconset</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.7.0</string>
+	<string>1.10.0</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsArbitraryLoads</key>
@@ -53,8 +53,11 @@
 	<string>This app needs access to the photo gallery for picking photos.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>This app needs access to photos gallery for picking photos.</string>
-
-  <key>NSLocationWhenInUseUsageDescription</key>
-  <string>This app needs access to location for picking location while app in use only.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>This app needs access to location for picking location while app in use only.</string>
+	<key>CFBundleIdentifier</key>
+	<string>id.go.poldakalsel.bekantan</string>
+	<key>CFBundleVersion</key>
+	<string>230730</string>
 </dict>
 </plist>
