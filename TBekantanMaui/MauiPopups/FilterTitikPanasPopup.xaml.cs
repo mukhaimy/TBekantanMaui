@@ -10,6 +10,7 @@ public partial class FilterTitikPanasPopup : Popup
     public DateTime TanggalAwal { get; set; }
     public DateTime TanggalAkhir { get; set; }
     public string Provinsi { get; set; } = string.Empty;
+    public bool IsTinggi { get; set; } = false;
 
     public FilterTitikPanasPopup()
 	{
@@ -21,6 +22,7 @@ public partial class FilterTitikPanasPopup : Popup
         dtpTanggalAkhir.Date = TanggalAkhir;
         cmbProvinsi.ItemsSource = NamaProvinsi();
 
+        swTinggi.IsToggled = false;
         
     }
 
@@ -72,6 +74,7 @@ public partial class FilterTitikPanasPopup : Popup
 
     void OnYesButtonClicked(object? sender, EventArgs e)
     {
+        IsTinggi = swTinggi.IsToggled;
         TanggalAwal = dtpTanggalAwal.Date;
         TanggalAkhir = dtpTanggalAkhir.Date;
         if (cmbProvinsi.SelectedValue != null)
