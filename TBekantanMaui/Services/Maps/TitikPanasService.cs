@@ -24,7 +24,7 @@ namespace TBekantanMaui.Services.Maps
         public string Provinsi { get; private set; }
         public DateTime TanggalAwal { get; private set; }
         public DateTime TanggalAkhir { get; private set; }
-
+        public bool IsTinggi { get; private set; }
 
 
         public TitikPanasService()
@@ -34,11 +34,12 @@ namespace TBekantanMaui.Services.Maps
             TanggalAwal = DateTime.Today;
         }
 
-        public TitikPanasService(string provinsi, DateTime tanggal_awal, DateTime tanggal_akhir)
+        public TitikPanasService(string provinsi, DateTime tanggal_awal, DateTime tanggal_akhir, bool isTinggi= false)
         {
             Provinsi = provinsi;
             TanggalAwal = tanggal_awal;
             TanggalAkhir = tanggal_akhir;
+            IsTinggi = isTinggi;
         }
 
         #region Get Peta Fire from Web API
@@ -65,6 +66,10 @@ namespace TBekantanMaui.Services.Maps
             var apimerah_bitmapId = typeof(MainPage).LoadBitmapId(@"Resources.Images.pin_api_merah.png");
 
             var bitmapHeight = 128; // To set the offset correct we need to know the bitmap height
+            if (IsTinggi)
+            {
+                mfire = mfire.Where(x => x.tingkat_percaya > 8).ToArray();
+            }
 
             List<IFeature> hsl = new List<IFeature>();
             foreach (var x in mfire)

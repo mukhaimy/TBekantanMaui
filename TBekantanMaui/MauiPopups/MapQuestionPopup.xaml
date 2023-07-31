@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+               xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+               Size="260,280"
+               x:Class="TBekantanMaui.MauiPopups.MapQuestionPopup">
+
+    <Grid RowDefinitions="*,Auto" Padding="10" HorizontalOptions="FillAndExpand">
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="4" ColumnSpacing="8">
+            <Image Grid.Row="0" Grid.Column="0"  Source="imgbtn_filterfire_small.png" />
+            <Label Grid.Row="0" Grid.Column="1" Text="Titik Panas" FontSize="16" VerticalTextAlignment="End"/>
+
+            <Image Grid.Row="1" Grid.Column="0"  Source="imgbtn_filterinfo_small.png" />
+            <Label Grid.Row="1" Grid.Column="1" Text="Informasi Kegiatan" FontSize="16" VerticalTextAlignment="End"/>
+
+            <Image Grid.Row="2" Grid.Column="0" Source="imgbtn_filterpolice_small.png" />
+            <Label Grid.Row="2" Grid.Column="1" Text="Kantor Polres / Polda" FontSize="16" VerticalTextAlignment="End"/>
+
+            <Image Grid.Row="3" Grid.Column="0" Source="imgbtn_filterpolice2_small.png" />
+            <Label Grid.Row="3" Grid.Column="1" Text="Kantor Polsek / Polres" FontSize="16" VerticalTextAlignment="End"/>
+
+            <Image Grid.Row="4" Grid.Column="0" Source="imgbtn_filterfire_small.png" />
+            <Label Grid.Row="4" Grid.Column="1" Text="Kantor Lain" FontSize="16" VerticalTextAlignment="End"/>
+
+
+        </Grid>
+
+        <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="20" Margin="0,10">
+            <Button Grid.Column="2" Text="OK" Clicked="OnYesButtonClicked" HorizontalOptions="End" />
+        </Grid>
+    </Grid>
+
+</toolkit:Popup>
