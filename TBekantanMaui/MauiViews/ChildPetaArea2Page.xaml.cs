@@ -221,12 +221,13 @@ public partial class ChildPetaArea2Page : ContentPage
                 // if (popup.TanggalAwal > popup.TanggalAkhir)
                 DateTime d0 = popup.TanggalAwal;
                 DateTime d1 = popup.TanggalAkhir;
+                bool isPanasTinggi = popup.IsTinggi;
                 if (d0 > d1)
                 {
                     (d0, d1) = (d1, d0);
                 }
                 Services.Maps.TitikPanasService service =
-                    new Services.Maps.TitikPanasService(popup.Provinsi, d0, d1);
+                    new Services.Maps.TitikPanasService(popup.Provinsi, d0, d1, isPanasTinggi);
 
                 ObjPetaPanas xfire = await service.PostPetaApi();
                 IEnumerable<IFeature> features = service.TitikPanas_MakeFeature(xfire.data);
@@ -444,6 +445,16 @@ public partial class ChildPetaArea2Page : ContentPage
         CleanNonbaseLayer(mapCtrl.Map.Layers);
         mapCtrl.Map.Layers.Add(CreatePointLayer("KEGIATAN", features,
             SymbolStyles.CreatePinStyle(pinColor: Mapsui.Styles.Color.Red, symbolScale: 0.7)));
+    }
+
+    private async void btnrQuestion_Clicked(object sender, EventArgs e)
+    {
+        var popup = new MauiPopups.MapQuestionPopup();
+        var result = await this.ShowPopupAsync(popup);
+
+        if (result is bool boolResult)
+        {            
+        }
     }
 
 

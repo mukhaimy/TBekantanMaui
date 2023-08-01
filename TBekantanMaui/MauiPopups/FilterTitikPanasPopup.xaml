@@ -4,7 +4,7 @@
                xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
                xmlns:editors="clr-namespace:Syncfusion.Maui.Inputs;assembly=Syncfusion.Maui.Inputs"
                x:Class="TBekantanMaui.MauiPopups.FilterTitikPanasPopup" 
-               Size="340,350">
+               Size="340,370">
 
     <Grid Margin="10" RowDefinitions="*, Auto" >
         <VerticalStackLayout Grid.Row="0"  Spacing="4" >
@@ -19,6 +19,11 @@
 
             <Label Text="Tanggal Akhir" TextColor="DarkBlue" />
             <DatePicker x:Name="dtpTanggalAkhir" MinimumDate="01/01/2010" />
+
+            <HorizontalStackLayout Spacing="4">
+                <Switch OnColor="Red" x:Name="swTinggi" />
+                <Label Text="Hanya Titik Panas Tinggi" />
+            </HorizontalStackLayout>
 
         </VerticalStackLayout>
         <HorizontalStackLayout Grid.Row="1" HorizontalOptions="EndAndExpand" Spacing="10" >

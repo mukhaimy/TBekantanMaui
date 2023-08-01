@@ -34,6 +34,11 @@
                     Style="{StaticResource btnSimple}" 
                     Clicked="btnFilterKesatuan_Clicked" />
 
+                <Button x:Name="btnrQuestion" 
+                    Margin="20,0,0,0"    
+                    ImageSource="imgbtn_question_small.png" 
+                    Style="{StaticResource btnSimple}" 
+                    Clicked="btnrQuestion_Clicked" />
             </StackLayout>
         </ScrollView>
         

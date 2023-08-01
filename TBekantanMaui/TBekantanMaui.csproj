@@ -180,6 +180,9 @@
 	  <Compile Update="MauiPopups\FilterTitikPanasPopup.xaml.cs">
 	    <DependentUpon>FilterTitikPanasPopup.xaml</DependentUpon>
 	  </Compile>
+	  <Compile Update="MauiPopups\MapQuestionPopup.xaml.cs">
+	    <DependentUpon>MapQuestionPopup.xaml</DependentUpon>
+	  </Compile>
 	  <Compile Update="MauiPopups\PrivacyPolicyPagePopup.xaml.cs">
 	    <DependentUpon>PrivacyPolicyPagePopup.xaml</DependentUpon>
 	  </Compile>
@@ -202,6 +205,9 @@
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="MauiPopups\KegiatanPencegahanPopup.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="MauiPopups\MapQuestionPopup.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="MauiPopups\PrivacyPolicyPagePopup.xaml">
@@ -247,6 +253,9 @@
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="MauiViews\LoadingPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="MauiViews\LoginLupaPasswordPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="MauiViews\LoginMasyarakatPage.xaml">
