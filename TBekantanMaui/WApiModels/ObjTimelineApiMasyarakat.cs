@@ -58,6 +58,8 @@ namespace TBekantanMaui.WApiModels
         public string jenis_kegiatan { get; set; }
         public string nama { get; set; }
         public long id_level { get; set; }
+        public string tindakan { get; set; }
+        public Color tindakan_warna { get; set; }
     }
 
 }

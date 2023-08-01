@@ -1,15 +1,17 @@
-<?xml version="1.0" encoding="utf-8" ?>
+﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="TBekantanMaui.MauiViews.SectionProfilePage"
              Title="Profile">
-    <VerticalStackLayout Margin="30" Spacing="20" VerticalOptions="Center">
-        <Image x:Name="imgIconPetugas" WidthRequest="100" HeightRequest="100" IsVisible="False" Source="login_petugas.png" />
-        <Image x:Name="imgIconMasyarakat" WidthRequest="100" HeightRequest="100" IsVisible="False" Source="login_masyarakat.png"/>
+    <ScrollView>
+        <VerticalStackLayout Margin="30" Spacing="20" VerticalOptions="Center">
+            <Image x:Name="imgIconPetugas" WidthRequest="100" HeightRequest="100" IsVisible="False" Source="login_petugas.png" />
+            <Image x:Name="imgIconMasyarakat" WidthRequest="100" HeightRequest="100" IsVisible="False" Source="login_masyarakat.png"/>
         
-        <Label x:Name="lblNama" HorizontalOptions="Center" FontSize="Large" />
-        <Button Text="Logout" Clicked="Button_Clicked"  Margin="0,20,0,0"/>
-        <Button Text="Privacy Policy" x:Name="btnPrivacyPolicy" 
-                Clicked="btnPrivacyPolicy_Clicked" Margin="0,10,0,0"/>
-    </VerticalStackLayout>
+            <Label x:Name="lblNama" HorizontalOptions="Center" FontSize="Large" />
+            <Button Text="Logout" Clicked="Button_Clicked"  Margin="0,20,0,0"/>
+            <Button Text="Privacy Policy" x:Name="btnPrivacyPolicy" 
+                    Clicked="btnPrivacyPolicy_Clicked" Margin="0,10,0,0"/>
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

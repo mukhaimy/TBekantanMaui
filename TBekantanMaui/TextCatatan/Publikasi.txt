@@ -19,3 +19,10 @@ country:id
 
 
 dotnet publish -f:net7.0-android -c:Release /p:AndroidSigningKeyPass=Banjarmasin1 /p:AndroidSigningStorePass=Banjarmasin1
+
+
+
+----------------------------------------------------------
+IOS - Release
+
+dotnet publish -f net7.0-ios -c Release -p:ArchiveOnBuild=true -p:RuntimeIdentifier=ios-arm64 -p:CodeSignKey="Apple Distribution: Muhammad Dicky Khairil (95376ZK3LT)" -p:CodesignProvision="BekantanPoldaKalsel"
