@@ -68,4 +68,9 @@ public partial class LoginMasyarakatPage : ContentPage
       var mainData = await Services.BasicBekantanApiQuery.PostLoginMasyarakat(username, password);
       return mainData;
    }
+
+    private async void btnRegister_Clicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(LoginRegistrasiMasyarakatPage));
+    }
 }

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TBekantanMaui.MauiViews.LoginRegistrasiMasyarakatPage"
+             xmlns:editors="clr-namespace:Syncfusion.Maui.Inputs;assembly=Syncfusion.Maui.Inputs"
+             Title="Registrasi Masyarakat">
+    <ScrollView Orientation="Vertical">
+        <VerticalStackLayout Margin="10" Spacing="2">
+            <Label Text="Pribadi" Style="{StaticResource labelIHeaderInput}" />
+
+            <Label  Text="*NIK"  Style="{StaticResource labelInputTitleMandatory}" />
+            <Entry x:Name="inputNik" Placeholder="NIK" Style="{StaticResource entryBasic}" />
+
+            <Label  Text="*Nama"  Style="{StaticResource labelInputTitleMandatory}" />
+            <Entry x:Name="inputNama" Placeholder="Nama" Style="{StaticResource entryBasic}" />
+
+            <Label  Text="*Telpon"  Style="{StaticResource labelInputTitleMandatory}" />
+            <Entry x:Name="inputTelpon" Placeholder="Telpon" Style="{StaticResource entryBasic}" Keyboard="Telephone" />
+
+            <Label  Text="Email"  Style="{StaticResource labelInputTitle}" />
+            <Entry x:Name="inputEmail" Placeholder="Email" Style="{StaticResource entryBasic}" Keyboard="Email" />
+
+
+            <!--  Data Domosili  -->
+            <Label Text="Domisili" Style="{StaticResource labelIHeaderInput}" />
+
+            <Label  Text="Provinsi"  Style="{StaticResource labelInputTitle}" />
+            <editors:SfComboBox x:Name="cmbProvinsi" />
+
+            <Label  Text="Kota / Kabupaten"  Style="{StaticResource labelInputTitle}" />
+            <editors:SfComboBox x:Name="cmbKabupaten" />
+
+            <Label  Text="Kecamatan"  Style="{StaticResource labelInputTitle}" />
+            <editors:SfComboBox x:Name="cmbKecamatan" />
+
+            <Label  Text="Kelurahan"  Style="{StaticResource labelInputTitle}" />
+            <editors:SfComboBox x:Name="cmbKelurahan" />
+
+            <Label  Text="Alamat"  Style="{StaticResource labelInputTitle}" />
+            <Editor x:Name="txtAlamat" HeightRequest="60" />
+
+
+            <!--  Kredensial Pengguna  -->
+            <Label Text="Kredensial Pengguna" Style="{StaticResource labelIHeaderInput}" />
+
+            <Label  Text="*Password"  Style="{StaticResource labelInputTitleMandatory}" />
+            <Entry x:Name="inputPassword" Placeholder="Password" Style="{StaticResource entryBasic}" IsPassword="True" />
+
+            <Label  Text="*Ulangi Password"  Style="{StaticResource labelInputTitleMandatory}" />
+            <Entry x:Name="inputPassword2" Placeholder="Ulangi Password" Style="{StaticResource entryBasic}" IsPassword="True" />
+
+
+            <Button Text="DAFTAR" Margin="0,18,0,0" BackgroundColor="#1C375C" x:Name="btnSubmit" Clicked="btnSubmit_Clicked" ></Button>
+            <Button Text="Batal" Margin="0,8" BackgroundColor="{StaticResource Gray300}" x:Name="btnCancel" Clicked="btnCancel_Clicked" ></Button>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
