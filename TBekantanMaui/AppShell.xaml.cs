@@ -43,5 +43,7 @@ public partial class AppShell : Shell
         Routing.RegisterRoute(nameof(ChildLaporKarhutlaPage), typeof(ChildLaporKarhutlaPage));
         Routing.RegisterRoute(nameof(ChildPrakiraanCuacaPage), typeof(ChildPrakiraanCuacaPage));
         Routing.RegisterRoute(nameof(ChildPesanUntukMasyarakatPage), typeof(ChildPesanUntukMasyarakatPage));
+
+        Routing.RegisterRoute(nameof(LoginRegistrasiMasyarakatPage), typeof(LoginRegistrasiMasyarakatPage));
     }
 }
