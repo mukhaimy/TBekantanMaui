@@ -115,22 +115,29 @@ public partial class ChildLaporKarhutlaPage : ContentPage
 
         var img = await _uploadImage.CapturePhotoAsync();
 
-        Services.Maps.UserPositionService userPositionService = new Services.Maps.UserPositionService();
-        string captionText = userPositionService.CreateCaptionText(currLocation, currAddress);
-        var imgFinalStream = await _uploadImage.ProcessLocationText(img, captionText);
-        // imgFoto.Source = ImageSource.FromStream(() => imgFinalStream);
-        isBasePhoto = false;
+        if (img != null)
+        { 
+            Services.Maps.UserPositionService userPositionService = new Services.Maps.UserPositionService();
+            string captionText = userPositionService.CreateCaptionText(currLocation, currAddress);
+            var imgFinalStream = await _uploadImage.ProcessLocationText(img, captionText);
+            // imgFoto.Source = ImageSource.FromStream(() => imgFinalStream);
+            isBasePhoto = false;
 
-        var imagefile = _uploadImage.UploadFromStream(imgFinalStream, img.ContentType, img.FileName);
-        _uploadImageFile = imagefile;
+            var imagefile = _uploadImage.UploadFromStream(imgFinalStream, img.ContentType, img.FileName);
+            _uploadImageFile = imagefile;
 
-        string imgstring = _uploadImageFile.byteBase64;
-        imgFoto.Source = ImageSource.FromStream(() => new MemoryStream(Convert.FromBase64String(imgstring)));
+            string imgstring = _uploadImageFile.byteBase64;
+            imgFoto.Source = ImageSource.FromStream(() => new MemoryStream(Convert.FromBase64String(imgstring)));
 
 
-        busyIndicator.IsRunning = false;
-        btnTakePicture.IsEnabled = true;
-        btnSubmit.IsEnabled = true;
+            busyIndicator.IsRunning = false;
+            btnTakePicture.IsEnabled = true;
+            btnSubmit.IsEnabled = true;
+        }
+        else
+        {
+            await Shell.Current.GoToAsync("..");
+        }
 
     }
 

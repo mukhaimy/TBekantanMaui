@@ -64,23 +64,31 @@ public partial class ChildLaporTambangIlegalPage : ContentPage
         btnFoto.IsEnabled = false;
         btnSubmit.IsEnabled = false;
 
-
         var img = await _uploadImage.CapturePhotoAsync();
 
-        Services.Maps.UserPositionService userPositionService = new Services.Maps.UserPositionService();
-        string captionText = userPositionService.CreateCaptionText(currLocation, currAddress);
-        var imgFinalStream = await _uploadImage.ProcessLocationText(img, captionText);
-        // imgFoto.Source = ImageSource.FromStream(() => imgFinalStream);
-        isBasePhoto = false;
+        if (img != null)
+        {
+            Services.Maps.UserPositionService userPositionService = new Services.Maps.UserPositionService();
+            string captionText = userPositionService.CreateCaptionText(currLocation, currAddress);
+            var imgFinalStream = await _uploadImage.ProcessLocationText(img, captionText);
 
-        var imagefile = _uploadImage.UploadFromStream(imgFinalStream, img.ContentType, img.FileName);
-        _uploadImageFile = imagefile;
+            // imgFoto.Source = ImageSource.FromStream(() => imgFinalStream);
+            isBasePhoto = false;
 
-        string imgstring = _uploadImageFile.byteBase64;
-        imgFoto.Source = ImageSource.FromStream(() => new MemoryStream(Convert.FromBase64String(imgstring)));
+            var imagefile = _uploadImage.UploadFromStream(imgFinalStream, img.ContentType, img.FileName);
+            _uploadImageFile = imagefile;
 
-        btnFoto.IsEnabled = true;
-        btnSubmit.IsEnabled = true;
+            string imgstring = _uploadImageFile.byteBase64;
+            imgFoto.Source = ImageSource.FromStream(() => new MemoryStream(Convert.FromBase64String(imgstring)));
+
+            btnFoto.IsEnabled = true;
+            btnSubmit.IsEnabled = true;
+        }
+        else
+        {
+            await Shell.Current.GoToAsync("..");
+        }
+        
     }
 
     private async void btnSubmit_Clicked(object sender, EventArgs e)
@@ -97,7 +105,7 @@ public partial class ChildLaporTambangIlegalPage : ContentPage
         }
 
         btnSubmit.IsEnabled = false;
-        InputTambangIlegal input1 = await MakeTambangIlegal();
+        InputTambangIlegal input1 = MakeTambangIlegal();
 
         var hasilQueryWeb = await Services.LaporKegiatanApiQuery.PostLaporanTambangIlegal(input1);
         if (hasilQueryWeb != null && hasilQueryWeb.status)
@@ -113,7 +121,7 @@ public partial class ChildLaporTambangIlegalPage : ContentPage
         }
     }
 
-    private async Task<InputTambangIlegal> MakeTambangIlegal()
+    private InputTambangIlegal MakeTambangIlegal()
     {
         InputTambangIlegal hsl = new InputTambangIlegal();
         long nol_val = 0;
