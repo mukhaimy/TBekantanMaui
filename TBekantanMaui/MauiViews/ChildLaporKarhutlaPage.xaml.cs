@@ -113,25 +113,39 @@ public partial class ChildLaporKarhutlaPage : ContentPage
         btnSubmit.IsEnabled = false;
         busyIndicator.IsRunning = true;
 
-        var img = await _uploadImage.CapturePhotoAsync();
 
-        Services.Maps.UserPositionService userPositionService = new Services.Maps.UserPositionService();
-        string captionText = userPositionService.CreateCaptionText(currLocation, currAddress);
-        var imgFinalStream = await _uploadImage.ProcessLocationText(img, captionText);
-        // imgFoto.Source = ImageSource.FromStream(() => imgFinalStream);
-        isBasePhoto = false;
+        try
+        {
+            var img = await _uploadImage.CapturePhotoAsync();
+            if (img == null)
+            {
+                return;
+            }
 
-        var imagefile = _uploadImage.UploadFromStream(imgFinalStream, img.ContentType, img.FileName);
-        _uploadImageFile = imagefile;
+            Services.Maps.UserPositionService userPositionService = new Services.Maps.UserPositionService();
+            string captionText = userPositionService.CreateCaptionText(currLocation, currAddress);
+            var imgFinalStream = await _uploadImage.ProcessLocationText(img, captionText);
+            // imgFoto.Source = ImageSource.FromStream(() => imgFinalStream);
+            isBasePhoto = false;
 
-        string imgstring = _uploadImageFile.byteBase64;
-        imgFoto.Source = ImageSource.FromStream(() => new MemoryStream(Convert.FromBase64String(imgstring)));
+            var imagefile = _uploadImage.UploadFromStream(imgFinalStream, img.ContentType, img.FileName);
+            _uploadImageFile = imagefile;
 
+            string imgstring = _uploadImageFile.byteBase64;
+            imgFoto.Source = ImageSource.FromStream(() => new MemoryStream(Convert.FromBase64String(imgstring)));
 
-        busyIndicator.IsRunning = false;
-        btnTakePicture.IsEnabled = true;
-        btnSubmit.IsEnabled = true;
-
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("ERR: " + ex.Message);            
+        }
+        finally
+        {
+            busyIndicator.IsRunning = false;
+            btnTakePicture.IsEnabled = true;
+            btnSubmit.IsEnabled = true;
+        }
+        
     }
 
     private ImageSource ImageSourceFromByte64String(string imgstring)

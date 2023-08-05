@@ -142,7 +142,7 @@ public partial class ChildLaporKegiatanBekantanPage : ContentPage
 
     #region Button
     // await Shell.Current.GoToAsync("..", true);
-    // await Shell.Current.GoToAsync("../../home", true);
+    
 
     private async void btnSubmit_Clicked(object sender, EventArgs e)
     {
@@ -269,25 +269,41 @@ public partial class ChildLaporKegiatanBekantanPage : ContentPage
         btnSubmit.IsEnabled = false;
         busyIndicator.IsRunning = true;
 
-        var img = await _uploadImage.CapturePhotoAsync();
+        try
+        {
+            var img = await _uploadImage.CapturePhotoAsync();
+            if (img == null)
+            {
+                return;
+            }
 
-        Services.Maps.UserPositionService userPositionService = new Services.Maps.UserPositionService();
-        string captionText = userPositionService.CreateCaptionText(currLocation, currAddress);
-        var imgFinalStream = await _uploadImage.ProcessLocationText(img, captionText);
-        //imgFoto.Source = ImageSource.FromStream(() => imgFinalStream);
-        isBasePhoto = false;
+            Services.Maps.UserPositionService userPositionService = new Services.Maps.UserPositionService();
+            string captionText = userPositionService.CreateCaptionText(currLocation, currAddress);
+            var imgFinalStream = await _uploadImage.ProcessLocationText(img, captionText);
+            //imgFoto.Source = ImageSource.FromStream(() => imgFinalStream);
+            isBasePhoto = false;
 
-        var imagefile = _uploadImage.UploadFromStream(imgFinalStream, img.ContentType, img.FileName);
-        _uploadImageFile = imagefile;
+            var imagefile = _uploadImage.UploadFromStream(imgFinalStream, img.ContentType, img.FileName);
+            _uploadImageFile = imagefile;
 
-        // imgFoto.Source = ImageSourceFromByte64String(_uploadImageFile.byteBase64);
+            // imgFoto.Source = ImageSourceFromByte64String(_uploadImageFile.byteBase64);
 
-        string imgstring = _uploadImageFile.byteBase64;
-        imgFoto.Source = ImageSource.FromStream(() => new MemoryStream(Convert.FromBase64String(imgstring)));
+            string imgstring = _uploadImageFile.byteBase64;
+            imgFoto.Source = ImageSource.FromStream(() => new MemoryStream(Convert.FromBase64String(imgstring)));
 
-        busyIndicator.IsRunning = false;
-        btnTakePicture.IsEnabled = true;
-        btnSubmit.IsEnabled = true;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("ERR: " + ex.Message);
+        }
+        finally
+        {
+
+            busyIndicator.IsRunning = false;
+            btnTakePicture.IsEnabled = true;
+            btnSubmit.IsEnabled = true;
+        }
+        
 
     }
 

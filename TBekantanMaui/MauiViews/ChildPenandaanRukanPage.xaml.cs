@@ -114,24 +114,37 @@ public partial class ChildPenandaanRukanPage : ContentPage
         btnFoto.IsEnabled = false;
         btnSubmit.IsEnabled = false;
 
-        var img = await _uploadImage.CapturePhotoAsync();
+        try
+        {
+            var img = await _uploadImage.CapturePhotoAsync();
+            if (img == null)
+            {
+                return;
+            }
 
-        Services.Maps.UserPositionService userPositionService = new Services.Maps.UserPositionService();
-        string captionText = userPositionService.CreateCaptionText(currLocation, currAddress);
-        var imgFinalStream = await _uploadImage.ProcessLocationText(img, captionText);
-        // imgFoto.Source = ImageSource.FromStream(() => imgFinalStream);
-        isBasePhoto = false;
+            Services.Maps.UserPositionService userPositionService = new Services.Maps.UserPositionService();
+            string captionText = userPositionService.CreateCaptionText(currLocation, currAddress);
+            var imgFinalStream = await _uploadImage.ProcessLocationText(img, captionText);
+            // imgFoto.Source = ImageSource.FromStream(() => imgFinalStream);
+            isBasePhoto = false;
 
-        var imagefile = _uploadImage.UploadFromStream(imgFinalStream, img.ContentType, img.FileName);
-        _uploadImageFile = imagefile;
+            var imagefile = _uploadImage.UploadFromStream(imgFinalStream, img.ContentType, img.FileName);
+            _uploadImageFile = imagefile;
 
-        string imgstring = _uploadImageFile.byteBase64;
-        imgFoto.Source = ImageSource.FromStream(() => new MemoryStream(Convert.FromBase64String(imgstring)));
+            string imgstring = _uploadImageFile.byteBase64;
+            imgFoto.Source = ImageSource.FromStream(() => new MemoryStream(Convert.FromBase64String(imgstring)));
 
-        btnFoto.IsEnabled = true;
-        btnSubmit.IsEnabled = true;
-
-        isBasePhoto = false;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("ERR: " + ex.Message);
+        }
+        finally
+        {
+            btnFoto.IsEnabled = true;
+            btnSubmit.IsEnabled = true;            
+        }
+        
     }
 
     #endregion
