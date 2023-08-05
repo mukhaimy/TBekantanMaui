@@ -114,9 +114,14 @@ public partial class ChildPenandaanRukanPage : ContentPage
         btnFoto.IsEnabled = false;
         btnSubmit.IsEnabled = false;
 
-        var img = await _uploadImage.CapturePhotoAsync();
+        try
+        {
+            var img = await _uploadImage.CapturePhotoAsync();
+            if (img == null)
+            {
+                return;
+            }
 
-        if (img != null) {
             Services.Maps.UserPositionService userPositionService = new Services.Maps.UserPositionService();
             string captionText = userPositionService.CreateCaptionText(currLocation, currAddress);
             var imgFinalStream = await _uploadImage.ProcessLocationText(img, captionText);
@@ -129,15 +134,17 @@ public partial class ChildPenandaanRukanPage : ContentPage
             string imgstring = _uploadImageFile.byteBase64;
             imgFoto.Source = ImageSource.FromStream(() => new MemoryStream(Convert.FromBase64String(imgstring)));
 
-            btnFoto.IsEnabled = true;
-            btnSubmit.IsEnabled = true;
-
-            isBasePhoto = false;
         }
-        else
+        catch (Exception ex)
         {
-            await Shell.Current.GoToAsync("..");
+            Console.WriteLine("ERR: " + ex.Message);
         }
+        finally
+        {
+            btnFoto.IsEnabled = true;
+            btnSubmit.IsEnabled = true;            
+        }
+        
     }
 
     #endregion

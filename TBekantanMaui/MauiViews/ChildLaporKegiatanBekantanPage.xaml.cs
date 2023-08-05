@@ -142,7 +142,7 @@ public partial class ChildLaporKegiatanBekantanPage : ContentPage
 
     #region Button
     // await Shell.Current.GoToAsync("..", true);
-    // await Shell.Current.GoToAsync("../../home", true);
+    
 
     private async void btnSubmit_Clicked(object sender, EventArgs e)
     {
@@ -269,9 +269,14 @@ public partial class ChildLaporKegiatanBekantanPage : ContentPage
         btnSubmit.IsEnabled = false;
         busyIndicator.IsRunning = true;
 
-        var img = await _uploadImage.CapturePhotoAsync();
+        try
+        {
+            var img = await _uploadImage.CapturePhotoAsync();
+            if (img == null)
+            {
+                return;
+            }
 
-        if (img != null) {
             Services.Maps.UserPositionService userPositionService = new Services.Maps.UserPositionService();
             string captionText = userPositionService.CreateCaptionText(currLocation, currAddress);
             var imgFinalStream = await _uploadImage.ProcessLocationText(img, captionText);
@@ -286,14 +291,19 @@ public partial class ChildLaporKegiatanBekantanPage : ContentPage
             string imgstring = _uploadImageFile.byteBase64;
             imgFoto.Source = ImageSource.FromStream(() => new MemoryStream(Convert.FromBase64String(imgstring)));
 
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("ERR: " + ex.Message);
+        }
+        finally
+        {
+
             busyIndicator.IsRunning = false;
             btnTakePicture.IsEnabled = true;
             btnSubmit.IsEnabled = true;
         }
-        else
-        {
-            await Shell.Current.GoToAsync("..");
-        }
+        
 
     }
 

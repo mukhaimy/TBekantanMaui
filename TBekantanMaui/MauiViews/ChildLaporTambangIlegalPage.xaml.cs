@@ -64,14 +64,17 @@ public partial class ChildLaporTambangIlegalPage : ContentPage
         btnFoto.IsEnabled = false;
         btnSubmit.IsEnabled = false;
 
-        var img = await _uploadImage.CapturePhotoAsync();
-
-        if (img != null)
+        try
         {
+            var img = await _uploadImage.CapturePhotoAsync();
+            if (img == null)
+            {
+                return;
+            }
+
             Services.Maps.UserPositionService userPositionService = new Services.Maps.UserPositionService();
             string captionText = userPositionService.CreateCaptionText(currLocation, currAddress);
             var imgFinalStream = await _uploadImage.ProcessLocationText(img, captionText);
-
             // imgFoto.Source = ImageSource.FromStream(() => imgFinalStream);
             isBasePhoto = false;
 
@@ -81,14 +84,18 @@ public partial class ChildLaporTambangIlegalPage : ContentPage
             string imgstring = _uploadImageFile.byteBase64;
             imgFoto.Source = ImageSource.FromStream(() => new MemoryStream(Convert.FromBase64String(imgstring)));
 
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("ERR: " + ex.Message);
+        }
+        finally
+        {
             btnFoto.IsEnabled = true;
             btnSubmit.IsEnabled = true;
         }
-        else
-        {
-            await Shell.Current.GoToAsync("..");
-        }
         
+
     }
 
     private async void btnSubmit_Clicked(object sender, EventArgs e)

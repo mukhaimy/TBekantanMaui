@@ -27,21 +27,35 @@ public partial class ChildTest1Page : ContentPage
     private async void btnRun_Clicked(object sender, EventArgs e)
     {
         btnRun.IsEnabled = false;
-        UploadImage _uploadImage = new UploadImage();
-        var img = await _uploadImage.CapturePhotoAsync();
+        try
+        {
+            UploadImage _uploadImage = new UploadImage();
+            var img = await _uploadImage.CapturePhotoAsync();
+            if (img == null)
+            {
+                return;
+            }
 
-        // string captionText = ;
+            // string captionText = ;
 
-        Services.Maps.UserPositionService userPositionService = new Services.Maps.UserPositionService();
-        string captionText = userPositionService.CreateCaptionText(currLocation, currAddress);
-        DateTime startTime = DateTime.Now;
-        var imgFinalStream = await _uploadImage.ProcessLocationText(img, captionText);
-        var spanTime = DateTime.Now - startTime;
+            Services.Maps.UserPositionService userPositionService = new Services.Maps.UserPositionService();
+            string captionText = userPositionService.CreateCaptionText(currLocation, currAddress);
+            DateTime startTime = DateTime.Now;
+            var imgFinalStream = await _uploadImage.ProcessLocationText(img, captionText);
+            var spanTime = DateTime.Now - startTime;
 
-        imgFoto.Source = ImageSource.FromStream(() => imgFinalStream);        
-        lblStatus.Text = "Waktu kerja = " + spanTime.TotalSeconds.ToString();
+            imgFoto.Source = ImageSource.FromStream(() => imgFinalStream);
+            lblStatus.Text = "Waktu kerja = " + spanTime.TotalSeconds.ToString();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("ERR: " + ex.Message);
+        }
+        finally
+        {
+            btnRun.IsEnabled = true;
+        }
 
-        btnRun.IsEnabled = true;
     }
 
 
