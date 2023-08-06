@@ -112,7 +112,7 @@ public partial class ChildLaporTambangIlegalPage : ContentPage
         }
 
         btnSubmit.IsEnabled = false;
-        InputTambangIlegal input1 = await MakeTambangIlegal();
+        InputTambangIlegal input1 = MakeTambangIlegal();
 
         var hasilQueryWeb = await Services.LaporKegiatanApiQuery.PostLaporanTambangIlegal(input1);
         if (hasilQueryWeb != null && hasilQueryWeb.status)
@@ -128,7 +128,7 @@ public partial class ChildLaporTambangIlegalPage : ContentPage
         }
     }
 
-    private async Task<InputTambangIlegal> MakeTambangIlegal()
+    private InputTambangIlegal MakeTambangIlegal()
     {
         InputTambangIlegal hsl = new InputTambangIlegal();
         long nol_val = 0;
