@@ -113,10 +113,15 @@ public partial class ChildLaporKarhutlaPage : ContentPage
         btnSubmit.IsEnabled = false;
         busyIndicator.IsRunning = true;
 
-        var img = await _uploadImage.CapturePhotoAsync();
 
-        if (img != null)
-        { 
+        try
+        {
+            var img = await _uploadImage.CapturePhotoAsync();
+            if (img == null)
+            {
+                return;
+            }
+
             Services.Maps.UserPositionService userPositionService = new Services.Maps.UserPositionService();
             string captionText = userPositionService.CreateCaptionText(currLocation, currAddress);
             var imgFinalStream = await _uploadImage.ProcessLocationText(img, captionText);
@@ -129,16 +134,18 @@ public partial class ChildLaporKarhutlaPage : ContentPage
             string imgstring = _uploadImageFile.byteBase64;
             imgFoto.Source = ImageSource.FromStream(() => new MemoryStream(Convert.FromBase64String(imgstring)));
 
-
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("ERR: " + ex.Message);            
+        }
+        finally
+        {
             busyIndicator.IsRunning = false;
             btnTakePicture.IsEnabled = true;
             btnSubmit.IsEnabled = true;
         }
-        else
-        {
-            await Shell.Current.GoToAsync("..");
-        }
-
+        
     }
 
     private ImageSource ImageSourceFromByte64String(string imgstring)
