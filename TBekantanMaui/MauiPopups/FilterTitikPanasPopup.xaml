@@ -4,9 +4,9 @@
                xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
                xmlns:editors="clr-namespace:Syncfusion.Maui.Inputs;assembly=Syncfusion.Maui.Inputs"
                x:Class="TBekantanMaui.MauiPopups.FilterTitikPanasPopup" 
-               Size="340,370">
+               Size="350,460">
 
-    <Grid Margin="10" RowDefinitions="*, Auto" >
+    <Grid Margin="10" Padding="10" RowDefinitions="*, Auto" >
         <VerticalStackLayout Grid.Row="0"  Spacing="4" >
             <Label Text="Filter Titik Panas" FontSize="20"/>
             <BoxView HeightRequest="1" Color="DarkGrey" Margin="0,0,0,8"/>
@@ -20,10 +20,18 @@
             <Label Text="Tanggal Akhir" TextColor="DarkBlue" />
             <DatePicker x:Name="dtpTanggalAkhir" MinimumDate="01/01/2010" />
 
-            <HorizontalStackLayout Spacing="4">
-                <Switch OnColor="Red" x:Name="swTinggi" />
-                <Label Text="Hanya Titik Panas Tinggi" />
-            </HorizontalStackLayout>
+            <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="Auto,*">
+                <CheckBox x:Name="swHigh" Grid.Row="0" Grid.Column="0" />
+                <Label Text="Kepercayaan Tinggi (High)"  Grid.Row="0" Grid.Column="1" VerticalOptions="Center"/>
+
+                <CheckBox x:Name="swMedium"  Grid.Row="1" Grid.Column="0"/>
+                <Label Text="Kepercayaan Menengah (Medium)"  Grid.Row="1" Grid.Column="1"  VerticalOptions="Center"/>
+
+                <CheckBox x:Name="swLow" Grid.Row="2" Grid.Column="0"/>
+                <Label Text="Kepercayaan Rendah (Low)" Grid.Row="2" Grid.Column="1"  VerticalOptions="Center"/>
+            </Grid>
+
+            <Label x:Name="lblTingkatKepercayaan" Text="Tingkat Kepercayaan harus diisi" TextColor="Red" IsVisible="False"/>
 
         </VerticalStackLayout>
         <HorizontalStackLayout Grid.Row="1" HorizontalOptions="EndAndExpand" Spacing="10" >

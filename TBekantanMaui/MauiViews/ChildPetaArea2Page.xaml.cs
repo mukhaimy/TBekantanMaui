@@ -221,13 +221,15 @@ public partial class ChildPetaArea2Page : ContentPage
                 // if (popup.TanggalAwal > popup.TanggalAkhir)
                 DateTime d0 = popup.TanggalAwal;
                 DateTime d1 = popup.TanggalAkhir;
-                bool isPanasTinggi = popup.IsTinggi;
+                bool isTHigh = popup.IsHigh;
+                bool isTMedium = popup.IsMedium;
+                bool isTLow = popup.IsLow;
                 if (d0 > d1)
                 {
                     (d0, d1) = (d1, d0);
                 }
                 Services.Maps.TitikPanasService service =
-                    new Services.Maps.TitikPanasService(popup.Provinsi, d0, d1, isPanasTinggi);
+                    new Services.Maps.TitikPanasService(popup.Provinsi, d0, d1, isTHigh, isTMedium, isTLow);
 
                 ObjPetaPanas xfire = await service.PostPetaApi();
                 IEnumerable<IFeature> features = service.TitikPanas_MakeFeature(xfire.data);
