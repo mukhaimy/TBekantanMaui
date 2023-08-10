@@ -10,7 +10,9 @@ public partial class FilterTitikPanasPopup : Popup
     public DateTime TanggalAwal { get; set; }
     public DateTime TanggalAkhir { get; set; }
     public string Provinsi { get; set; } = string.Empty;
-    public bool IsTinggi { get; set; } = false;
+    public bool IsHigh { get; set; } = true;
+    public bool IsMedium { get; set; } = true;
+    public bool IsLow { get; set; } = true;
 
     public FilterTitikPanasPopup()
 	{
@@ -21,9 +23,11 @@ public partial class FilterTitikPanasPopup : Popup
         dtpTanggalAwal.Date = TanggalAwal;
         dtpTanggalAkhir.Date = TanggalAkhir;
         cmbProvinsi.ItemsSource = NamaProvinsi();
+        cmbProvinsi.SelectedItem = "Kalimantan Selatan";
 
-        swTinggi.IsToggled = false;
-        
+        swHigh.IsChecked = true;
+        swMedium.IsChecked = true;
+        swLow.IsChecked = true;
     }
 
     private List<string> NamaProvinsi()
@@ -74,7 +78,14 @@ public partial class FilterTitikPanasPopup : Popup
 
     void OnYesButtonClicked(object? sender, EventArgs e)
     {
-        IsTinggi = swTinggi.IsToggled;
+        if(IsHigh == false && IsMedium == false && IsLow == false)
+        {
+            lblTingkatKepercayaan.IsVisible = true;
+            return;
+        }
+        IsHigh = swHigh.IsChecked;
+        IsMedium = swMedium.IsChecked;
+        IsLow = swLow.IsChecked;
         TanggalAwal = dtpTanggalAwal.Date;
         TanggalAkhir = dtpTanggalAkhir.Date;
         if (cmbProvinsi.SelectedValue != null)

@@ -24,7 +24,10 @@ namespace TBekantanMaui.Services.Maps
         public string Provinsi { get; private set; }
         public DateTime TanggalAwal { get; private set; }
         public DateTime TanggalAkhir { get; private set; }
-        public bool IsTinggi { get; private set; }
+        public bool IsHigh { get; private set; }
+        public bool IsMedium { get; private set; }
+        public bool IsLow { get; private set; }
+
 
 
         public TitikPanasService()
@@ -34,12 +37,15 @@ namespace TBekantanMaui.Services.Maps
             TanggalAwal = DateTime.Today;
         }
 
-        public TitikPanasService(string provinsi, DateTime tanggal_awal, DateTime tanggal_akhir, bool isTinggi= false)
+        public TitikPanasService(string provinsi, DateTime tanggal_awal, DateTime tanggal_akhir, 
+            bool isHigh= true, bool isMedium = true, bool isLow = true)
         {
             Provinsi = provinsi;
             TanggalAwal = tanggal_awal;
             TanggalAkhir = tanggal_akhir;
-            IsTinggi = isTinggi;
+            IsHigh = isHigh;
+            IsMedium = isMedium;
+            IsLow = isLow;
         }
 
         #region Get Peta Fire from Web API
@@ -62,17 +68,31 @@ namespace TBekantanMaui.Services.Maps
         public IEnumerable<IFeature> TitikPanas_MakeFeature(MdlPetaFire[] mfire)
         {
             // var bitmapId = typeof(MainPage).LoadBitmapId(@"Resources.Images.pin_api_kuning.png");
+            var apihijau_bitmapId = typeof(MainPage).LoadBitmapId(@"Resources.Images.pin_api_hijau.png");
             var apikuning_bitmapId = typeof(MainPage).LoadBitmapId(@"Resources.Images.pin_api_kuning.png");
             var apimerah_bitmapId = typeof(MainPage).LoadBitmapId(@"Resources.Images.pin_api_merah.png");
 
             var bitmapHeight = 128; // To set the offset correct we need to know the bitmap height
-            if (IsTinggi)
+
+            List<MdlPetaFire> realList = new List<MdlPetaFire>();
+            #region Filter tingkat kepercayaan
+            if (IsHigh)
             {
-                mfire = mfire.Where(x => x.tingkat_percaya > 8).ToArray();
+                realList.AddRange(mfire.Where(x => x.tingkat_percaya >= 9));
+            }
+            if(IsMedium)
+            {
+                realList.AddRange(mfire.Where(x => x.tingkat_percaya == 8));
+            }
+            if (IsLow)
+            {
+                realList.AddRange(mfire.Where(x => x.tingkat_percaya < 8));
             }
 
+            #endregion
+
             List<IFeature> hsl = new List<IFeature>();
-            foreach (var x in mfire)
+            foreach (var x in realList)
             {
                 var feature = new PointFeature(SphericalMercator.FromLonLat(x.lng, x.lat).ToMPoint());
                 feature["Lintang"] = x.lat;
@@ -81,7 +101,16 @@ namespace TBekantanMaui.Services.Maps
                 feature["Waktu"] = x.date + " " + x.time;
                 feature["Satelit"] = x.satelit;
 
-                if (x.tingkat_percaya < 9)
+                if (x.tingkat_percaya >= 9)
+                {
+                    feature.Styles = new List<IStyle>
+                    {
+                        CreateBitmapStyle(apimerah_bitmapId, bitmapHeight),
+                        CreateCalloutStyle(feature.ToStringOfKeyValuePairs())
+
+                    };
+                }
+                else if (x.tingkat_percaya == 8)
                 {
                     feature.Styles = new List<IStyle>
                     {
@@ -94,7 +123,7 @@ namespace TBekantanMaui.Services.Maps
                 {
                     feature.Styles = new List<IStyle>
                     {
-                        CreateBitmapStyle(apimerah_bitmapId, bitmapHeight),
+                        CreateBitmapStyle(apihijau_bitmapId, bitmapHeight),
                         CreateCalloutStyle(feature.ToStringOfKeyValuePairs())
 
                     };
