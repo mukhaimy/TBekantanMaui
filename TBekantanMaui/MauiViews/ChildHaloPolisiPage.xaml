@@ -6,9 +6,9 @@
              xmlns:busyIndicator="clr-namespace:Syncfusion.Maui.Core;assembly=Syncfusion.Maui.Core"
              Title="Halo Polisi">
 
-    <Grid Margin="10,2">
+    <Grid Margin="10,2"  RowDefinitions="*,Auto">
         <listview:SfListView x:Name="listView" 
-                             ItemSpacing="8" >
+                             ItemSpacing="8" ItemTapped="listView_ItemTapped">
             <listview:SfListView.ItemTemplate>
                 <DataTemplate>
                     <VerticalStackLayout Spacing="10">
@@ -24,7 +24,8 @@
         <busyIndicator:SfBusyIndicator x:Name="busyIndicator" 
                                        AnimationType="SingleCircle"                                        
                                        TextColor="Magenta"
-                                       SizeFactor="0.5"/>
+                                       SizeFactor="0.5"
+                                       Grid.Row="1"/>
     </Grid>
 
 </ContentPage>

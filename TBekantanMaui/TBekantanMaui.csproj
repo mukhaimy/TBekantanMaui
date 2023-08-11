@@ -119,6 +119,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <MauiImage Remove="Resources\Images\pin_api_hijau.png" />
 	  <MauiImage Remove="Resources\Images\pin_api_kuning.png" />
 	  <MauiImage Remove="Resources\Images\pin_api_merah.png" />
 	  <MauiImage Remove="Resources\Images\pin_user_location.png" />
@@ -157,6 +158,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <EmbeddedResource Include="Resources\Images\pin_api_hijau.png" />
 	  <EmbeddedResource Include="Resources\Images\pin_api_kuning.png" />
 	  <EmbeddedResource Include="Resources\Images\pin_api_merah.png" />
 	  <EmbeddedResource Include="Resources\Images\pin_user_location.png" />

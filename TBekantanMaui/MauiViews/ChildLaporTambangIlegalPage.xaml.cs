@@ -72,11 +72,11 @@ public partial class ChildLaporTambangIlegalPage : ContentPage
                 return;
             }
 
-            Services.Maps.UserPositionService userPositionService = new Services.Maps.UserPositionService();
-            string captionText = userPositionService.CreateCaptionText(currLocation, currAddress);
-            var imgFinalStream = await _uploadImage.ProcessLocationText(img, captionText);
-            // imgFoto.Source = ImageSource.FromStream(() => imgFinalStream);
-            isBasePhoto = false;
+        Services.Maps.UserPositionService userPositionService = new Services.Maps.UserPositionService();
+        string captionText = userPositionService.CreateCaptionText(currLocation, currAddress);
+        var imgFinalStream = await _uploadImage.ProcessLocationText(img, captionText);
+        // imgFoto.Source = ImageSource.FromStream(() => imgFinalStream);
+        isBasePhoto = false;
 
             var imagefile = _uploadImage.UploadFromStream(imgFinalStream, img.ContentType, img.FileName);
             _uploadImageFile = imagefile;

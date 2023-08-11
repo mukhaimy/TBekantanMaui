@@ -30,7 +30,7 @@
             </HorizontalStackLayout>
                         
             <Label Grid.Row="1" Text="Nomor Telepon" FontSize="12" TextColor="Red" />
-            <Entry Grid.Row="2" x:Name="entryUsername" Placeholder="Nomor Telepon" HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand"></Entry>
+            <Entry Grid.Row="2" x:Name="entryUsername" Placeholder="Nomor Telepon" Keyboard="Telephone" HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand"></Entry>
             
             <Label Grid.Row="3" Text="Password" FontSize="12" TextColor="Red" />
             <Entry Grid.Row="4" x:Name="entryPassword" Placeholder="Password" IsPassword="True" HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand"></Entry>
