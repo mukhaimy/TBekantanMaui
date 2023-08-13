@@ -16,10 +16,10 @@ namespace TBekantanMaui.WApiModels.Peta
    {
       public bool status { get; set; }
       public int status_code { get; set; }
-      public MdlPetaFire[] data { get; set; }
+      public MdlPetaPanas[] data { get; set; }
    }
 
-   public class MdlPetaFire
+   public class MdlPetaPanas
    {
       public int id { get; set; }
       public int id_user { get; set; }

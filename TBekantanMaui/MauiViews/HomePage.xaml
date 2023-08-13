@@ -162,7 +162,15 @@
                     <Label Text="Penandaan BPK" Style="{StaticResource labelHomeButton}" />
                 </VerticalStackLayout>
 
-                <!--<VerticalStackLayout Grid.Row="2" Grid.Column="0">
+                    <VerticalStackLayout Grid.Row="2" Grid.Column="2">
+                        <ImageButton 
+                    BackgroundColor="Transparent"
+                    Source="icon_penandaan_bpk.png"                    
+                    Clicked="OnSebaranPanasClicked" HeightRequest="64" WidthRequest="64"/>
+                        <Label Text="SebaranPanas" Style="{StaticResource labelHomeButton}" />
+                    </VerticalStackLayout>
+
+                    <!--<VerticalStackLayout Grid.Row="2" Grid.Column="0">
                     <ImageButton 
                     BackgroundColor="Transparent"
                     Source="icon_timestamp.png"                    
