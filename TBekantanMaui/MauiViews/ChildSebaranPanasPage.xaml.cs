@@ -108,6 +108,8 @@ public partial class ChildSebaranPanasPage : ContentPage
         // dapatkan panas pada provinsi
         var panasInProvinsiSet = await PanasInProvinsi();
 
+        
+
         // get kabupaten
         var kabupatenSet = panasInProvinsiSet.GroupBy(x => x.kabupaten)
             .Select(grp => grp.Key).ToList();
@@ -159,17 +161,13 @@ public partial class ChildSebaranPanasPage : ContentPage
     {
         string provinsi = cmbProvinsi.SelectedValue.ToString();
         DateTime d0 = dtpTanggalAwal.Date;
-        DateTime d1 = dtpTanggalAkhir.Date;
-        bool isTHigh = true;
-        bool isTMedium = true;
-        bool isTLow = true;
+        DateTime d1 = dtpTanggalAkhir.Date;        
         if (d0 > d1)
         {
             (d0, d1) = (d1, d0);
         }
         Services.Maps.TitikPanasService service =
-                    new Services.Maps.TitikPanasService(provinsi, d0, d1, 
-                    isTHigh, isTMedium, isTLow);
+                    new Services.Maps.TitikPanasService(provinsi, d0, d1, true, true, true);
 
         ObjPetaPanas xfire = await service.PostPetaApi();
         return xfire.data;

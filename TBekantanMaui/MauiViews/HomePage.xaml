@@ -6,79 +6,86 @@
 
     <ContentPage.Content>
         <ScrollView>
-        <VerticalStackLayout>
-            <Grid x:Name="gridPetugas" Margin="4" Grid.Row="3" Grid.Column="3"
+            <VerticalStackLayout>
+                <Grid x:Name="gridPetugas" Margin="4" Grid.Row="3" Grid.Column="3"
               RowDefinitions="Auto,Auto,Auto" 
               ColumnDefinitions="*,*,*" 
               RowSpacing="32" 
               ColumnSpacing="10">
 
-                <VerticalStackLayout Grid.Row="0" Grid.Column="0">
-                    <ImageButton 
+                    <VerticalStackLayout Grid.Row="0" Grid.Column="0">
+                        <ImageButton 
                     BackgroundColor="Transparent"
                     Source="icon_peta_area.png"                    
                     Clicked="OnPetaAreaClicked" HeightRequest="64" WidthRequest="64"/>
-                    <Label Text="Peta Area" Style="{StaticResource labelHomeButton}" />
-                </VerticalStackLayout>
+                        <Label Text="Peta Area" Style="{StaticResource labelHomeButton}" />
+                    </VerticalStackLayout>
 
-                <VerticalStackLayout Grid.Row="0" Grid.Column="1">
-                    <ImageButton 
+                    <VerticalStackLayout Grid.Row="0" Grid.Column="1">
+                        <ImageButton 
                     BackgroundColor="Transparent"
                     Source="icon_cuaca.png"                    
                     Clicked="OnPrakiraanCuacaClicked" HeightRequest="64" WidthRequest="64"/>
-                    <Label Text="Prakiraan Cuaca" Style="{StaticResource labelHomeButton}" />
-                </VerticalStackLayout>
+                        <Label Text="Prakiraan Cuaca" Style="{StaticResource labelHomeButton}" />
+                    </VerticalStackLayout>
 
-                <VerticalStackLayout Grid.Row="0" Grid.Column="2">
-                    <ImageButton 
+                    <VerticalStackLayout Grid.Row="0" Grid.Column="2">
+                        <ImageButton 
                     BackgroundColor="Transparent"
                     Source="icon_lapor_kegiatan.png"                    
                     Clicked="OnLaporKegiatanClicked" HeightRequest="64" WidthRequest="64"/>
-                    <Label Text="Lapor Kegiatan" Style="{StaticResource labelHomeButton}" />
-                </VerticalStackLayout>
+                        <Label Text="Lapor Kegiatan" Style="{StaticResource labelHomeButton}" />
+                    </VerticalStackLayout>
 
-                <VerticalStackLayout Grid.Row="1" Grid.Column="0">
-                    <ImageButton 
+                    <VerticalStackLayout Grid.Row="1" Grid.Column="0">
+                        <ImageButton 
                     BackgroundColor="Transparent"
                     Source="icon_pesan_untuk_petugas.png"                    
                     Clicked="OnPesanUntukPetugasClicked" HeightRequest="64" WidthRequest="64"/>
-                    <Label Text="Pesan Untuk Petugas" Style="{StaticResource labelHomeButton}" />
-                </VerticalStackLayout>
+                        <Label Text="Pesan Untuk Petugas" Style="{StaticResource labelHomeButton}" />
+                    </VerticalStackLayout>
 
-                <VerticalStackLayout Grid.Row="1" Grid.Column="1">
-                    <ImageButton 
+                    <VerticalStackLayout Grid.Row="1" Grid.Column="1">
+                        <ImageButton 
                     BackgroundColor="Transparent"
                     Source="icon_telpon_penting.png"                    
                     Clicked="OnTelponPentingClicked" HeightRequest="64" WidthRequest="64"/>
-                    <Label Text="Telpon Penting" Style="{StaticResource labelHomeButton}" />
-                </VerticalStackLayout>
+                        <Label Text="Telpon Penting" Style="{StaticResource labelHomeButton}" />
+                    </VerticalStackLayout>
 
-                <VerticalStackLayout Grid.Row="1" Grid.Column="2">
-                    <ImageButton 
+                    <VerticalStackLayout Grid.Row="1" Grid.Column="2">
+                        <ImageButton 
                     BackgroundColor="Transparent"
                     Source="icon_halo_polisi.png"                    
                     Clicked="OnHaloPolisiClicked" HeightRequest="64" WidthRequest="64"/>
-                    <Label Text="Halo Polisi" Style="{StaticResource labelHomeButton}" />
-                </VerticalStackLayout>
+                        <Label Text="Halo Polisi" Style="{StaticResource labelHomeButton}" />
+                    </VerticalStackLayout>
 
-                <VerticalStackLayout Grid.Row="2" Grid.Column="0">
-                    <ImageButton 
+                    <VerticalStackLayout Grid.Row="2" Grid.Column="0">
+                        <ImageButton 
                     BackgroundColor="Transparent"
                     Source="icon_penandaan_bpk.png"                    
                     Clicked="OnPenandaanBpkClicked" HeightRequest="64" WidthRequest="64"/>
-                    <Label Text="Penandaan BPK" Style="{StaticResource labelHomeButton}" />
-                </VerticalStackLayout>
+                        <Label Text="Penandaan BPK" Style="{StaticResource labelHomeButton}" />
+                    </VerticalStackLayout>
 
-                <VerticalStackLayout Grid.Row="2" Grid.Column="1">
-                    <ImageButton 
+                    <VerticalStackLayout Grid.Row="2" Grid.Column="1">
+                        <ImageButton 
                     BackgroundColor="Transparent"
                     Source="icon_penandaan_rukan_bhabin.png"                    
                     Clicked="OnPenandaanRukanBhabinClicked" HeightRequest="64" WidthRequest="64"/>
-                    <Label Text="Penandaan Rukan Bhabin" Style="{StaticResource labelHomeButton}" />
-                </VerticalStackLayout>
+                        <Label Text="Penandaan Rukan Bhabin" Style="{StaticResource labelHomeButton}" />
+                    </VerticalStackLayout>
 
-
-                <!--<VerticalStackLayout Grid.Row="2" Grid.Column="1">
+                    <VerticalStackLayout Grid.Row="2" Grid.Column="2">
+                        <ImageButton 
+                        BackgroundColor="Transparent"
+                        Source="icon_sebaran_panas.png"                    
+                        Clicked="OnSebaranPanasClicked" HeightRequest="64" WidthRequest="64"/>
+                        <Label Text="Sebaran Panas" Style="{StaticResource labelHomeButton}" />
+                    </VerticalStackLayout>
+                    
+                    <!--<VerticalStackLayout Grid.Row="2" Grid.Column="1">
                     <ImageButton 
                     BackgroundColor="Transparent"
                     Source="storm64.png"                    
@@ -87,101 +94,93 @@
                 </VerticalStackLayout>-->
 
 
-            </Grid>
+                </Grid>
 
-            <Grid x:Name="gridMasyarakat" IsVisible="False" Margin="4" Grid.Row="3" Grid.Column="3"
+                <Grid x:Name="gridMasyarakat" IsVisible="False" Margin="4" Grid.Row="3" Grid.Column="3"
               RowDefinitions="Auto,Auto,Auto" 
               ColumnDefinitions="*,*,*" 
               RowSpacing="32" 
               ColumnSpacing="10">
 
-                <!-- 1. icon belum diganti menjadi versi masyarkat -->
+                    <!-- 1. icon belum diganti menjadi versi masyarkat -->
 
-                <VerticalStackLayout Grid.Row="0" Grid.Column="0">
-                    <ImageButton 
+                    <VerticalStackLayout Grid.Row="0" Grid.Column="0">
+                        <ImageButton 
                     BackgroundColor="Transparent"
                     Source="icon_lapor_kegiatan.png"                    
                     Clicked="OnLaporKarhutlaClicked" HeightRequest="64" WidthRequest="64"/>
-                    <Label Text="Lapor KARHUTLA" Style="{StaticResource labelHomeButton}" />
-                </VerticalStackLayout>
+                        <Label Text="Lapor KARHUTLA" Style="{StaticResource labelHomeButton}" />
+                    </VerticalStackLayout>
 
-                <VerticalStackLayout Grid.Row="0" Grid.Column="1">
-                    <ImageButton 
+                    <VerticalStackLayout Grid.Row="0" Grid.Column="1">
+                        <ImageButton 
                     BackgroundColor="Transparent"
                     Source="icon_tambang_illegal.png"                    
                     Clicked="OnLaporanTambangIlegalClicked" HeightRequest="64" WidthRequest="64"/>
-                    <Label Text="Laporan Tambang Ilegal" Style="{StaticResource labelHomeButton}" />
-                </VerticalStackLayout>
+                        <Label Text="Laporan Tambang Ilegal" Style="{StaticResource labelHomeButton}" />
+                    </VerticalStackLayout>
 
-                <VerticalStackLayout Grid.Row="0" Grid.Column="2">
-                    <ImageButton 
+                    <VerticalStackLayout Grid.Row="0" Grid.Column="2">
+                        <ImageButton 
                     BackgroundColor="Transparent"
                     Source="icon_peta_area.png"                    
                     Clicked="OnPetaAreaClicked" HeightRequest="64" WidthRequest="64"/>
-                    <Label Text="Peta Area" Style="{StaticResource labelHomeButton}" />
-                </VerticalStackLayout>
+                        <Label Text="Peta Area" Style="{StaticResource labelHomeButton}" />
+                    </VerticalStackLayout>
 
 
-                <VerticalStackLayout Grid.Row="1" Grid.Column="0">
-                    <ImageButton 
+                    <VerticalStackLayout Grid.Row="1" Grid.Column="0">
+                        <ImageButton 
                     BackgroundColor="Transparent"
                     Source="icon_cuaca.png"                    
                     Clicked="OnPrakiraanCuacaClicked" HeightRequest="64" WidthRequest="64"/>
-                    <Label Text="Prakiraan Cuaca" Style="{StaticResource labelHomeButton}" />
-                </VerticalStackLayout>
+                        <Label Text="Prakiraan Cuaca" Style="{StaticResource labelHomeButton}" />
+                    </VerticalStackLayout>
 
-                <VerticalStackLayout Grid.Row="1" Grid.Column="1">
-                    <ImageButton 
+                    <VerticalStackLayout Grid.Row="1" Grid.Column="1">
+                        <ImageButton 
                     BackgroundColor="Transparent"
                     Source="icon_pesan_untuk_petugas.png"                    
                     Clicked="OnPesanUntukMasyarakatClicked" HeightRequest="64" WidthRequest="64"/>
-                    <Label Text="Pesan Untuk Masyarakat" Style="{StaticResource labelHomeButton}" />
-                </VerticalStackLayout>
+                        <Label Text="Pesan Untuk Masyarakat" Style="{StaticResource labelHomeButton}" />
+                    </VerticalStackLayout>
 
-                <VerticalStackLayout Grid.Row="1" Grid.Column="2">
-                    <ImageButton 
+                    <VerticalStackLayout Grid.Row="1" Grid.Column="2">
+                        <ImageButton 
                     BackgroundColor="Transparent"
                     Source="icon_telpon_penting.png"                    
                     Clicked="OnTelponPentingClicked" HeightRequest="64" WidthRequest="64"/>
-                    <Label Text="Telpon Penting" Style="{StaticResource labelHomeButton}" />
-                </VerticalStackLayout>
+                        <Label Text="Telpon Penting" Style="{StaticResource labelHomeButton}" />
+                    </VerticalStackLayout>
 
-                <VerticalStackLayout Grid.Row="2" Grid.Column="0">
-                    <ImageButton 
+                    <VerticalStackLayout Grid.Row="2" Grid.Column="0">
+                        <ImageButton 
                     BackgroundColor="Transparent"
                     Source="icon_halo_polisi.png"                    
                     Clicked="OnHaloPolisiClicked" HeightRequest="64" WidthRequest="64"/>
-                    <Label Text="Halo Polisi" Style="{StaticResource labelHomeButton}" />
-                </VerticalStackLayout>
+                        <Label Text="Halo Polisi" Style="{StaticResource labelHomeButton}" />
+                    </VerticalStackLayout>
 
-                <VerticalStackLayout Grid.Row="2" Grid.Column="1">
-                    <ImageButton 
-                    BackgroundColor="Transparent"
-                    Source="icon_penandaan_bpk.png"                    
-                    Clicked="OnPenandaanBpkClicked" HeightRequest="64" WidthRequest="64"/>
-                    <Label Text="Penandaan BPK" Style="{StaticResource labelHomeButton}" />
-                </VerticalStackLayout>
-
-                    <VerticalStackLayout Grid.Row="2" Grid.Column="2">
+                    <VerticalStackLayout Grid.Row="2" Grid.Column="1">
                         <ImageButton 
                     BackgroundColor="Transparent"
                     Source="icon_penandaan_bpk.png"                    
-                    Clicked="OnSebaranPanasClicked" HeightRequest="64" WidthRequest="64"/>
-                        <Label Text="SebaranPanas" Style="{StaticResource labelHomeButton}" />
+                    Clicked="OnPenandaanBpkClicked" HeightRequest="64" WidthRequest="64"/>
+                        <Label Text="Penandaan BPK" Style="{StaticResource labelHomeButton}" />
                     </VerticalStackLayout>
 
-                    <!--<VerticalStackLayout Grid.Row="2" Grid.Column="0">
-                    <ImageButton 
-                    BackgroundColor="Transparent"
-                    Source="icon_timestamp.png"                    
-                    Clicked="OnAplikasiTimestampClicked" HeightRequest="64" WidthRequest="64"/>
-                    <Label Text="Aplikasi Timestamp" Style="{StaticResource labelHomeButton}" />
-                </VerticalStackLayout>-->
+                    <VerticalStackLayout Grid.Row="2" Grid.Column="2">
+                        <ImageButton 
+                        BackgroundColor="Transparent"
+                        Source="icon_sebaran_panas.png"                    
+                        Clicked="OnSebaranPanasClicked" HeightRequest="64" WidthRequest="64"/>
+                        <Label Text="Sebaran Panas" Style="{StaticResource labelHomeButton}" />
+                    </VerticalStackLayout>
 
-            </Grid>
+                </Grid>
 
-        </VerticalStackLayout>
-            </ScrollView>
+            </VerticalStackLayout>
+        </ScrollView>
     </ContentPage.Content>
 
 </ContentPage>

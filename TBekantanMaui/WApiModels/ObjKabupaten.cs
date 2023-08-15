@@ -21,7 +21,7 @@ namespace TBekantanMaui.WApiModels
         public string id { get; set; }
         public string province_id { get; set; }
         public string name { get; set; }
-        public int urutan { get; set; }
+        public int? urutan { get; set; }
     }
 
 }

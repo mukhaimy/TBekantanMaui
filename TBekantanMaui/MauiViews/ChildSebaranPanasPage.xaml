@@ -7,7 +7,7 @@
              Title="Sebaran Panas">
     <ScrollView>
         <Grid RowDefinitions="Auto,*" Margin="10">
-            <VerticalStackLayout Grid.Row="0"  Spacing="4" >
+            <VerticalStackLayout Grid.Row="0"  Spacing="4" Margin="0,0,0,10" >
                 <Label Text="Provinsi"  TextColor="DarkBlue" />
                 <editors:SfAutocomplete x:Name="cmbProvinsi" MaxDropDownHeight="180" />
 
@@ -19,7 +19,19 @@
 
                 <Button Text="Cari" x:Name="btnRun"  Clicked="btnRun_Clicked"/>
             </VerticalStackLayout>
-            <syncfusion:SfDataGrid Grid.Row="1" x:Name="dataGrid">
+            <syncfusion:SfDataGrid Grid.Row="1" x:Name="dataGrid" AutoGenerateColumnsMode="None">
+                <syncfusion:SfDataGrid.DefaultStyle>
+                    <syncfusion:DataGridStyle 
+                        HeaderRowBackground="#606c38" 
+                        HeaderRowTextColor="White" 
+                        RowBackground="#fefefe" RowTextColor="#212121"/>
+                </syncfusion:SfDataGrid.DefaultStyle>
+                <syncfusion:SfDataGrid.Columns>
+                    <syncfusion:DataGridTextColumn MappingName="Kabupaten" ColumnWidthMode="Fill" />
+                    <syncfusion:DataGridTextColumn MappingName="NHigh" HeaderText="H" Format="N0" Width="80"/>
+                    <syncfusion:DataGridTextColumn MappingName="NMedium" HeaderText="M" Format="N0" Width="80" />
+                    <syncfusion:DataGridTextColumn MappingName="NLow" HeaderText="L" Format="N0" Width="80"/>
+                </syncfusion:SfDataGrid.Columns>
             </syncfusion:SfDataGrid>
         </Grid>
     </ScrollView>

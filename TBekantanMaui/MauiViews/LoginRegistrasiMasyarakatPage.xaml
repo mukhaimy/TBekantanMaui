@@ -2,56 +2,79 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="TBekantanMaui.MauiViews.LoginRegistrasiMasyarakatPage"
+             xmlns:helpers="clr-namespace:TBekantanMaui.Helpers"
              xmlns:editors="clr-namespace:Syncfusion.Maui.Inputs;assembly=Syncfusion.Maui.Inputs"
              Title="Registrasi Masyarakat">
     <ScrollView Orientation="Vertical">
         <VerticalStackLayout Margin="10" Spacing="2">
-            <Label Text="Pribadi" Style="{StaticResource labelIHeaderInput}" />
+            <HorizontalStackLayout>
+                <Label FontFamily="LaSolid900" TextColor="#606c38"            
+                       Text="{x:Static helpers:FontLaSolid900.UserTie}" FontSize="24" 
+                       VerticalTextAlignment="Center" Margin="0,0,4,0" />
+                <Label Text="Pribadi"  FontSize="20" TextColor="#523A28" FontAttributes="Bold"/>
+            </HorizontalStackLayout>
+            <BoxView HeightRequest="3" Color="DarkGray" Margin="0,0,0,10" />
 
-            <Label  Text="*NIK"  Style="{StaticResource labelInputTitleMandatory}" />
-            <Entry x:Name="inputNik" Placeholder="NIK" Style="{StaticResource entryBasic}" />
+            <VerticalStackLayout Margin="30,0,0,0">
+                <Label  Text="*NIK"  Style="{StaticResource labelInputTitleMandatory}" />
+                <Entry x:Name="inputNik" Placeholder="NIK" Style="{StaticResource entryBasic}" />
 
-            <Label  Text="*Nama"  Style="{StaticResource labelInputTitleMandatory}" />
-            <Entry x:Name="inputNama" Placeholder="Nama" Style="{StaticResource entryBasic}" />
+                <Label  Text="*Nama"  Style="{StaticResource labelInputTitleMandatory}" />
+                <Entry x:Name="inputNama" Placeholder="Nama" Style="{StaticResource entryBasic}" />
 
-            <Label  Text="*Telpon"  Style="{StaticResource labelInputTitleMandatory}" />
-            <Entry x:Name="inputTelpon" Placeholder="Telpon" Style="{StaticResource entryBasic}" Keyboard="Telephone" />
+                <Label  Text="*Telpon"  Style="{StaticResource labelInputTitleMandatory}" />
+                <Entry x:Name="inputTelpon" Placeholder="Telpon" Style="{StaticResource entryBasic}" Keyboard="Telephone" />
 
-            <Label  Text="Email"  Style="{StaticResource labelInputTitle}" />
-            <Entry x:Name="inputEmail" Placeholder="Email" Style="{StaticResource entryBasic}" Keyboard="Email" />
+                <Label  Text="*Telpon (tulis ulang)"  Style="{StaticResource labelInputTitleMandatory}" />
+                <Entry x:Name="inputTelpon2" Placeholder="Telpon (tulis ulang)" Style="{StaticResource entryBasic}" Keyboard="Telephone" />
+                <Label Text="Pastikan Nomor Telpon bisa menerima pesan Whatsapp" Margin="0,0,0,12" />
 
+                <Label  Text="Email"  Style="{StaticResource labelInputTitle}" />
+                <Entry x:Name="inputEmail" Placeholder="Email" Style="{StaticResource entryBasic}" Keyboard="Email" />
+            </VerticalStackLayout>
 
             <!--  Data Domosili  -->
-            <Label Text="Domisili" Style="{StaticResource labelIHeaderInput}" />
+            <HorizontalStackLayout Margin="0,12,0,0">
+                <Label FontFamily="LaSolid900" TextColor="#606c38"            
+                       Text="{x:Static helpers:FontLaSolid900.MapMarked}" FontSize="24" 
+                       VerticalTextAlignment="Center" Margin="0,0,4,0" />
+                <Label Text="Domisili"  FontSize="20" TextColor="#523A28" FontAttributes="Bold"/>
+            </HorizontalStackLayout>
+            <BoxView HeightRequest="3" Color="DarkGray" Margin="0,0,0,10" />
 
-            <Label  Text="Provinsi"  Style="{StaticResource labelInputTitle}" />
-            <editors:SfComboBox x:Name="cmbProvinsi" />
+            <VerticalStackLayout Margin="30,0,0,0">
+                <Label  Text="Provinsi"  Style="{StaticResource labelInputTitle}" />
+                <editors:SfComboBox x:Name="cmbProvinsi" Placeholder="Provinsi" />
 
-            <Label  Text="Kota / Kabupaten"  Style="{StaticResource labelInputTitle}" />
-            <editors:SfComboBox x:Name="cmbKabupaten" />
+                <Label  Text="Kota / Kabupaten"  Style="{StaticResource labelInputTitle}" />
+                <editors:SfComboBox x:Name="cmbKabupaten" Placeholder="Kabupaten / Kota" />
 
-            <Label  Text="Kecamatan"  Style="{StaticResource labelInputTitle}" />
-            <editors:SfComboBox x:Name="cmbKecamatan" />
+                <Label  Text="Kecamatan"  Style="{StaticResource labelInputTitle}" />
+                <editors:SfComboBox x:Name="cmbKecamatan" Placeholder="Kecamatan" />
 
-            <Label  Text="Kelurahan"  Style="{StaticResource labelInputTitle}" />
-            <editors:SfComboBox x:Name="cmbKelurahan" />
+                <Label  Text="Kelurahan"  Style="{StaticResource labelInputTitle}" />
+                <editors:SfComboBox x:Name="cmbKelurahan" Placeholder="Kelurahan"/>
 
-            <Label  Text="Alamat"  Style="{StaticResource labelInputTitle}" />
-            <Editor x:Name="txtAlamat" HeightRequest="60" />
-
+                <Label  Text="Alamat"  Style="{StaticResource labelInputTitle}" />
+                <Editor x:Name="txtAlamat" HeightRequest="60" Placeholder="alamat"/>
+            </VerticalStackLayout >
 
             <!--  Kredensial Pengguna  -->
-            <Label Text="Kredensial Pengguna" Style="{StaticResource labelIHeaderInput}" />
+            <HorizontalStackLayout  Margin="0,12,0,0">
+                <Label FontFamily="LaSolid900" TextColor="#606c38"            
+                       Text="{x:Static helpers:FontLaSolid900.Unlock}" FontSize="24" 
+                       VerticalTextAlignment="Center" Margin="0,0,4,0" />
+                <Label Text="Kredensial Pengguna"  FontSize="20" TextColor="#523A28" FontAttributes="Bold"/>
+            </HorizontalStackLayout>
+            <BoxView HeightRequest="3" Color="DarkGray" Margin="0,0,0,10" />
 
-            <Label  Text="*Password"  Style="{StaticResource labelInputTitleMandatory}" />
-            <Entry x:Name="inputPassword" Placeholder="Password" Style="{StaticResource entryBasic}" IsPassword="True" />
-
-            <Label  Text="*Ulangi Password"  Style="{StaticResource labelInputTitleMandatory}" />
-            <Entry x:Name="inputPassword2" Placeholder="Ulangi Password" Style="{StaticResource entryBasic}" IsPassword="True" />
+            <VerticalStackLayout Margin="30,0,0,0">
+                <Label  Text="Password akan dikirimkan melalui Pesan Whatsapp sesuai nomor telpon yang Anda masukkan. Dapat di ganti setelah berhasil Login"  />
+            </VerticalStackLayout>
 
 
-            <Button Text="DAFTAR" Margin="0,18,0,0" BackgroundColor="#1C375C" x:Name="btnSubmit" Clicked="btnSubmit_Clicked" ></Button>
-            <Button Text="Batal" Margin="0,8" BackgroundColor="{StaticResource Gray300}" x:Name="btnCancel" Clicked="btnCancel_Clicked" ></Button>
+            <Button Text="DAFTAR" Margin="0,24,0,0" BackgroundColor="#1C375C" x:Name="btnSubmit" Clicked="btnSubmit_Clicked" ></Button>
+            <Button Text="BATAL" Margin="0,8,0,20" BackgroundColor="{StaticResource Gray500}" x:Name="btnCancel" Clicked="btnCancel_Clicked" ></Button>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

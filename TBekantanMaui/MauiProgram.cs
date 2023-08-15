@@ -21,7 +21,7 @@ public static class MauiProgram
 				fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 fonts.AddFont("la-brands-400.ttf", "LaBrands400");
                 fonts.AddFont("la-regular-400.ttf", "LaRegular400");
-                fonts.AddFont("la-solid-900.ttf", "LaSolid400");
+                fonts.AddFont("la-solid-900.ttf", "LaSolid900");
             });
 
 #if DEBUG

@@ -10,7 +10,7 @@ namespace TBekantanMaui.Helpers
     // If you change the class to 'public' in order to use it outside its assembly
     //  you should also change the fields from 'const' to 'public static readonly'
 
-    static class FontLaRegular400
+    public static class FontLaRegular400
     {
         public const string Building = "\uf1ad";
         public const string Map = "\uf279";
