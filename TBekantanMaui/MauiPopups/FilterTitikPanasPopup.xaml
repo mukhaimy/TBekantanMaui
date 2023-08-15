@@ -6,7 +6,7 @@
                x:Class="TBekantanMaui.MauiPopups.FilterTitikPanasPopup" 
                Size="350,460">
 
-    <Grid Margin="10" Padding="10" RowDefinitions="*, Auto" >
+    <Grid Padding="10" RowDefinitions="*, Auto" >
         <VerticalStackLayout Grid.Row="0"  Spacing="4" >
             <Label Text="Filter Titik Panas" FontSize="20"/>
             <BoxView HeightRequest="1" Color="DarkGrey" Margin="0,0,0,8"/>

@@ -8,7 +8,7 @@ public partial class HomePage : ContentPage
     }
 
 
-    protected override async void OnAppearing()
+    protected override void OnAppearing()
     {
         base.OnAppearing();
 
@@ -123,5 +123,11 @@ public partial class HomePage : ContentPage
     private async void OnPrakiraanCuacaClicked(object sender, EventArgs e)
     {
         await Shell.Current.GoToAsync(nameof(ChildPrakiraanCuacaPage));
+    }
+
+    // OnSebaranPanasClicked
+    private async void OnSebaranPanasClicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(ChildSebaranPanasPage));
     }
 }

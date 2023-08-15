@@ -4,8 +4,9 @@
              x:Class="TBekantanMaui.MauiViews.ChildPrakiraanCuacaPage"
              Title="Prakiraan Cuaca">
 
-    <VerticalStackLayout VerticalOptions="FillAndExpand">
-        <WebView WidthRequest="512" HeightRequest="672" Source="http://bekantan.kalsel.polri.go.id/bekantan-admin/public/ramalan_cuaca_mobile" />
+    <!-- HeightRequest="672" -->
+    <VerticalStackLayout VerticalOptions="FillAndExpand" HorizontalOptions="FillAndExpand">
+        <WebView WidthRequest="360" HeightRequest="670" Source="http://bekantan.kalsel.polri.go.id/bekantan-admin/public/ramalan_cuaca_mobile" />
     </VerticalStackLayout>
 
 </ContentPage>

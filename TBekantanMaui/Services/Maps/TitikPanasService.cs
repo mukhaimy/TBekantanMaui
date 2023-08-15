@@ -65,7 +65,7 @@ namespace TBekantanMaui.Services.Maps
 
         #endregion
 
-        public IEnumerable<IFeature> TitikPanas_MakeFeature(MdlPetaFire[] mfire)
+        public IEnumerable<IFeature> TitikPanas_MakeFeature(MdlPetaPanas[] mfire)
         {
             // var bitmapId = typeof(MainPage).LoadBitmapId(@"Resources.Images.pin_api_kuning.png");
             var apihijau_bitmapId = typeof(MainPage).LoadBitmapId(@"Resources.Images.pin_api_hijau.png");
@@ -74,7 +74,7 @@ namespace TBekantanMaui.Services.Maps
 
             var bitmapHeight = 128; // To set the offset correct we need to know the bitmap height
 
-            List<MdlPetaFire> realList = new List<MdlPetaFire>();
+            List<MdlPetaPanas> realList = new List<MdlPetaPanas>();
             #region Filter tingkat kepercayaan
             if (IsHigh)
             {
