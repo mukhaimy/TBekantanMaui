@@ -10,8 +10,9 @@ public partial class KegiatanPencegahanPopup : Popup
     public DateTime TanggalAkhir { get; set; }
     public int IdJenisKegiatan { get; set; }
 
-    public KegiatanPencegahanPopup(MdlJenisKegiatan[] _jenisKegiatan)
-	{
+    // public KegiatanPencegahanPopup(MdlJenisKegiatan[] _jenisKegiatan)
+    public KegiatanPencegahanPopup(List<MdlJenisKegiatanBasic> _jenisKegiatan)
+    {
 		InitializeComponent();
 
         TanggalAwal = DateTime.Today.AddDays(-1);

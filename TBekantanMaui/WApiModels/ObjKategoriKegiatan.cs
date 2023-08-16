@@ -27,6 +27,17 @@ namespace TBekantanMaui.WApiModels
     {
         public int id { get; set; }
         public string kategori_kegiatan { get; set; }
+
+        public static List<MdlKategoriKegiatan> BasicsetNonRepresif()
+        {
+            List<MdlKategoriKegiatan> hsl = new List<MdlKategoriKegiatan>();
+            hsl.Add(new MdlKategoriKegiatan() { id = 2, kategori_kegiatan = "Laporan Pencegahan" });
+            // hsl.Add(new MdlKategoriKegiatan() { id = 3, kategori_kegiatan = "Represif" });
+            hsl.Add(new MdlKategoriKegiatan() { id = 6, kategori_kegiatan = "Lapor Titik Api" });
+            hsl.Add(new MdlKategoriKegiatan() { id = 7, kategori_kegiatan = "Lapor Bukan Titik Api" });
+
+            return hsl;
+        }
     }
 
 }
