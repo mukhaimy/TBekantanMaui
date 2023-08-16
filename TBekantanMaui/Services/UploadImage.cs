@@ -299,11 +299,7 @@ namespace TBekantanMaui.Services
             return base64String;
         }
 
-        /// <summary>
-        /// Upload a image
-        /// </summary>
-        /// <param name="fileResult">FileResult</param>
-        /// <returns>ImageFile class</returns>
+        
         public ImageFile UploadFromStream(Stream imageStream, string contentType, string filename)
         {            
             try
