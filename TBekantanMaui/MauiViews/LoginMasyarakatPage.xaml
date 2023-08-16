@@ -5,7 +5,7 @@
              Title="Login Masyarakat">
     
     <ContentPage.Content>
-        <Grid HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand" RowSpacing="8" Padding="20,0,20,0">
+        <Grid HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand" RowSpacing="6" Padding="20,0,20,0">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"></RowDefinition>
                 <RowDefinition Height="Auto"></RowDefinition>
@@ -40,7 +40,7 @@
             <Button Grid.Row="6" Text="Lupa Password" Margin="0,14,0,0"  BackgroundColor="#1C375C" x:Name="btnLupaPassword" Clicked="btnLupaPassword_Clicked"></Button>
             <!--<Label Grid.Row="8" Margin="0,-4,0,0" Text="Don't have an account? Sign up here" HorizontalOptions="CenterAndExpand"></Label>-->
 
-            <VerticalStackLayout Grid.Row="7" Margin="0,24,0,0" >
+            <VerticalStackLayout Grid.Row="7" Margin="0,28,0,0" Spacing="4" >
                 <Label Text="Belum punya akun?" />
                 <Button x:Name="btnRegister" Text="Registasi" Clicked="btnRegister_Clicked" />
 

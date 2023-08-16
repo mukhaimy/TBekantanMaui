@@ -28,11 +28,47 @@ namespace TBekantanMaui.Services
             return string.Empty;
         }
 
+        public async Task<string> BasicPostStringAsync(string path, HttpContent obj_parameter, string baseAddress2)
+        {
+            using (var client = new HttpClient())
+            {
+                client.BaseAddress = new Uri(baseAddress2);
+                var responseTask = client.PostAsync(path, obj_parameter);
+                responseTask.Wait();
+
+                var result = responseTask.Result;
+                if (result.IsSuccessStatusCode)
+                {
+                    var readTask = await result.Content.ReadAsStringAsync();
+                    return readTask;
+                }
+            }
+            return string.Empty;
+        }
+
         public async Task<string> BasicGetStringAsync(string path)
         {
             using (var client = new HttpClient())
             {
                 client.BaseAddress = new Uri(BaseAddress);
+                var responseTask = client.GetAsync(path);
+                responseTask.Wait();
+
+                var result = responseTask.Result;
+                if (result.IsSuccessStatusCode)
+                {
+                    var readTask = await result.Content.ReadAsStringAsync();
+                    return readTask;
+                }
+            }
+            return string.Empty;
+        }
+
+        public async Task<string> BasicGetStringAsync(string path, string baseAddress2)
+        {
+            using (var client = new HttpClient())
+            {
+                client.BaseAddress = new Uri(baseAddress2);
                 var responseTask = client.GetAsync(path);
                 responseTask.Wait();
 

@@ -58,12 +58,24 @@ public partial class LoginMasyarakatPage : ContentPage
 
    }
 
-   private void btnLupaPassword_Clicked(object sender, EventArgs e)
+   private async void btnLupaPassword_Clicked(object sender, EventArgs e)
    {
+        string notelp = await DisplayPromptAsync("TELPON", 
+            "Masukkan Nomor Telpon Anda ('Password akan dikirim melalui pesan Whatsapp')", 
+            initialValue: "08", maxLength: 15, keyboard: Keyboard.Telephone);
+        if(notelp.Length > 8)
+        {
+            Services.Auth2Service auth2 = new Services.Auth2Service();
+            ObjBaseOutput s1 = await auth2.ResetPasswordMasyarakat(notelp);
+            await DisplayAlert("Reset Password", s1.msg, "OK");
+        }
+        else
+        {
+            await DisplayAlert("Reset Password", "Silakan masukkan nomor telpon yang benar", "OK");
+        }
+    }
 
-   }
-
-   private async Task<ObjLoginMasyarakat> DoLogin(string username, string password)
+    private async Task<ObjLoginMasyarakat> DoLogin(string username, string password)
    {
       var mainData = await Services.BasicBekantanApiQuery.PostLoginMasyarakat(username, password);
       return mainData;

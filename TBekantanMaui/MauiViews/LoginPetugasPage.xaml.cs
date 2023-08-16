@@ -59,9 +59,9 @@ public partial class LoginPetugasPage : ContentPage
 
    }
 
-   private void btnLupaPassword_Clicked(object sender, EventArgs e)
+   private async void btnLupaPassword_Clicked(object sender, EventArgs e)
    {
-
+        await DisplayAlert("Reset Password", "Silakan hubungi DITRESKRIMSUS POLDA KALSEL untuk proses reset password", "OK");
    }
 
    private async Task<ObjLoginPetugas> DoLogin(string username, string password)
