@@ -56,7 +56,7 @@
                 <editors:SfComboBox x:Name="cmbKelurahan" Placeholder="Kelurahan"/>
 
                 <Label  Text="Alamat"  Style="{StaticResource labelInputTitle}" />
-                <Editor x:Name="txtAlamat" HeightRequest="60" Placeholder="alamat"/>
+                <Editor x:Name="inputAlamat" HeightRequest="60" Placeholder="alamat"/>
             </VerticalStackLayout >
 
             <!--  Kredensial Pengguna  -->

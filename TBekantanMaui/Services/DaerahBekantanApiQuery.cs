@@ -46,7 +46,7 @@ namespace TBekantanMaui.Services
             return null;
         }
 
-        // http://192.168.77.71:8080/bekantan-api/api/v1/get_kelurahan?district_id=6371010
+        // http://192.168.77.71:8080/bekantan-api/api/v1/get_kelurahan?district_id=6371031
         public async Task<MdlKelurahan[]> GetKelurahan(string district_id)
         {
             string jsonResult = await BasicGetStringAsync($"api/v1/get_kelurahan?district_id={district_id}");
