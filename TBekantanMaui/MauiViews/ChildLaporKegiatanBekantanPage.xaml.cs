@@ -35,11 +35,11 @@ public partial class ChildLaporKegiatanBekantanPage : ContentPage
         currAddress = await userPositionService.GetLocationName(currLocation);
     }
 
-    private async void ChildLaporKegiatanBekantanPage_Loaded(object sender, EventArgs e)
+    private void ChildLaporKegiatanBekantanPage_Loaded(object sender, EventArgs e)
     {
         // cmbKategoriKegiatan.ItemsSource
 
-        var kategoriKegiatan = await Services.BasicBekantanApiQuery.PostKategoriKegiatan();
+        var kategoriKegiatan = MdlKategoriKegiatan.BasicsetNonRepresif(); // await Services.BasicBekantanApiQuery.PostKategoriKegiatan();
         cmbKategoriKegiatan.ItemsSource = kategoriKegiatan;
         cmbKategoriKegiatan.DisplayMemberPath = "kategori_kegiatan";
         cmbKategoriKegiatan.SelectedValuePath = "id";
@@ -49,11 +49,22 @@ public partial class ChildLaporKegiatanBekantanPage : ContentPage
 
     private async void CmbKategoriKegiatan_SelectionChanged(object sender, Syncfusion.Maui.Inputs.SelectionChangedEventArgs e)
     {
-        string id_kategori = cmbKategoriKegiatan.SelectedValue.ToString();
-        var jenisKegiatan = await Services.BasicBekantanApiQuery.PostJenisKegiatan(id_kategori);
-        cmbJenisKegiatan.ItemsSource = jenisKegiatan;
-        cmbJenisKegiatan.DisplayMemberPath = "jenis_kegiatan";
-        cmbJenisKegiatan.SelectedValuePath = "id";
+        string id_kategori = cmbKategoriKegiatan.SelectedValue.ToString();        
+        if (id_kategori != "2")
+        {
+            var jenisKegiatan = await Services.BasicBekantanApiQuery.PostJenisKegiatan(id_kategori);
+            cmbJenisKegiatan.ItemsSource = jenisKegiatan;
+            cmbJenisKegiatan.DisplayMemberPath = "jenis_kegiatan";
+            cmbJenisKegiatan.SelectedValuePath = "id";
+        }
+        else
+        {
+            var jenisKegiatan = MdlJenisKegiatanBasic.BasicsetLaporPencegahan(); // await Services.BasicBekantanApiQuery.PostJenisKegiatan(id_kategori);
+            cmbJenisKegiatan.ItemsSource = jenisKegiatan;
+            cmbJenisKegiatan.DisplayMemberPath = "jenis_kegiatan";
+            cmbJenisKegiatan.SelectedValuePath = "id";
+        }
+        
     }
 
 
