@@ -59,7 +59,7 @@ public partial class ChildLaporKegiatanBekantanPage : ContentPage
         }
         else
         {
-            var jenisKegiatan = MdlJenisKegiatan.BasicsetLaporPencegahan(); // await Services.BasicBekantanApiQuery.PostJenisKegiatan(id_kategori);
+            var jenisKegiatan = MdlJenisKegiatan.BasicsetLaporPencegahan();
             cmbJenisKegiatan.ItemsSource = jenisKegiatan;
             cmbJenisKegiatan.DisplayMemberPath = "jenis_kegiatan";
             cmbJenisKegiatan.SelectedValuePath = "id";
