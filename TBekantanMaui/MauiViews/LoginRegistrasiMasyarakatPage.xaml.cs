@@ -153,10 +153,17 @@ public partial class LoginRegistrasiMasyarakatPage : ContentPage
 
     private async Task<bool> IsInputValid()
     {
-        if (await IsEntryValid(inputNik, "NIK harus diisi")) { return false; }
-        if (await IsEntryValid(inputNama, "Nama harus diisi")) { return false; }
-        if (await IsEntryValid(inputTelpon, "Telpon harus diisi")) { return false; }
-        if (await IsEntryValid(inputTelpon2, "Telpon (ulang) harus diisi")) { return false; }
+        if (!(await IsEntryValid(inputNik, "NIK harus diisi"))) { return false; }
+        
+        if (inputNik.Text.Length < 14)
+        {
+            await DisplayAlert("Input Error", "NIK salah", "OK");
+            return false;
+        }
+
+        if (!(await IsEntryValid(inputNama, "Nama harus diisi"))) { return false; }
+        if (!(await IsEntryValid(inputTelpon, "Telpon harus diisi"))) { return false; }
+        if (!(await IsEntryValid(inputTelpon2, "Telpon (ulang) harus diisi"))) { return false; }
 
         if(inputTelpon.Text != inputTelpon2.Text)
         {
@@ -164,10 +171,10 @@ public partial class LoginRegistrasiMasyarakatPage : ContentPage
             return false;
         }
 
-        if (await IsSfComboValid(cmbProvinsi, "Alamat Provinsi harus dipilih")) { return false; }
-        if (await IsSfComboValid(cmbKabupaten, "Alamat Kota / Kabupaten harus dipilih")) { return false; }
-        if (await IsSfComboValid(cmbKecamatan, "Alamat Kecamtan harus dipilih")) { return false; }
-        if (await IsSfComboValid(cmbKelurahan, "Alamat Kelurahan harus dipilih")) { return false; }
+        if (!(await IsSfComboValid(cmbProvinsi, "Alamat Provinsi harus dipilih"))) { return false; }
+        if (!(await IsSfComboValid(cmbKabupaten, "Alamat Kota / Kabupaten harus dipilih"))) { return false; }
+        if (!(await IsSfComboValid(cmbKecamatan, "Alamat Kecamtan harus dipilih"))) { return false; }
+        if (!(await IsSfComboValid(cmbKelurahan, "Alamat Kelurahan harus dipilih"))) { return false; }
 
         return true;
 
