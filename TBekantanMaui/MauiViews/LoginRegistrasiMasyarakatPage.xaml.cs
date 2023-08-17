@@ -120,11 +120,15 @@ public partial class LoginRegistrasiMasyarakatPage : ContentPage
             no_telpon = inputTelpon.Text,
         };
         var hsl = await auth2.PostRegistrasi(inp);
-        await DisplayAlert("REGISTRASI", "Status: " + hsl.msg, "OK");
+        
         if (hsl.status)
         {
             await DisplayAlert("Berhasil", "Silakan login dengan Nomor Telpon dan Password yang dikirim melalaui Whatsapp", "OK");
-            await Shell.Current.GoToAsync("..", true);
+            await Shell.Current.GoToAsync("///prelogin", true);
+        }
+        else
+        {
+            await DisplayAlert("REGISTRASI", "Status: " + hsl.msg, "OK");
         }
     }
 
