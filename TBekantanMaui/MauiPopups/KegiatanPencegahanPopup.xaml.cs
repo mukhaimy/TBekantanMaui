@@ -11,7 +11,7 @@ public partial class KegiatanPencegahanPopup : Popup
     public int IdJenisKegiatan { get; set; }
 
     // public KegiatanPencegahanPopup(MdlJenisKegiatan[] _jenisKegiatan)
-    public KegiatanPencegahanPopup(List<MdlJenisKegiatanBasic> _jenisKegiatan)
+    public KegiatanPencegahanPopup(List<MdlJenisKegiatan> _jenisKegiatan)
     {
 		InitializeComponent();
 

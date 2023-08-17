@@ -18,7 +18,7 @@ public partial class ChildPetaArea2Page : ContentPage
     bool _isUserPositionExist = false;
     double _userPositionLon = 114.590111;
     double _userPositionLat = -3.316694;
-    List<MdlJenisKegiatanBasic> _jenisKegiatan;
+    List<MdlJenisKegiatan> _jenisKegiatan;
 
     public ChildPetaArea2Page()
     {
@@ -31,7 +31,7 @@ public partial class ChildPetaArea2Page : ContentPage
         mapCtrl.Map = await CreateMapAsync(); // await TitikPanas_CreateMapAsync();
 
         // _jenisKegiatan = await Services.BasicBekantanApiQuery.PostJenisKegiatan("2");
-        _jenisKegiatan = MdlJenisKegiatanBasic.BasicsetLaporPencegahan();
+        _jenisKegiatan = MdlJenisKegiatan.BasicsetLaporPencegahan();
 
     }
 
