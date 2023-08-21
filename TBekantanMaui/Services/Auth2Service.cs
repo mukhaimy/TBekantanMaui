@@ -29,9 +29,12 @@ namespace TBekantanMaui.Services
 
         public async Task<ObjBaseOutput> ResetPasswordMasyarakat(string no_telpon)
         {
+            string baseContent = "\"no_telpon\": \"" + no_telpon + "\"";
+            var httpContent = new StringContent("{ " + baseContent + " }", Encoding.UTF8, "application/json");
+
             string jsonResult = 
-                await BasicPostStringAsync($"api/v1/auth2/new_password_masy?no_telpon={no_telpon}",
-                null);
+                await BasicPostStringAsync($"api/v1/auth2/new_password_masy",
+                httpContent);
             ObjBaseOutput hsl = JsonConvert.DeserializeObject<ObjBaseOutput>(jsonResult);
             return hsl;
         }

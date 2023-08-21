@@ -24,14 +24,14 @@ namespace TBekantanMaui.WApiModels
         public string nrp_admin { get; set; }
         public string call_sign { get; set; }
         public string password { get; set; }
-        public long id_level { get; set; }
-        public long id_level_op { get; set; }
-        public long id_unit { get; set; }
-        public long id_provinsi { get; set; }
-        public long id_kota { get; set; }
-        public long id_kantor { get; set; }
-        public long id_polsek { get; set; }
-        public long id_district { get; set; }
+        public long? id_level { get; set; }
+        public long? id_level_op { get; set; }
+        public long? id_unit { get; set; }
+        public long? id_provinsi { get; set; }
+        public long?  id_kota { get; set; }
+        public long? id_kantor { get; set; }
+        public long? id_polsek { get; set; }
+        public long? id_district { get; set; }
         public string id_village { get; set; }
         public string no_telpon { get; set; }
         public string no_identitas { get; set; }
@@ -57,13 +57,13 @@ namespace TBekantanMaui.WApiModels
         public string jabatan { get; set; }
         public string device_id { get; set; }
         public string firebase_id { get; set; }
-        public long ktp_prov_id { get; set; }
+        public string ktp_prov_id { get; set; }
         public string ktp_prov_name { get; set; }
-        public long ktp_kota_id { get; set; }
+        public string ktp_kota_id { get; set; }
         public string ktp_kota_name { get; set; }
-        public long ktp_kec_id { get; set; }
+        public string ktp_kec_id { get; set; }
         public string ktp_kec_name { get; set; }
-        public long ktp_kel_id { get; set; }
+        public string ktp_kel_id { get; set; }
         public string ktp_kel_name { get; set; }
         public string ktp_alamat { get; set; }
         public string ktp_pendidikan_akhir { get; set; }
