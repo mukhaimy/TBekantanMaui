@@ -22,7 +22,7 @@ namespace TBekantanMaui.Services
         {
             var json = JsonConvert.SerializeObject(input);
             var stringContent = new StringContent(json, UnicodeEncoding.UTF8, "application/json");
-            string jsonResult = await BasicPostStringAsync("api/v1/auth2/registrasi", stringContent);
+            string jsonResult = await BasicPostStringAsync("api/v1/auth2/registrasi_masy", stringContent);
             ObjRegisterMasyarakatV2 hsl = JsonConvert.DeserializeObject<ObjRegisterMasyarakatV2>(jsonResult);            
             return hsl;
         }
