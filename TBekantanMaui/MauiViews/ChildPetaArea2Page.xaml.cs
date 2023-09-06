@@ -416,7 +416,7 @@ public partial class ChildPetaArea2Page : ContentPage
 
     private async void btnFilterData_Clicked(object sender, EventArgs e)
     {
-        // http://bekantan.kalsel.polri.go.id/bekantan-api/api/v1/peta/peta_kegiatan?dataKegiatan=[4]&tanggal_awal=1&tanggal_akhir=1&tanggal_awal_keg=2019-06-14&tanggal_akhir_keg=2019-08-20
+        // GlobalValue.MainApiAddress/api/v1/peta/peta_kegiatan?dataKegiatan=[4]&tanggal_awal=1&tanggal_akhir=1&tanggal_awal_keg=2019-06-14&tanggal_akhir_keg=2019-08-20
         var popup = new MauiPopups.KegiatanPencegahanPopup(this._jenisKegiatan);
         var result = await this.ShowPopupAsync(popup);
 

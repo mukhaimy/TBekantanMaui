@@ -10,7 +10,7 @@ namespace TBekantanMaui.Services
 {
     public class LaporKegiatanApiQuery
     {
-        private static string _baseAddress = "http://bekantan.kalsel.polri.go.id/bekantan-api/";
+        private static string _baseAddress = GlobalValue.MainApiAddress;
 
         private static async Task<string> BasicPostStringAsync(string path, HttpContent obj_parameter)
         {

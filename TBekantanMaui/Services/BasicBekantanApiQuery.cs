@@ -10,7 +10,7 @@ namespace TBekantanMaui.Services
 {
     public class BasicBekantanApiQuery
     {
-        private static string _baseAddress = "http://bekantan.kalsel.polri.go.id/bekantan-api/";
+        private static string _baseAddress = GlobalValue.MainApiAddress;
         
         private static async Task<string> BasicPostStringAsync(string path, HttpContent obj_parameter)
         {
@@ -83,7 +83,7 @@ namespace TBekantanMaui.Services
 
         #region Timeline / Laporan
 
-        // http://bekantan.kalsel.polri.go.id/bekantan-api/api/v1/get_kabupaten?province_id=63
+        // GlobalValue.MainApiAddress;/api/v1/get_kabupaten?province_id=63
         public static async Task<ObjKabupatenLaporan> GetKabupetenInKalsel(int province_id = 63)
         {
             // string baseContent = "\"province_id\": \"" + province_id.ToString() + "\"";            
@@ -147,7 +147,7 @@ namespace TBekantanMaui.Services
             return hsl;
         }
 
-        // http://bekantan.kalsel.polri.go.id/bekantan-api/api/v1/lapor/jenisKegiatan?id_kegiatan=6
+        // GlobalValue.MainApiAddress;/api/v1/lapor/jenisKegiatan?id_kegiatan=6
         public static async Task<MdlJenisKegiatan[]> PostJenisKegiatan(string id_kegiatan)
         {
             string baseContent = "\"id_kegiatan\": \"" + id_kegiatan + "\"";

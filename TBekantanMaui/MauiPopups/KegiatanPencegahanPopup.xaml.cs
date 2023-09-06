@@ -3,7 +3,7 @@ using TBekantanMaui.WApiModels;
 
 namespace TBekantanMaui.MauiPopups;
 
-// http://bekantan.kalsel.polri.go.id/bekantan-api/api/v1/lapor/jenisKegiatan?id_kegiatan=2
+// GlobalValue.MainApiAddress/api/v1/lapor/jenisKegiatan?id_kegiatan=2
 public partial class KegiatanPencegahanPopup : Popup
 {
     public DateTime TanggalAwal { get; set; }
@@ -13,6 +13,7 @@ public partial class KegiatanPencegahanPopup : Popup
     // public KegiatanPencegahanPopup(MdlJenisKegiatan[] _jenisKegiatan)
     public KegiatanPencegahanPopup(List<MdlJenisKegiatan> _jenisKegiatan)
     {
+        
 		InitializeComponent();
 
         TanggalAwal = DateTime.Today.AddDays(-1);

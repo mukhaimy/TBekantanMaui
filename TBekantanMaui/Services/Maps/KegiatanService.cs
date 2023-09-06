@@ -18,7 +18,7 @@ namespace TBekantanMaui.Services.Maps
 
         public async Task<ObjPetaKegiatan> PostPetaKegiatan(int idJenisKegiatan, DateTime d0, DateTime d1)
         {
-            //http://bekantan.kalsel.polri.go.id/bekantan-api/api/v1/peta/peta_kegiatan?dataKegiatan=[4]&tanggal_awal=1&tanggal_akhir=1&tanggal_awal_keg=2020-06-14&tanggal_akhir_keg=2023-05-20
+            //GlobalValue.MainApiAddress;/api/v1/peta/peta_kegiatan?dataKegiatan=[4]&tanggal_awal=1&tanggal_akhir=1&tanggal_awal_keg=2020-06-14&tanggal_akhir_keg=2023-05-20
             string queryStr = "api/v1/peta/peta_kegiatan?dataKegiatan=[" + idJenisKegiatan.ToString() +
                 "]&tanggal_awal=1&tanggal_akhir=1&tanggal_awal_keg=" + d0.ToString("yyyy-MM-dd") +
                 "&tanggal_akhir_keg=" + d1.ToString("yyyy-MM-dd") ;
