@@ -22,7 +22,7 @@ namespace TBekantanMaui.Services
             return null;
         }
 
-        // http://bekantan.kalsel.polri.go.id/bekantan-api/api/v1/get_kabupaten?province_id=63
+        // GlobalValue.MainApiAddress;/api/v1/get_kabupaten?province_id=63
         public async Task<MdlKabupaten[]> GetKabupaten(string province_id)
         {
             string jsonResult = await BasicGetStringAsync($"api/v1/get_kabupaten?province_id={province_id}");
@@ -34,7 +34,7 @@ namespace TBekantanMaui.Services
             return null;
         }
 
-        // http://192.168.77.71:8080/bekantan-api/api/v1/get_kecamatan?regency_id=6371
+        // GlobalValue.MainApiAddress;/api/v1/get_kecamatan?regency_id=6371
         public async Task<MdlKecamatan[]> GetKecamatan(string regency_id)
         {
             string jsonResult = await BasicGetStringAsync($"api/v1/get_kecamatan?regency_id={regency_id}");

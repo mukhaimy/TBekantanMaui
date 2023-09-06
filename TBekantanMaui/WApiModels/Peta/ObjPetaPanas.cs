@@ -6,13 +6,13 @@ using System.Threading.Tasks;
 
 namespace TBekantanMaui.WApiModels.Peta
 {
-   // http://bekantan.kalsel.polri.go.id/bekantan-api/api/v1/peta_api/petaApi
-   // parameter :
-   //   provinsi
-   //   tanggal_awal
-   //   tanggal_akhir
+    // GlobalValue.MainApiAddress;/api/v1/peta_api/petaApi
+    // parameter :
+    //   provinsi
+    //   tanggal_awal
+    //   tanggal_akhir
 
-   public class ObjPetaPanas
+    public class ObjPetaPanas
    {
       public bool status { get; set; }
       public int status_code { get; set; }

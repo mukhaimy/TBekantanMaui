@@ -8,7 +8,7 @@ namespace TBekantanMaui.Services
 {
     public class MyBasicHttpService
     {
-        public readonly string BaseAddress = "http://bekantan.kalsel.polri.go.id/bekantan-api/";
+        public readonly string BaseAddress = GlobalValue.MainApiAddress;
 
         public async Task<string> BasicPostStringAsync(string path, HttpContent obj_parameter)
         {
