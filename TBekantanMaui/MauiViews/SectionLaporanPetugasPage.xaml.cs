@@ -68,7 +68,7 @@ public partial class SectionLaporanPetugasPage : ContentPage
 
         var mainData = await Services.BasicBekantanApiQuery.PostTimelineApiPetugas(_idUser, _idKota, _index);
 
-        string imgServerPath = "http://bekantan.kalsel.polri.go.id/bekantan-admin/public/";
+        string imgServerPath = GlobalValue.ImgServerPath; // "http://bekantan.kalsel.polri.go.id/bekantan-admin/public/";
         foreach (var item in mainData.data)
         {            
             item.foto = imgServerPath + item.foto;

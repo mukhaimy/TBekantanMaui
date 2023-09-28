@@ -61,7 +61,7 @@ public partial class SectionLaporanMasyarakatPage : ContentPage
 
         var mainData = await Services.BasicBekantanApiQuery.PostTimelineApiMasyarakat(_idUser, _idKota, _index);
 
-        string imgServerPath = "http://bekantan.kalsel.polri.go.id/bekantan-admin/public/";
+        string imgServerPath = GlobalValue.ImgServerPath; // "http://bekantan.kalsel.polri.go.id/bekantan-admin/public/";
         foreach (var item in mainData.data)
         {            
             if (item.status_tindak_lanjut == 1)
