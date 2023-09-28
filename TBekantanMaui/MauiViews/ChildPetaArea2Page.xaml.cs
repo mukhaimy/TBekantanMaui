@@ -11,6 +11,7 @@ using System.Diagnostics;
 using TBekantanMaui.Services.Maps;
 using TBekantanMaui.WApiModels;
 
+
 namespace TBekantanMaui.MauiViews;
 
 public partial class ChildPetaArea2Page : ContentPage
@@ -213,36 +214,54 @@ public partial class ChildPetaArea2Page : ContentPage
     private async void btnTitikPanas_Clicked(object sender, EventArgs e)
     {
         var popup = new MauiPopups.FilterTitikPanasPopup();
-        var result = await this.ShowPopupAsync(popup);
-
-        if (result is bool boolResult)
+        try
         {
-            if (boolResult)
+            var result = await this.ShowPopupAsync(popup);
+
+            if (result is bool boolResult)
             {
-                // if (popup.TanggalAwal > popup.TanggalAkhir)
-                DateTime d0 = popup.TanggalAwal;
-                DateTime d1 = popup.TanggalAkhir;
-                bool isTHigh = popup.IsHigh;
-                bool isTMedium = popup.IsMedium;
-                bool isTLow = popup.IsLow;
-                if (d0 > d1)
+                if (boolResult)
                 {
-                    (d0, d1) = (d1, d0);
+                    // if (popup.TanggalAwal > popup.TanggalAkhir)
+                    DateTime d0 = popup.TanggalAwal;
+                    DateTime d1 = popup.TanggalAkhir;
+                    bool isTHigh = popup.IsHigh;
+                    bool isTMedium = popup.IsMedium;
+                    bool isTLow = popup.IsLow;
+                    if (d0 > d1)
+                    {
+                        (d0, d1) = (d1, d0);
+                    }
+                    Services.Maps.TitikPanasService service =
+                        new Services.Maps.TitikPanasService(popup.Provinsi, d0, d1, isTHigh, isTMedium, isTLow);
+
+                    ObjPetaPanas xfire = await service.PostPetaApi();
+
+                    IEnumerable<IFeature> features = service.TitikPanas_MakeFeature(xfire.data);
+
+                    CleanNonbaseLayer(mapCtrl.Map.Layers);
+                    mapCtrl.Map.Layers.Add(CreatePointLayer("Titik Panas", features));
+                    if (xfire.data.Count() < 1)
+                    {                        
+                        await DisplayAlert("Titik panas", "Tidak ada titik panas yang terdapat berdasarkan filter.", "OK");
+                    }                        
+                    
                 }
-                Services.Maps.TitikPanasService service =
-                    new Services.Maps.TitikPanasService(popup.Provinsi, d0, d1, isTHigh, isTMedium, isTLow);
-
-                ObjPetaPanas xfire = await service.PostPetaApi();
-                IEnumerable<IFeature> features = service.TitikPanas_MakeFeature(xfire.data);
-
-                CleanNonbaseLayer(mapCtrl.Map.Layers);
-                mapCtrl.Map.Layers.Add(CreatePointLayer("Titik Panas", features));
-            }
-            else
-            {
-                // No was tapped
+                else
+                {
+                    // No was tapped
+                }
             }
         }
+        catch (Exception ex)
+        {
+            Console.WriteLine(">>: ERR: " + ex.Message);
+            if (ex.InnerException != null)
+            {
+                Console.WriteLine(ex.InnerException?.Message);
+            }            
+        }
+        
     }
 
 

@@ -1,3 +1,4 @@
+using CommunityToolkit.Maui.Core.Views;
 using CommunityToolkit.Maui.Views;
 
 
@@ -78,26 +79,39 @@ public partial class FilterTitikPanasPopup : Popup
 
     void OnYesButtonClicked(object? sender, EventArgs e)
     {
-        if(IsHigh == false && IsMedium == false && IsLow == false)
+        try
         {
-            lblTingkatKepercayaan.IsVisible = true;
-            return;
+            if (IsHigh == false && IsMedium == false && IsLow == false)
+            {
+                lblTingkatKepercayaan.IsVisible = true;
+                return;
+            }
+            IsHigh = swHigh.IsChecked;
+            IsMedium = swMedium.IsChecked;
+            IsLow = swLow.IsChecked;
+            TanggalAwal = dtpTanggalAwal.Date;
+            TanggalAkhir = dtpTanggalAkhir.Date;
+            if (cmbProvinsi.SelectedValue != null)
+            {
+                Provinsi = cmbProvinsi.SelectedValue.ToString();
+            }
+            else
+            {
+                Provinsi = string.Empty;
+            }
+
+            Close(true);
         }
-        IsHigh = swHigh.IsChecked;
-        IsMedium = swMedium.IsChecked;
-        IsLow = swLow.IsChecked;
-        TanggalAwal = dtpTanggalAwal.Date;
-        TanggalAkhir = dtpTanggalAkhir.Date;
-        if (cmbProvinsi.SelectedValue != null)
+        catch (Exception ex)
         {
-            Provinsi = cmbProvinsi.SelectedValue.ToString();
-        }
-        else
-        {
-            Provinsi = string.Empty;
+            
+            Console.WriteLine(">>: ERR: " + ex.Message);
+            if (ex.InnerException != null)
+            {
+                Console.WriteLine(ex.InnerException?.Message);
+            }            
         }
         
-        Close(true);
     }
 
     void OnNoButtonClicked(object? sender, EventArgs e) => Close(false);
