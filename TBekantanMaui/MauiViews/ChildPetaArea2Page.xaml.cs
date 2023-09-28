@@ -11,6 +11,7 @@ using System.Diagnostics;
 using TBekantanMaui.Services.Maps;
 using TBekantanMaui.WApiModels;
 
+
 namespace TBekantanMaui.MauiViews;
 
 public partial class ChildPetaArea2Page : ContentPage
@@ -235,10 +236,16 @@ public partial class ChildPetaArea2Page : ContentPage
                         new Services.Maps.TitikPanasService(popup.Provinsi, d0, d1, isTHigh, isTMedium, isTLow);
 
                     ObjPetaPanas xfire = await service.PostPetaApi();
+
                     IEnumerable<IFeature> features = service.TitikPanas_MakeFeature(xfire.data);
 
                     CleanNonbaseLayer(mapCtrl.Map.Layers);
                     mapCtrl.Map.Layers.Add(CreatePointLayer("Titik Panas", features));
+                    if (xfire.data.Count() < 1)
+                    {                        
+                        await DisplayAlert("Titik panas", "Tidak ada titik panas yang terdapat berdasarkan filter.", "OK");
+                    }                        
+                    
                 }
                 else
                 {
