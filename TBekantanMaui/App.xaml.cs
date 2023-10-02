@@ -6,7 +6,7 @@ public partial class App : Application
    {
       InitializeComponent();
 
-      Syncfusion.Licensing.SyncfusionLicenseProvider.RegisterLicense("MjU5NTc2OEAzMjMyMmUzMDJlMzBVRFZob240UFgvbTlkWndsRWRFY05TbmtMYm5oRThCMENjM2RSeHJsZnJvPQ==");
+      Syncfusion.Licensing.SyncfusionLicenseProvider.RegisterLicense("MjczNTUzNUAzMjMzMmUzMDJlMzBIcDhxWXpaaDVBY0dOQjBxRkFTRFhvS0RhSzdOR29rbGJkYmRGbGcyUTZZPQ==");
       MainPage = new AppShell();
    }
 }
