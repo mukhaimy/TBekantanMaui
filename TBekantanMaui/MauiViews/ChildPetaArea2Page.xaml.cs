@@ -245,7 +245,6 @@ public partial class ChildPetaArea2Page : ContentPage
                     {                        
                         await DisplayAlert("Titik panas", "Tidak ada titik panas yang terdapat berdasarkan filter.", "OK");
                     }                        
-                    
                 }
                 else
                 {
@@ -478,6 +477,5 @@ public partial class ChildPetaArea2Page : ContentPage
         {            
         }
     }
-
 
 }
