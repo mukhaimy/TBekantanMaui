@@ -37,8 +37,8 @@ namespace TBekantanMaui.Services.Maps
             TanggalAwal = DateTime.Today;
         }
 
-        public TitikPanasService(string provinsi, DateTime tanggal_awal, DateTime tanggal_akhir, 
-            bool isHigh= true, bool isMedium = true, bool isLow = true)
+        public TitikPanasService(string provinsi, DateTime tanggal_awal, DateTime tanggal_akhir,
+            bool isHigh = true, bool isMedium = true, bool isLow = true)
         {
             Provinsi = provinsi;
             TanggalAwal = tanggal_awal;
@@ -80,7 +80,7 @@ namespace TBekantanMaui.Services.Maps
             {
                 realList.AddRange(mfire.Where(x => x.tingkat_percaya >= 9));
             }
-            if(IsMedium)
+            if (IsMedium)
             {
                 realList.AddRange(mfire.Where(x => x.tingkat_percaya == 8));
             }
@@ -100,7 +100,10 @@ namespace TBekantanMaui.Services.Maps
                 feature["Lokasi"] = x.kecamatan + ", " + x.kabupaten + ", " + x.provinsi;
                 feature["Waktu"] = x.date + " " + x.time;
                 feature["Satelit"] = x.satelit;
-
+                // tambahan field untuk menghitung tingkat_kepercayaan dan klik peta
+                feature["tingkat kepercayaan"] = x.tingkat_percaya;
+                feature["google maps"] = "https://www.google.com/maps/search/?api=1&query=" + x.lat + "," + x.lng + "";
+                //byFarisi----------------------------
                 if (x.tingkat_percaya >= 9)
                 {
                     feature.Styles = new List<IStyle>
