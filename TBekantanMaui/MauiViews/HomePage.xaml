@@ -6,7 +6,7 @@
 
     <ContentPage.Content>
         <ScrollView>
-            <VerticalStackLayout>
+            <VerticalStackLayout Margin="0,24">
                 <Grid x:Name="gridPetugas" Margin="4" Grid.Row="3" Grid.Column="3"
               RowDefinitions="Auto,Auto,Auto" 
               ColumnDefinitions="*,*,*" 

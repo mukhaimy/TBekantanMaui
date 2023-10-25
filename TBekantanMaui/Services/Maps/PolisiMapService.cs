@@ -77,6 +77,8 @@ namespace TBekantanMaui.Services.Maps
                 feature["Pimpinan"] = x.nama_kepala + " / " + x.nrp_kepala;
                 feature["Telpon"] = x.no_telpon;
                 feature["Alamat"] = x.alamat;
+                feature["Lintang"] = x.lat_kantor;
+                feature["Bujur"] = x.longt_kantor;
 
                 if (x.jenis_kantor == "POLDA")
                 {
@@ -117,6 +119,8 @@ namespace TBekantanMaui.Services.Maps
                 feature["Pimpinan"] = obj0Main.nama_kepala + " / " + obj0Main.nrp_kepala;
                 feature["Telpon"] = obj0Main.no_telpon;
                 feature["Alamat"] = obj0Main.alamat;
+                feature["Lintang"] = obj0Main.lat_kantor;
+                feature["Bujur"] = obj0Main.longt_kantor;
 
                 feature.Styles = new List<IStyle>
                 {
@@ -136,6 +140,8 @@ namespace TBekantanMaui.Services.Maps
                 feature["Pimpinan"] = x.nama_kapolsek + " / " + x.nrp_kapolsek;
                 feature["Telpon"] = x.no_telpon;
                 feature["Alamat"] = x.alamat;
+                feature["Lintang"] = obj0Main.lat_kantor;
+                feature["Bujur"] = obj0Main.longt_kantor;
 
                 feature.Styles = new List<IStyle>
                 {
