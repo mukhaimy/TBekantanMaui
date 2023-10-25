@@ -63,7 +63,9 @@ namespace TBekantanMaui.Services.Maps
                     var feature = new PointFeature(SphericalMercator.FromLonLat(x.lng.Value, x.lat.Value).ToMPoint());
                     feature["Keterangan"] = x.keterangan;
                     feature["Alamat"] = x.alamat_lokasi;
-                    feature["Koordinat"] = x.lat.ToString() + " ; " + x.lng.ToString();
+                    // feature["Koordinat"] = x.lat.ToString() + " ; " + x.lng.ToString();
+                    feature["Lintang"] = x.lat;
+                    feature["Bujur"] = x.lng;
                     feature["Person"] = x.nama;
 
                     feature.Styles = new List<IStyle>

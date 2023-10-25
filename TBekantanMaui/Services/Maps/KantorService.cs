@@ -62,7 +62,9 @@ namespace TBekantanMaui.Services.Maps
             foreach (var x in tniArray)
             {
                 var feature = new PointFeature(SphericalMercator.FromLonLat(x.lon, x.lat).ToMPoint());
-                feature["Koordinat"] = x.lat.ToString() + " ; " + x.lon.ToString();
+                //feature["Koordinat"] = x.lat.ToString() + " ; " + x.lon.ToString();
+                feature["Lintang"] = x.lat;
+                feature["Bujur"] = x.lon;
                 feature["Alamat"] = x.alamat;
                 feature["Telpon"] = x.nomor_telp;
                 feature["Penanggung Jawab"] = x.penanggung_jawab;
@@ -88,7 +90,9 @@ namespace TBekantanMaui.Services.Maps
             foreach (var x in xArray)
             {
                 var feature = new PointFeature(SphericalMercator.FromLonLat(x.lon, x.lat).ToMPoint());
-                feature["Koordinat"] = x.lat.ToString() + " ; " + x.lon.ToString();
+                // feature["Koordinat"] = x.lat.ToString() + " ; " + x.lon.ToString();
+                feature["Lintang"] = x.lat;
+                feature["Bujur"] = x.lon;
                 feature["Alamat"] = x.alamat;
                 feature["Telpon"] = x.nomor_telp;
                 feature["Penanggung Jawab"] = x.penanggung_jawab;
@@ -114,7 +118,9 @@ namespace TBekantanMaui.Services.Maps
             foreach (var x in xArray)
             {
                 var feature = new PointFeature(SphericalMercator.FromLonLat(x.lon, x.lat).ToMPoint());
-                feature["Koordinat"] = x.lat.ToString() + " ; " + x.lon.ToString();
+                // feature["Koordinat"] = x.lat.ToString() + " ; " + x.lon.ToString();
+                feature["Lintang"] = x.lat;
+                feature["Bujur"] = x.lon;
                 feature["Alamat"] = x.alamat;
                 feature["Telpon"] = x.nomor_telp;
                 feature["Penanggung Jawab"] = x.penanggung_jawab;
@@ -140,7 +146,9 @@ namespace TBekantanMaui.Services.Maps
             foreach (var x in xArray)
             {
                 var feature = new PointFeature(SphericalMercator.FromLonLat(x.lng, x.lat).ToMPoint());
-                feature["Koordinat"] = x.lat.ToString() + " ; " + x.lng.ToString();
+                // feature["Koordinat"] = x.lat.ToString() + " ; " + x.lng.ToString();
+                feature["Lintang"] = x.lat;
+                feature["Bujur"] = x.lng;
                 feature["Alamat"] = x.alamat;
                 // feature["Telpon"] = x.nomor_telp;
                 feature["Personil"] = x.nama_personil + " / " + x.pangkat + " / " + x.nrp;
@@ -167,7 +175,9 @@ namespace TBekantanMaui.Services.Maps
             foreach (var x in xArray)
             {
                 var feature = new PointFeature(SphericalMercator.FromLonLat(x.lng, x.lat).ToMPoint());
-                feature["Koordinat"] = x.lat.ToString() + " ; " + x.lng.ToString();
+                // feature["Koordinat"] = x.lat.ToString() + " ; " + x.lng.ToString();
+                feature["Lintang"] = x.lat;
+                feature["Bujur"] = x.lng;
                 feature["Alamat"] = x.alamat;
                 feature["Telpon"] = x.nomor_telp;
                 feature["Penanggung Jawab"] = x.penanggung_jawab;

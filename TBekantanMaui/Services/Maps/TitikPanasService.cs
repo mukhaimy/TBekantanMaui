@@ -12,6 +12,8 @@ using Map = Mapsui.Map;
 using TBekantanMaui.WApiModels.Peta;
 using Mapsui.Extensions;
 using Mapsui.Tiling;
+using SkiaSharp.Views.Maui.Controls;
+using SkiaSharp.Views.Maui;
 
 
 
@@ -94,23 +96,27 @@ namespace TBekantanMaui.Services.Maps
             List<IFeature> hsl = new List<IFeature>();
             foreach (var x in realList)
             {
-                var feature = new PointFeature(SphericalMercator.FromLonLat(x.lng, x.lat).ToMPoint());
+                var feature = new PointFeature(SphericalMercator.FromLonLat(x.lng, x.lat).ToMPoint());                                
+                
                 feature["Lintang"] = x.lat;
                 feature["Bujur"] = x.lng;
                 feature["Lokasi"] = x.kecamatan + ", " + x.kabupaten + ", " + x.provinsi;
                 feature["Waktu"] = x.date + " " + x.time;
                 feature["Satelit"] = x.satelit;
+
                 // tambahan field untuk menghitung tingkat_kepercayaan dan klik peta
-                feature["tingkat kepercayaan"] = x.tingkat_percaya;
-                feature["google maps"] = "https://www.google.com/maps/search/?api=1&query=" + x.lat + "," + x.lng + "";
+                feature["T.Kepercayaan"] = x.tingkat_percaya;                
+                // feature["maps"] = "https://www.google.com/maps/search/?api=1&query=" + x.lat + "," + x.lng + "";
                 //byFarisi----------------------------
+
+
+
                 if (x.tingkat_percaya >= 9)
                 {
                     feature.Styles = new List<IStyle>
                     {
                         CreateBitmapStyle(apimerah_bitmapId, bitmapHeight),
-                        CreateCalloutStyle(feature.ToStringOfKeyValuePairs())
-
+                        CreateCalloutStyle(feature.ToStringOfKeyValuePairs()),                        
                     };
                 }
                 else if (x.tingkat_percaya == 8)
@@ -119,7 +125,6 @@ namespace TBekantanMaui.Services.Maps
                     {
                         CreateBitmapStyle(apikuning_bitmapId, bitmapHeight),
                         CreateCalloutStyle(feature.ToStringOfKeyValuePairs())
-
                     };
                 }
                 else
@@ -131,6 +136,43 @@ namespace TBekantanMaui.Services.Maps
 
                     };
                 }
+
+                
+                
+                var calloutContent = new SKCanvasView();
+                calloutContent.PaintSurface += (sender, e) =>
+                {
+                    var surface = e.Surface;
+                    var canvas = surface.Canvas;
+
+                    // Draw a label with a clickable link
+                    var paint = new SkiaSharp.SKPaint
+                    {
+                        Color = SkiaSharp.SKColors.Black,
+                        TextSize = 20.0f,
+                    };
+
+                    canvas.DrawText("Location Information", 10, 30, paint);
+
+                    // Define a clickable link
+                    var clickableArea = new SkiaSharp.SKRect(10, 50, 200, 70);
+
+                    // Draw an underlined link
+                    paint.Color = SkiaSharp.SKColors.Blue;
+                    // paint.IsUnderlineText = true;
+                    canvas.DrawText("Click me!", 10, 65, paint);
+
+                    // Handle the click event for the link
+                    calloutContent.Touch += (s, args) =>
+                    {
+                        if (args.ActionType == SKTouchAction.Pressed && clickableArea.Contains(args.Location))
+                        {
+                            // Open a web page or perform an action when the link is clicked
+                            string url = "https://google.com"; // Replace with your desired URL
+                            //Device.OpenUri(new Uri(url)); // Use Xamarin.Essentials.Device.OpenUri to open a URL
+                        }
+                    };
+                };
 
                 hsl.Add(feature);
             }

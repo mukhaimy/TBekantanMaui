@@ -13,6 +13,8 @@ using System.Diagnostics;
 using TBekantanMaui.Services.Maps;
 using TBekantanMaui.WApiModels;
 using System;
+using Microsoft.Maui.ApplicationModel;
+using static Microsoft.Maui.ApplicationModel.Permissions;
 
 
 namespace TBekantanMaui.MauiViews;
@@ -23,6 +25,9 @@ public partial class ChildPetaArea2Page : ContentPage
     double _userPositionLon = 114.590111;
     double _userPositionLat = -3.316694;
     List<MdlJenisKegiatan> _jenisKegiatan;
+
+    int ixHyperlinkWidget = -1;
+
 
     //variable umum supaya bisa pindah value antar function untuk TextBox 
     public static ObjPetaPanas widgetFires;
@@ -52,10 +57,7 @@ public partial class ChildPetaArea2Page : ContentPage
         map.Layers.Add(OpenStreetMap.CreateTileLayer());
 
         var sphericalMercatorCoordinate = SphericalMercator.FromLonLat(115.283758, -3.092642).ToMPoint();
-        //Tambah widget mapsui initialize
-        map.Widgets.Add(CreateTextBox("BOTTOM LEFT", Mapsui.Widgets.VerticalAlignment.Bottom, Mapsui.Widgets.HorizontalAlignment.Left, widgetFires));
-        //byFarisi--------------
-
+        
         map.Home = n => n.CenterOnAndZoomTo(sphericalMercatorCoordinate, n.Resolutions[5]);
 
         Services.Maps.UserPositionLayerService userlayerService = new Services.Maps.UserPositionLayerService();
@@ -117,15 +119,103 @@ public partial class ChildPetaArea2Page : ContentPage
         }
     }
 
+    private static IWidget CreateHyperlink(string text, string url,
+       Mapsui.Widgets.VerticalAlignment verticalAlignment, Mapsui.Widgets.HorizontalAlignment horizontalAlignment)
+    {
+        return new Hyperlink()
+        {
+            Text = text,
+            Url = url,
+            VerticalAlignment = verticalAlignment,
+            HorizontalAlignment = horizontalAlignment,
+            MarginX = 30,
+            MarginY = 30,
+            PaddingX = 4,
+            PaddingY = 4,
+            CornerRadius = 4,
+            BackColor = new Mapsui.Styles.Color(23, 162, 184),
+            TextColor = Mapsui.Styles.Color.White,
+        };
+    }
+
+
+    static void RemoveRuteHyperlink(System.Collections.Concurrent.ConcurrentQueue<IWidget> queue)
+    {
+        try
+        {
+            IWidget removedItem;
+            bool itemFound = false;
+
+            int nElem = queue.Count();
+            // Dequeue and enqueue items until you find the item to remove
+            // while (queue.TryDequeue(out removedItem))
+            for (int i = 0; i < nElem; i++)
+            {
+                queue.TryDequeue(out removedItem);
+                if (removedItem.GetType() == typeof(Mapsui.Widgets.Hyperlink))
+                {
+                    Mapsui.Widgets.Hyperlink h1 = removedItem as Mapsui.Widgets.Hyperlink;
+                    if (h1.Text == "Rute Lokasi")
+                    {
+                        itemFound = true;
+                        break; // Skip enqueuing the item to be removed
+                    }
+                }
+
+                queue.Enqueue(removedItem);
+            }
+
+            if (!itemFound)
+            {
+                Console.WriteLine("Item not found in the ConcurrentQueue.");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"RemoveRuteHyperlink ERR: {ex.Message}");
+        }
+        
+    }
+
     // private static void MapOnInfo
     private void MapOnInfo(object sender, MapInfoEventArgs e)
     {
-        var calloutStyle = e.MapInfo?.Feature?.Styles.Where(s => s is CalloutStyle).Cast<CalloutStyle>().FirstOrDefault();
-        if (calloutStyle != null)
+        try
         {
-            calloutStyle.Enabled = !calloutStyle.Enabled;
-            e.MapInfo?.Layer?.DataHasChanged(); // To trigger a refresh of graphics.
+            var calloutStyle = e.MapInfo?.Feature?.Styles.Where(s => s is CalloutStyle).Cast<CalloutStyle>().FirstOrDefault();
+            if (calloutStyle != null)
+            {
+                if (ixHyperlinkWidget >= 0)
+                {
+                    RemoveRuteHyperlink(mapCtrl.Map.Widgets);
+                    ixHyperlinkWidget = -1;
+                }
+                calloutStyle.Enabled = !calloutStyle.Enabled;
+                if (calloutStyle.Enabled)
+                {
+                    var lat = e.MapInfo?.Feature?["Lintang"].ToString().Replace(",", ".");
+                    var lng = e.MapInfo?.Feature?["Bujur"].ToString().Replace(",", ".");
+                    var alamat = $"https://www.google.com/maps/search/?api=1&query={lat},{lng}";
+                    mapCtrl.Map.Widgets.Enqueue(CreateHyperlink("Rute Lokasi", alamat,
+                        Mapsui.Widgets.VerticalAlignment.Top, Mapsui.Widgets.HorizontalAlignment.Right));
+                    ixHyperlinkWidget = mapCtrl.Map.Widgets.Count - 1;
+                }
+                else
+                {
+                    //var z1 = mapCtrl.Map.Widgets.ElementAt(0);
+                    //mapCtrl.Map.Widgets.TryDequeue(out z1);
+
+                }
+
+                e.MapInfo?.Layer?.DataHasChanged(); // To trigger a refresh of graphics.
+            }
         }
+        catch (Exception ex)
+        {
+            // await DisplayAlert("MapOnInfo", "Tidak ada titik panas yang terdapat berdasarkan filter.", "OK");
+            Console.WriteLine($"MapOnInfo ERR: {ex.Message}");
+        }
+        
     }
 
     // private static IEnumerable CreateSampleFeatures
@@ -219,14 +309,99 @@ public partial class ChildPetaArea2Page : ContentPage
     }
     #endregion
 
+    #region Current Location
+    private async Task<MemoryLayer> MakeUserPositionLayer()
+    {
+        Services.Maps.UserPositionLayerService layerService = new Services.Maps.UserPositionLayerService();
+        var userpositionLayer = await layerService.CreateUserPointLayer();
+        return userpositionLayer;
+    }
+
+
+
+    #endregion
+
     #region Button Action
 
     #region Titik Panas
+    // function Text Box Mapsui      
+    private static IWidget CreateTextBox(string text, Mapsui.Widgets.VerticalAlignment verticalAlignment, Mapsui.Widgets.HorizontalAlignment horizontalAlignment, ObjPetaPanas widgetFiresParam)
+    {
+        int PHigh = 0;
+        int PMedium = 0;
+        int PLow = 0;
+        int PTotal = 0;
+
+        if (widgetFiresParam != null)
+        {
+            foreach (MdlPetaPanas dataPanas in widgetFiresParam.data)
+            {
+                ++PTotal;
+                if (dataPanas.tingkat_percaya <= 7)
+                    ++PLow;
+                else if (dataPanas.tingkat_percaya == 8)
+                    ++PMedium;
+                else
+                    ++PHigh;
+
+            }
+
+        }
+
+        int[] TitikPanas = { PHigh, PMedium, PLow, PTotal };
+        string[] StrTitikPanas = TitikPanas.Select(x => x.ToString()).ToArray();
+        string keteranganPanas; // = "High: {0} Medium: {1} Low: {2} || Total {3}";
+        string pemisah = " / ";
+
+        keteranganPanas = "";//"Panas " + Environment.NewLine;
+        keteranganPanas += "H: " + PHigh.ToString() + pemisah;
+        keteranganPanas += "M: " + PMedium.ToString() + pemisah;
+        keteranganPanas += "L: " + PLow.ToString() + pemisah;
+        keteranganPanas += "TOTAL: " + PTotal.ToString();
+
+        return new TextBox()
+        {
+            Text = keteranganPanas,// String.Format(KeteranganPanas, StrTitikPanas),
+            VerticalAlignment = verticalAlignment,
+            HorizontalAlignment = horizontalAlignment,
+            MarginX = 10,
+            MarginY = 10,
+            PaddingX = 4,
+            PaddingY = 4,
+            CornerRadius = 4,
+            BackColor = new Mapsui.Styles.Color(108, 117, 125),
+            TextColor = Mapsui.Styles.Color.White,
+        };
+    }
+
+    private static IWidget MyCreateTextBox(string text, int addMarginY)
+    {
+
+        return new TextBox()
+        {            
+            Text = text,// String.Format(KeteranganPanas, StrTitikPanas),
+            VerticalAlignment = Mapsui.Widgets.VerticalAlignment.Top,
+            HorizontalAlignment = Mapsui.Widgets.HorizontalAlignment.Left,
+            MarginX = 20,
+            MarginY = 20 + addMarginY,
+            PaddingX = 4,
+            PaddingY = 4,
+            CornerRadius = 0,            
+            Height = 14,            
+            TextColor = Mapsui.Styles.Color.White,
+            BackColor = Mapsui.Styles.Color.GoldenRod,
+        };
+    }
+    //byFarisi-----------------
+
+
     private async void btnTitikPanas_Clicked(object sender, EventArgs e)
     {
         var popup = new MauiPopups.FilterTitikPanasPopup();
         try
         {
+            RemoveRuteHyperlink(mapCtrl.Map.Widgets);
+
             var result = await this.ShowPopupAsync(popup);
 
             if (result is bool boolResult)
@@ -254,10 +429,35 @@ public partial class ChildPetaArea2Page : ContentPage
                     mapCtrl.Map.Layers.Add(CreatePointLayer("Titik Panas", features));
 
                     // update widget data titik panas di textbox
-                    mapCtrl.Map.Widgets.Add(CreateTextBox("BOTTOM LEFT2", Mapsui.Widgets.VerticalAlignment.Bottom, Mapsui.Widgets.HorizontalAlignment.Left, xfire));
+                    // mapCtrl.Map.Widgets.Add(CreateTextBox("Sebaran Panas", Mapsui.Widgets.VerticalAlignment.Top, Mapsui.Widgets.HorizontalAlignment.Left, xfire));
                     //byFarisi---------------
 
-                    if (xfire.data.Count() < 1)
+                    // Mukhaimy Improve
+                    // --------------------
+                    if (xfire.data.Count() > 0)
+                    {
+                        // tambah Pertulisan Jumlah Panas
+                        mapCtrl.Map.Widgets.Add(new Mapsui.Widgets.BoxWidget.BoxWidget()
+                        {
+                            HorizontalAlignment = Mapsui.Widgets.HorizontalAlignment.Left,
+                            VerticalAlignment = Mapsui.Widgets.VerticalAlignment.Top,
+                            MarginX = 10,
+                            MarginY = 14,
+                            Width = 100,
+                            Height = 70,
+                            BackColor = Mapsui.Styles.Color.GoldenRod,                            
+                        });
+                        int[] nPanas = HitungTotalPanas(xfire);
+                        int aPos = 0;
+                        mapCtrl.Map.Widgets.Add(MyCreateTextBox($"HIGH : {nPanas[0]}", aPos));
+                        aPos += 14;
+                        mapCtrl.Map.Widgets.Add(MyCreateTextBox($"MID  : {nPanas[1]}", aPos));
+                        aPos += 14;
+                        mapCtrl.Map.Widgets.Add(MyCreateTextBox($"LOW  : {nPanas[2]}", aPos));
+                        aPos += 14;
+                        mapCtrl.Map.Widgets.Add(MyCreateTextBox($"TOTAL: {nPanas[3]}", aPos));
+                    }
+                    else
                     {
                         await DisplayAlert("Titik panas", "Tidak ada titik panas yang terdapat berdasarkan filter.", "OK");
                     }
@@ -277,6 +477,36 @@ public partial class ChildPetaArea2Page : ContentPage
             }
         }
 
+    }
+
+    /// <summary>
+    /// hsl[0] --> Total Kepercayaan HIGH
+    /// hsl[1] --> Total Kepercayaan MEDIUM
+    /// hsl[2] --> Total Kepercayaan LOW
+    /// hsl[3] --> Total keseluruhan
+    /// </summary>
+    /// <param name="xfire"></param>
+    /// <returns></returns>
+    private int[] HitungTotalPanas(ObjPetaPanas xfire)
+    {
+        int PHigh = 0;
+        int PMedium = 0;
+        int PLow = 0;
+        int PTotal = 0;
+
+        foreach (MdlPetaPanas dataPanas in xfire.data)
+        {
+            ++PTotal;
+            if (dataPanas.tingkat_percaya <= 7)
+                ++PLow;
+            else if (dataPanas.tingkat_percaya == 8)
+                ++PMedium;
+            else
+                ++PHigh;
+        }
+        int[] hsl = { PHigh, PMedium, PLow, PTotal };
+
+        return hsl;
     }
 
 
@@ -309,10 +539,11 @@ public partial class ChildPetaArea2Page : ContentPage
     //
     #endregion
 
-
     #region Kantor Lembaga
     private async void btnFilterKesatuan_Clicked(object sender, EventArgs e)
     {
+        RemoveRuteHyperlink(mapCtrl.Map.Widgets);
+
         string action = await DisplayActionSheet("Pilih Kesatuan", "Batal", null,
             "TNI", "Pos Polisi", "Manggala Agni", "BHABIN", "BPK");
 
@@ -395,13 +626,13 @@ public partial class ChildPetaArea2Page : ContentPage
             SymbolStyles.CreatePinStyle(pinColor: Mapsui.Styles.Color.Red, symbolScale: 0.7)));
     }
 
-
-
     #endregion
 
-    // Polres dan Polda
+    #region Polres dan Polda
     private async void btnFilterPolisi_Clicked(object sender, EventArgs e)
     {
+        RemoveRuteHyperlink(mapCtrl.Map.Widgets);
+
         Services.Maps.KantorService service =
             new Services.Maps.KantorService();
 
@@ -413,6 +644,8 @@ public partial class ChildPetaArea2Page : ContentPage
 
     private async void btnFilterPolisi2_Clicked(object sender, EventArgs e)
     {
+        RemoveRuteHyperlink(mapCtrl.Map.Widgets);
+
         PolisiMapService polisiMapService = new PolisiMapService();
         var dicPolres = await polisiMapService.GetKodePolres();
         List<string> lstPolresName = new List<string>();
@@ -433,23 +666,13 @@ public partial class ChildPetaArea2Page : ContentPage
         mapCtrl.Map.Layers.Add(CreatePointLayer("POLSEK", features));
     }
 
-
     #endregion
 
-    #region Current Location
-    private async Task<MemoryLayer> MakeUserPositionLayer()
-    {
-        Services.Maps.UserPositionLayerService layerService = new Services.Maps.UserPositionLayerService();
-        var userpositionLayer = await layerService.CreateUserPointLayer();
-        return userpositionLayer;
-    }
-
-
-
-    #endregion
-
+    #region Kegiatan
     private async void btnFilterData_Clicked(object sender, EventArgs e)
     {
+        RemoveRuteHyperlink(mapCtrl.Map.Widgets);
+
         // GlobalValue.MainApiAddress/api/v1/peta/peta_kegiatan?dataKegiatan=[4]&tanggal_awal=1&tanggal_akhir=1&tanggal_awal_keg=2019-06-14&tanggal_akhir_keg=2019-08-20
         var popup = new MauiPopups.KegiatanPencegahanPopup(this._jenisKegiatan);
         var result = await this.ShowPopupAsync(popup);
@@ -474,7 +697,6 @@ public partial class ChildPetaArea2Page : ContentPage
         }
     }
 
-
     private async void Kegiatan_SetLayer(int idJenisKegiatan, DateTime d0, DateTime d1)
     {
         KegiatanService service1 = new KegiatanService();
@@ -484,99 +706,22 @@ public partial class ChildPetaArea2Page : ContentPage
             SymbolStyles.CreatePinStyle(pinColor: Mapsui.Styles.Color.Red, symbolScale: 0.7)));
     }
 
+    #endregion
+
     private async void btnrQuestion_Clicked(object sender, EventArgs e)
     {
+        RemoveRuteHyperlink(mapCtrl.Map.Widgets);
+
         var popup = new MauiPopups.MapQuestionPopup();
         var result = await this.ShowPopupAsync(popup);
 
-        if (result is bool boolResult)
-        {
-        }
+        //if (result is bool boolResult)
+        //{
+        //}
     }
 
 
+    #endregion
 
-    // function Text Box Mapsui      
-    private static IWidget CreateTextBox(string text, Mapsui.Widgets.VerticalAlignment verticalAlignment, Mapsui.Widgets.HorizontalAlignment horizontalAlignment, ObjPetaPanas widgetFiresParam)                                        
-    {
-        int PHigh = 0;
-        int PMedium = 0;
-        int PLow = 0;
-        int PTotal = 0;
-
-        if (widgetFiresParam != null)
-        {
-            foreach (MdlPetaPanas dataPanas in widgetFiresParam.data)
-            {
-                PTotal += 1;
-                switch (dataPanas.tingkat_percaya)
-                {
-                    case 1:
-                        PLow += 1;
-                        break;
-
-                    case 2:
-                        PLow += 1;
-                        break;
-
-                    case 3:
-                        PLow += 1;
-                        break;
-
-                    case 4:
-                        PLow += 1;
-                        break;
-
-                    case 5:
-                        PLow += 1;
-                        break;
-
-                    case 6:
-                        PLow += 1;
-                        break;
-
-                    case 7:
-                        PLow+= 1;
-                        break;
-
-                    case 8:
-                        PMedium += 1;
-                        break;
-
-                    case 9:
-                        PHigh += 1;
-                        break;
-
-                    case 10:
-                        PHigh += 1;
-                        break;
-
-                    default:
-                        break;
-
-                }
-            }
-
-        }
-
-        int[] TitikPanas = { PHigh, PMedium, PLow, PTotal };
-        string[] StrTitikPanas = TitikPanas.Select(x => x.ToString()).ToArray();
-        string KeteranganPanas = "High: {0} Medium: {1} Low: {2} || Total {3}";
-
-        return new TextBox()
-        {
-            Text = String.Format(KeteranganPanas, StrTitikPanas),
-            VerticalAlignment = verticalAlignment,
-            HorizontalAlignment = horizontalAlignment,
-            MarginX = 10,
-            MarginY = 10,
-            PaddingX = 4,
-            PaddingY = 4,
-            CornerRadius = 4,
-            BackColor = new Mapsui.Styles.Color(108, 117, 125),
-            TextColor = Mapsui.Styles.Color.White,
-        };
-    }
-    //byFarisi-----------------
 
 }
