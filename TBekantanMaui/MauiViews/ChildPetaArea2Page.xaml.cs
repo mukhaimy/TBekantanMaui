@@ -155,7 +155,7 @@ public partial class ChildPetaArea2Page : ContentPage
                 if (removedItem.GetType() == typeof(Mapsui.Widgets.Hyperlink))
                 {
                     Mapsui.Widgets.Hyperlink h1 = removedItem as Mapsui.Widgets.Hyperlink;
-                    if (h1.Text == "Rute Lokasi")
+                    if (h1.Text == "Rute Lokasi2")
                     {
                         itemFound = true;
                         break; // Skip enqueuing the item to be removed
@@ -196,7 +196,7 @@ public partial class ChildPetaArea2Page : ContentPage
                     var lat = e.MapInfo?.Feature?["Lintang"].ToString().Replace(",", ".");
                     var lng = e.MapInfo?.Feature?["Bujur"].ToString().Replace(",", ".");
                     var alamat = $"https://www.google.com/maps/search/?api=1&query={lat},{lng}";
-                    mapCtrl.Map.Widgets.Enqueue(CreateHyperlink("Rute Lokasi", alamat,
+                    mapCtrl.Map.Widgets.Enqueue(CreateHyperlink("Rute Lokasi1", alamat,
                         Mapsui.Widgets.VerticalAlignment.Top, Mapsui.Widgets.HorizontalAlignment.Right));
                     ixHyperlinkWidget = mapCtrl.Map.Widgets.Count - 1;
                 }
