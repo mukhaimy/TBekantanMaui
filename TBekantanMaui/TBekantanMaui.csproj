@@ -89,7 +89,7 @@
 
 	<PropertyGroup Condition="$(TargetFramework.Contains('-android')) and '$(Configuration)' == 'Release'">
 		<AndroidKeyStore>True</AndroidKeyStore>
-		<AndroidSigningKeyStore>..\tbekantanmauikey.keystore</AndroidSigningKeyStore>
+		<AndroidSigningKeyStore>..\bekantan.keystore</AndroidSigningKeyStore>
 		<AndroidSigningKeyAlias>key</AndroidSigningKeyAlias>
 		<AndroidSigningKeyPass>Banjarmasin1</AndroidSigningKeyPass>
 		<AndroidSigningStorePass>Banjarmasin1</AndroidSigningStorePass>
