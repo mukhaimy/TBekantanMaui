@@ -7,7 +7,7 @@ https://www.youtube.com/watch?v=Y_RZWiGN6rc
 
 dotnet build -f net7.0-android  --configuration Release
 
-keytool -genkey -v -keystore tbekantanmauikey.keystore -alias key -keyalg RSA -keysize 2048 -validity 10000
+keytool -genkey -v -keystore bekantan.keystore -alias key -keyalg RSA -keysize 2048 -validity 10000
 ---
 password:Banjarmasin1
 lastname:ditreskrimsus
