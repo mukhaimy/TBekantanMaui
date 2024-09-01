@@ -133,6 +133,8 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <MauiImage Remove="Resources\Images\bekantan_green.png.bak" />
+	  <MauiImage Remove="Resources\Images\bekantan_green_2.png.bak" />
 	  <MauiImage Remove="Resources\Images\pin_api_hijau.png" />
 	  <MauiImage Remove="Resources\Images\pin_api_kuning.png" />
 	  <MauiImage Remove="Resources\Images\pin_api_merah.png" />
@@ -144,8 +146,11 @@
 	  <None Remove="Resources\Fonts\la-regular-400.ttf" />
 	  <None Remove="Resources\Fonts\la-solid-900.ttf" />
 	  <None Remove="Resources\Images\base_photo.png" />
+	  <None Remove="Resources\Images\bekantan_green.png.bak" />
+	  <None Remove="Resources\Images\bekantan_green_2.png.bak" />
 	  <None Remove="Resources\Images\bekantan_head.png" />
 	  <None Remove="Resources\Images\bekantan_nue.png" />
+	  <None Remove="Resources\Images\bekantan_v2024.png" />
 	  <None Remove="Resources\Images\bekantan_with_text.png" />
 	  <None Remove="Resources\Images\icon_halo_polisi.png" />
 	  <None Remove="Resources\Images\icon_lapor_kegiatan.png" />
