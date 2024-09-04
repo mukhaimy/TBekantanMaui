@@ -19,8 +19,8 @@
 		<ApplicationIdGuid>d2409cbe-f0ee-482d-9120-ace0f40ab434</ApplicationIdGuid>
 
 		<!-- Versions -->
-		<ApplicationDisplayVersion>2.1.1</ApplicationDisplayVersion>
-		<ApplicationVersion>240901</ApplicationVersion>
+		<ApplicationDisplayVersion>2.1.2</ApplicationDisplayVersion>
+		<ApplicationVersion>240904</ApplicationVersion>
 
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">11.0</SupportedOSPlatformVersion>
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">13.1</SupportedOSPlatformVersion>
@@ -32,59 +32,59 @@
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net7.0-android|AnyCPU'">
 	  <ApplicationTitle>Bekantan Kalsel</ApplicationTitle>
-	  <ApplicationDisplayVersion>2.1.1</ApplicationDisplayVersion>
+	  <ApplicationDisplayVersion>2.1.2</ApplicationDisplayVersion>
 	  <ApplicationId>id.web.bekantan</ApplicationId>
-	  <ApplicationVersion>240901</ApplicationVersion>
+	  <ApplicationVersion>240904</ApplicationVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net7.0-ios|AnyCPU'">
 	  <ApplicationTitle>Bekantan Kalsel</ApplicationTitle>
-	  <ApplicationDisplayVersion>2.1.1</ApplicationDisplayVersion>
+	  <ApplicationDisplayVersion>2.1.2</ApplicationDisplayVersion>
 	  <ApplicationId>id.web.bekantan</ApplicationId>
-	  <ApplicationVersion>240901</ApplicationVersion>
+	  <ApplicationVersion>240904</ApplicationVersion>
 	  <MtouchLink>SdkOnly</MtouchLink>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net7.0-maccatalyst|AnyCPU'">
 	  <ApplicationTitle>Bekantan Kalsel</ApplicationTitle>
-	  <ApplicationDisplayVersion>2.1.1</ApplicationDisplayVersion>
+	  <ApplicationDisplayVersion>2.1.2</ApplicationDisplayVersion>
 	  <ApplicationId>id.web.bekantan</ApplicationId>
-	  <ApplicationVersion>240901</ApplicationVersion>
+	  <ApplicationVersion>240904</ApplicationVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net7.0-windows10.0.19041.0|AnyCPU'">
 	  <ApplicationTitle>Bekantan Kalsel</ApplicationTitle>
-	  <ApplicationDisplayVersion>2.1.1</ApplicationDisplayVersion>
+	  <ApplicationDisplayVersion>2.1.2</ApplicationDisplayVersion>
 	  <ApplicationId>id.web.bekantan</ApplicationId>
-	  <ApplicationVersion>240901</ApplicationVersion>
+	  <ApplicationVersion>240904</ApplicationVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net7.0-android|AnyCPU'">
 	  <ApplicationTitle>Bekantan Kalsel</ApplicationTitle>
-	  <ApplicationDisplayVersion>2.1.1</ApplicationDisplayVersion>
+	  <ApplicationDisplayVersion>2.1.2</ApplicationDisplayVersion>
 	  <ApplicationId>id.web.bekantan</ApplicationId>
-	  <ApplicationVersion>240901</ApplicationVersion>
+	  <ApplicationVersion>240904</ApplicationVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net7.0-ios|AnyCPU'">
 	  <ApplicationTitle>Bekantan Kalsel</ApplicationTitle>
-	  <ApplicationDisplayVersion>2.1.1</ApplicationDisplayVersion>
+	  <ApplicationDisplayVersion>2.1.2</ApplicationDisplayVersion>
 	  <ApplicationId>id.web.bekantan</ApplicationId>
-	  <ApplicationVersion>240901</ApplicationVersion>
+	  <ApplicationVersion>240904</ApplicationVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net7.0-maccatalyst|AnyCPU'">
 	  <ApplicationTitle>Bekantan Kalsel</ApplicationTitle>
-	  <ApplicationDisplayVersion>2.1.1</ApplicationDisplayVersion>
+	  <ApplicationDisplayVersion>2.1.2</ApplicationDisplayVersion>
 	  <ApplicationId>id.web.bekantan</ApplicationId>
-	  <ApplicationVersion>240901</ApplicationVersion>
+	  <ApplicationVersion>240904</ApplicationVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net7.0-windows10.0.19041.0|AnyCPU'">
 	  <ApplicationTitle>Bekantan Kalsel</ApplicationTitle>
-	  <ApplicationDisplayVersion>2.1.1</ApplicationDisplayVersion>
+	  <ApplicationDisplayVersion>2.1.2</ApplicationDisplayVersion>
 	  <ApplicationId>id.web.bekantan</ApplicationId>
-	  <ApplicationVersion>240901</ApplicationVersion>
+	  <ApplicationVersion>240904</ApplicationVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="$(TargetFramework.Contains('-android')) and '$(Configuration)' == 'Release'">
@@ -100,15 +100,15 @@
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net7.0-android33.0|AnyCPU'">
-	  <ApplicationDisplayVersion>2.1.1</ApplicationDisplayVersion>
-	  <ApplicationVersion>240901</ApplicationVersion>
+	  <ApplicationDisplayVersion>2.1.2</ApplicationDisplayVersion>
+	  <ApplicationVersion>240904</ApplicationVersion>
 	  <ApplicationTitle>Bekantan Kalsel</ApplicationTitle>
 	  <ApplicationId>id.web.bekantan</ApplicationId>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net7.0-android33.0|AnyCPU'">
-	  <ApplicationDisplayVersion>2.1.1</ApplicationDisplayVersion>
-	  <ApplicationVersion>240901</ApplicationVersion>
+	  <ApplicationDisplayVersion>2.1.2</ApplicationDisplayVersion>
+	  <ApplicationVersion>240904</ApplicationVersion>
 	  <ApplicationTitle>Bekantan Kalsel</ApplicationTitle>
 	  <ApplicationId>id.web.bekantan</ApplicationId>
 	</PropertyGroup>
@@ -152,6 +152,7 @@
 	  <None Remove="Resources\Images\bekantan_nue.png" />
 	  <None Remove="Resources\Images\bekantan_v2024.png" />
 	  <None Remove="Resources\Images\bekantan_with_text.png" />
+	  <None Remove="Resources\Images\icon240904.png" />
 	  <None Remove="Resources\Images\icon_halo_polisi.png" />
 	  <None Remove="Resources\Images\icon_lapor_kegiatan.png" />
 	  <None Remove="Resources\Images\icon_penandaan_bpk.png" />
