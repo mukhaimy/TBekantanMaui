@@ -123,7 +123,7 @@ public partial class LoginRegistrasiMasyarakatPage : ContentPage
         
         if (hsl.status)
         {
-            await DisplayAlert("Berhasil", "Silakan login dengan Nomor Telpon dan Password yang dikirim melalaui Whatsapp", "OK");
+            await DisplayAlert("Berhasil", "Silakan login dengan Nomor Telpon dan Password yang dikirim melalui Email", "OK");
             await Shell.Current.GoToAsync("///prelogin", true);
         }
         else
@@ -134,7 +134,6 @@ public partial class LoginRegistrasiMasyarakatPage : ContentPage
 
     #region Kelengkapan Submit Button
 
-    #endregion
     private async Task<bool> IsEntryValid(Entry obj, string pesan)
     {
         if (string.IsNullOrEmpty(obj.Text))
@@ -184,5 +183,6 @@ public partial class LoginRegistrasiMasyarakatPage : ContentPage
 
     }
 
+    #endregion
 
 }

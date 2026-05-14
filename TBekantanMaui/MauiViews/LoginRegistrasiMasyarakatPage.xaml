@@ -27,10 +27,10 @@
 
                 <Label  Text="*Telpon (tulis ulang)"  Style="{StaticResource labelInputTitleMandatory}" />
                 <Entry x:Name="inputTelpon2" Placeholder="Telpon (tulis ulang)" Style="{StaticResource entryBasic}" Keyboard="Telephone" />
-                <Label Text="Pastikan Nomor Telpon bisa menerima pesan Whatsapp" Margin="0,0,0,12" />
 
                 <Label  Text="Email"  Style="{StaticResource labelInputTitle}" />
                 <Entry x:Name="inputEmail" Placeholder="Email" Style="{StaticResource entryBasic}" Keyboard="Email" />
+                <Label Text="Pastikan Email diisi dengan benar untuk komunikasi" Margin="0,0,0,12" />
             </VerticalStackLayout>
 
             <!--  Data Domosili  -->
@@ -69,7 +69,7 @@
             <BoxView HeightRequest="3" Color="DarkGray" Margin="0,0,0,10" />
 
             <VerticalStackLayout Margin="30,0,0,0">
-                <Label  Text="Password akan dikirimkan melalui Pesan Whatsapp sesuai nomor telpon yang Anda masukkan. Dapat di ganti setelah berhasil Login"  />
+                <Label  Text="Password akan dikirimkan melalui Email yang Anda masukkan. Dapat di ganti setelah berhasil Login"  />
             </VerticalStackLayout>
 
 
