@@ -4,9 +4,11 @@
              x:Class="TBekantanMaui.MauiViews.ChildPrakiraanCuacaPage"
              Title="Prakiraan Cuaca">
 
-    <!-- HeightRequest="672" -->
-    <VerticalStackLayout VerticalOptions="FillAndExpand" HorizontalOptions="FillAndExpand">
-        <WebView WidthRequest="360" HeightRequest="670" Source="http://bekantan.web.id/bekantan-admin/public/ramalan_cuaca_mobile" />
-    </VerticalStackLayout>
+    <Grid>
+        <!-- Mengarahkan Source langsung ke file di Resources/Raw -->
+        <WebView x:Name="webView1" 
+                 HorizontalOptions="FillAndExpand" 
+                 VerticalOptions="FillAndExpand" />
+    </Grid>
 
 </ContentPage>
